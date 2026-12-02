@@ -39,6 +39,7 @@ const tools = [
 ];
 const undo = document.querySelector<HTMLButtonElement>("#undo")!;
 const redo = document.querySelector<HTMLButtonElement>("#redo")!;
+const layoutMode = document.querySelector<HTMLSelectElement>("#layout-mode")!;
 const view = document.querySelector<HTMLSelectElement>("#representation")!;
 const layerOptions = [
   ...document.querySelectorAll<HTMLInputElement>("[data-layer]"),
@@ -56,6 +57,7 @@ let zoom = 1,
   yaw = 0.46;
 let geometry: ReturnType<typeof moleculeGeometry> = null;
 let projected: ReturnType<typeof projectGeometry> | null = null;
+let layoutSignature = "";
 
 type Snapshot = { atoms: Atom[]; bonds: Bond[]; next: number };
 const past: Snapshot[] = [],
@@ -83,6 +85,8 @@ function restore(from: Snapshot[], to: Snapshot[]) {
   if (!state) return;
   to.push(snapshot());
   ({ atoms, bonds, next } = state);
+  layoutMode.value = "free";
+  layoutSignature = "";
   resetSelection();
   render();
 }
@@ -260,6 +264,10 @@ function handleAtomClick(atom: Atom, multiple = false) {
 
 function render() {
   update();
+  if (layoutMode.value === "auto" && geometry) {
+    const signature = JSON.stringify([...geometry.coordinates]);
+    if (signature !== layoutSignature) applyGeometry();
+  }
   const representation = view.value;
   projected =
     ["space", "vsepr"].includes(representation) && geometry
@@ -358,6 +366,8 @@ function render() {
       if (!el.hasPointerCapture(e.pointerId)) return;
       if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > 5) {
         remember();
+        layoutMode.value = "free";
+        layoutSignature = "";
         moved = true;
         el.classList.add("dragging");
       }
@@ -703,16 +713,38 @@ copy.addEventListener("click", async () => {
     set("status", "Zaznacz tekst zapisu SMILES, aby go skopiować.");
   }
 });
+function applyGeometry() {
+  if (!geometry) return;
+  const positions = projectGeometry(geometry.coordinates);
+  for (const atom of atoms) {
+    const { x, y } = positions.get(atom.id)!;
+    atom.x = x;
+    atom.y = y;
+  }
+  layoutSignature = JSON.stringify([...geometry.coordinates]);
+}
+layoutMode.addEventListener("change", () => {
+  if (layoutMode.value === "free") {
+    layoutSignature = "";
+    return;
+  }
+  if (geometry) document.querySelector<HTMLButtonElement>("#layout")!.click();
+  else
+    set(
+      "status",
+      "Automatyczny układ zostanie zastosowany, gdy struktura uzyska obsługiwaną geometrię.",
+    );
+});
 document.querySelector("#layout")!.addEventListener("click", () => {
   if (!atoms.length) return;
   remember();
-  const positions = geometry ? projectGeometry(geometry.coordinates) : null;
-  atoms.forEach((atom, index) => {
-    const angle = (2 * Math.PI * index) / atoms.length;
-    const position = positions?.get(atom.id);
-    atom.x = position?.x ?? 50 + Math.sin(angle) * (atoms.length > 1 ? 36 : 0);
-    atom.y = position?.y ?? 50 - Math.cos(angle) * (atoms.length > 1 ? 32 : 0);
-  });
+  if (geometry) applyGeometry();
+  else
+    atoms.forEach((atom, index) => {
+      const angle = (2 * Math.PI * index) / atoms.length;
+      atom.x = 50 + Math.sin(angle) * (atoms.length > 1 ? 36 : 0);
+      atom.y = 50 - Math.cos(angle) * (atoms.length > 1 ? 32 : 0);
+    });
   const previous = new Map(
     [...layer.querySelectorAll<HTMLElement>(".atom")].map((node) => [
       node.dataset.atomId,

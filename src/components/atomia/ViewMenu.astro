@@ -11,6 +11,11 @@ const layers = [['symbols','Symbole atomów'],['angles','Kąty wiązań'],['leng
       <optgroup label="Model cząsteczki">{models.map(([id,label]) => <option value={id}>{label}</option>)}<option disabled>Powierzchnia elektrostatyczna · planowana</option></optgroup>
       <optgroup label="Zapis wzoru">{formulas.map(([id,label]) => <option value={id}>{label}</option>)}</optgroup>
     </select>
+    <label for="layout-mode">Rozmieszczenie</label>
+    <select id="layout-mode">
+      <option value="free">Swobodne</option>
+      <option value="auto">Automatyczna geometria</option>
+    </select>
     <fieldset>
       <legend>Warstwy informacyjne</legend>
       {layers.map(([id,label]) => <label><input type="checkbox" data-layer={id} checked={id === 'symbols'} />{label}</label>)}
