@@ -1,4 +1,5 @@
 ---
+import Examples from '../components/atomia/Examples.astro';
 import ViewMenu from '../components/atomia/ViewMenu.astro';
 import { elementNames } from '../atomia/element-names';
 const quickElements = ['H','C','N','O','S','P','F','Cl','Na','K','Ca','Mg'] as const;
@@ -19,7 +20,7 @@ import '../styles/atomia.css';
     <main>
       <header class="editor-header">
         <h1>Atomia</h1>
-        <ViewMenu />
+        <div class="editor-header-actions"><Examples /><ViewMenu /></div>
       </header>
       <MoleculeWorkspace />
       <div class="element-dock">

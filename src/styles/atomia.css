@@ -780,3 +780,28 @@ main {
 .bond.wedge-target:focus, .bond.wedge-target.bond-selected { stroke: var(--accent); }
 
 .bond.oxide { stroke-dasharray: 6 4; }
+
+.editor-header-actions,
+#examples > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#examples {
+  width: min(720px, calc(100vw - 24px));
+  max-height: 85dvh;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#examples::backdrop { background: #24332d55; }
+#examples h2 { margin: 0; }
+#examples ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
