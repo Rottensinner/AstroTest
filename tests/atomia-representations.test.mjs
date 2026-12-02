@@ -56,9 +56,9 @@ test("AX4 diagram distinguishes four sites and both out-of-plane directions", ()
 });
 
 import {
-  ironOxide,
+  solidFormula,
   oxideLinkProblem,
-  isIronOxygen,
+  isSolidPair,
 } from "../src/atomia/iron-oxides.ts";
 test("iron oxides use connected stoichiometry and reject mixed bond models", () => {
   for (const [fe, o, formula] of [
@@ -66,11 +66,11 @@ test("iron oxides use connected stoichiometry and reject mixed bond models", () 
     [4, 6, "Fe₂O₃"],
     [3, 4, "Fe₃O₄"],
   ])
-    assert.equal(ironOxide(fe, o).formula, formula);
-  assert.equal(ironOxide(1, 2), undefined);
+    assert.equal(solidFormula(fe, o).formula, formula);
+  assert.equal(solidFormula(1, 2), undefined);
   const fe = { id: 1, s: "Fe" },
     o = { id: 2, s: "O" };
-  assert.ok(isIronOxygen(o, fe));
+  assert.ok(isSolidPair(o, fe));
   assert.equal(oxideLinkProblem(o, fe, []), null);
   assert.ok(oxideLinkProblem(o, fe, [{ a: 2, b: 3, n: 1 }]));
   assert.ok(

@@ -1,5 +1,5 @@
 import { covalentElements, metals } from "./bond-rules";
-import { isIronOxygen } from "./iron-oxides";
+import { isSolidPair } from "./iron-oxides";
 import { ionicCharges } from "./ions";
 import { getValences } from "./valence";
 import { usedValence, type Atom, type Bond } from "./molecule";
@@ -22,7 +22,7 @@ export function validateStructure(atoms: Atom[], bonds: Bond[]) {
       pairs.has(key) ||
       ![1, 2, 3].includes(n) ||
       ((metallic || oxide) && n !== 1) ||
-      (oxide && (metallic || !isIronOxygen(byId.get(a)!, byId.get(b)!)))
+      (oxide && (metallic || !isSolidPair(byId.get(a)!, byId.get(b)!)))
     )
       return false;
     pairs.add(key);

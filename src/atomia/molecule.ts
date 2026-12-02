@@ -1,4 +1,4 @@
-import { ironOxide } from "./iron-oxides";
+import { solidFormula, solidElements } from "./iron-oxides";
 import { atomicWeights } from "./atomic-weights";
 import { knownMolecules } from "./known-bonds";
 import { getValences } from "./valence";
@@ -43,27 +43,36 @@ export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
   if (lastNetwork?.oxide) {
     visit(lastNetwork.a);
     const members = atoms.filter((atom) => visited.has(atom.id));
-    const iron = members.filter((atom) => atom.s === "Fe").length;
-    const oxygen = members.length - iron;
-    const oxide = ironOxide(iron, oxygen);
+    const [metal, nonmetal] = solidElements(
+      atoms.find((a) => a.id === lastNetwork.a)!.s,
+      atoms.find((a) => a.id === lastNetwork.b)!.s,
+    )!;
+    const iron = members.filter((atom) => atom.s === metal).length;
+    const oxygen = members.filter((atom) => atom.s === nonmetal).length;
+    const oxide =
+      iron + oxygen === members.length
+        ? solidFormula(iron, oxygen, metal, nonmetal)
+        : undefined;
     return {
       oxideFragment: {
         oxide,
         iron,
         oxygen,
+        atomCount: members.length,
         contacts: bonds.filter((bond) => bond.oxide && visited.has(bond.a))
           .length,
       },
-      name: oxide?.name ?? "Fragment tlenku żelaza",
-      formula: oxide?.formula ?? "Fe–O",
+      name: oxide?.name ?? "Fragment ciała stałego",
+      formula: oxide?.formula ?? `${metal}–${nonmetal}`,
       molarMass: oxide
-        ? oxide.iron * atomicWeights.Fe! + oxide.oxygen * atomicWeights.O!
+        ? oxide.iron * atomicWeights[metal]! +
+          oxide.oxygen * atomicWeights[nonmetal]!
         : null,
       detail:
-        `Połączony fragment: Fe × ${iron}, O × ${oxygen}. ` +
+        `Połączony fragment: ${metal} × ${iron}, ${nonmetal} × ${oxygen}. ` +
         (oxide
           ? "Wzór jednostki formalnej wynika ze stosunku liczby atomów. Kreski oznaczają sąsiedztwo w schemacie ciała stałego."
-          : "Uzupełnij skład do stosunku Fe:O 1:1, 2:3 lub 3:4."),
+          : "Dopasuj skład połączonego fragmentu do wzoru związku."),
     };
   }
   const metallicBond = bonds.filter((bond) => bond.metallic).at(-1);
@@ -169,13 +178,19 @@ export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
       : null;
   // Konwencjonalna kolejność symboli w tych związkach wodoru.
   const displayFormula =
-    key === "H3N"
-      ? "NH₃"
-      : key === "ClH"
-        ? "HCl"
-        : key === "HO" && match
-          ? "OH•"
-          : formula || "—";
+    key === "O2S"
+      ? "SO₂"
+      : key === "FH"
+        ? "HF"
+        : key === "F6S"
+          ? "SF₆"
+          : key === "H3N"
+            ? "NH₃"
+            : key === "ClH"
+              ? "HCl"
+              : key === "HO" && match
+                ? "OH•"
+                : formula || "—";
   if (!atoms.length) {
     return {
       formula: displayFormula,
