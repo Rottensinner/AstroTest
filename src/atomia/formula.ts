@@ -4,6 +4,8 @@ export const notationExamples: Record<
   string,
   { condensed: string; smiles: string }
 > = {
+  Etanol: { condensed: "CH₃–CH₂–OH", smiles: "CCO" },
+  "Eter dimetylowy": { condensed: "CH₃–O–CH₃", smiles: "COC" },
   Benzen: { condensed: "C₆H₆", smiles: "c1ccccc1" },
   "Rodnik hydroksylowy": { condensed: "H–O•", smiles: "[OH]" },
   Woda: { condensed: "H–O–H", smiles: "O" },

@@ -4,14 +4,22 @@ import {
   isMetallic,
   metals,
 } from "./bond-rules";
-import { moleculeGeometry, projectGeometry, electronInfo } from "./geometry";
+import {
+  moleculeGeometry,
+  projectGeometry,
+  tetrahedralDiagram,
+  measuredBonds,
+  vanDerWaalsRadius,
+  electronInfo,
+} from "./geometry";
+import { chargeText, ionicCharges, ionicNotation } from "./ions";
 import { chemicalStatus } from "./validation";
 import { empiricalFormula, notationExamples } from "./formula";
 import { elementNames } from "./element-names";
 import { renderCrystalLattice } from "./crystal-lattice";
 import { allotropes } from "./allotropes";
 import { atomicWeights, formatMolarMass } from "./atomic-weights";
-import { bondLimit, describeValences } from "./valence";
+import { bondLimit, describeValences, getValences } from "./valence";
 import {
   summarizeMolecule,
   usedValence,
@@ -177,6 +185,28 @@ function inspectElement(symbol: string) {
   );
 }
 
+const ionButton = document.querySelector<HTMLButtonElement>("#toggle-ion")!;
+function editableIon() {
+  const atom = atoms.find((candidate) => candidate.id === selected);
+  if (
+    !atom ||
+    selectedBond ||
+    extraSelected.size ||
+    !ionicCharges[atom.s] ||
+    bonds.some((bond) => bond.a === atom.id || bond.b === atom.id)
+  )
+    return null;
+  return atom;
+}
+ionButton.addEventListener("click", () => {
+  const atom = editableIon();
+  if (!atom) return;
+  remember();
+  if (atom.charge) delete atom.charge;
+  else atom.charge = ionicCharges[atom.s];
+  render();
+});
+
 function removeAtom(id: number) {
   remember();
   atoms = atoms.filter((atom) => atom.id !== id);
@@ -265,21 +295,35 @@ function handleAtomClick(atom: Atom, multiple = false) {
 function render() {
   update();
   if (layoutMode.value === "auto" && geometry) {
-    const signature = JSON.stringify([...geometry.coordinates]);
+    const signature = geometrySignature();
     if (signature !== layoutSignature) applyGeometry();
   }
   const representation = view.value;
   projected =
-    ["space", "vsepr"].includes(representation) && geometry
-      ? projectGeometry(geometry.coordinates, yaw)
-      : null;
+    representation === "stereo" && geometry
+      ? tetrahedralDiagram(
+          geometry.centerId,
+          atoms.filter((a) => a.id !== geometry!.centerId).map((a) => a.id),
+          canvas.clientWidth,
+          canvas.clientHeight,
+        )
+      : ["space", "vsepr", "calotte"].includes(representation) && geometry
+        ? projectGeometry(
+            geometry.coordinates,
+            canvas.clientWidth,
+            canvas.clientHeight,
+            yaw,
+            Math.PI / 6,
+            representation === "calotte" ? 0.17 : 0.28,
+          )
+        : null;
   canvas.dataset.view = representation;
   canvas.classList.toggle(
     "hide-symbols",
     !hasLayer("symbols") &&
       !["structural", "lewis", "skeletal"].includes(representation),
   );
-  const textual = ["sum", "empirical", "condensed", "smiles"].includes(
+  const textual = ["sum", "empirical", "condensed", "smiles", "ionic"].includes(
     representation,
   );
   formulaView.hidden = !textual;
@@ -314,7 +358,9 @@ function render() {
     );
     el.classList.toggle(
       "unsatisfied",
-      !metals.has(a.s) && (bondLimit(a.s) ?? 0) > usedValence(bonds, a.id),
+      !a.charge &&
+        !metals.has(a.s) &&
+        !getValences(a.s)?.includes(usedValence(bonds, a.id)),
     );
     el.dataset.symbol = a.s;
     el.dataset.atomId = String(a.id);
@@ -333,7 +379,14 @@ function render() {
         String(selected === a.id || extraSelected.has(a.id)),
       );
     const strong = document.createElement("strong");
-    strong.textContent = a.s;
+    strong.textContent = a.s + chargeText(a.charge ?? 0);
+    if (representation === "calotte" && measuredBond) {
+      const unit =
+        (Math.min(canvas.clientWidth, canvas.clientHeight) * 0.17) /
+        measuredBond.length;
+      const diameter = 2 * unit * vanDerWaalsRadius[a.s]!;
+      el.style.width = el.style.height = diameter + "px";
+    }
     el.append(strong);
     const info = electronLayersAvailable ? electronInfo(a, bonds) : null;
     const badges = [
@@ -438,6 +491,36 @@ function draw() {
       continue;
     const a = projected?.get(first.id) ?? first;
     const c = projected?.get(second.id) ?? second;
+    let wedgeBond = false;
+    if (view.value === "stereo" && projected && geometry) {
+      const center = first.id === geometry.centerId ? a : c;
+      const end = first.id === geometry.centerId ? c : a;
+      const outer = first.id === geometry.centerId ? second : first;
+      const depth = projected.get(outer.id)!.depth;
+      if (Math.abs(depth) > 0.01) {
+        const x = (center.x * w) / 100,
+          y = (center.y * h) / 100;
+        const dx = ((end.x - center.x) * w) / 100,
+          dy = ((end.y - center.y) * h) / 100;
+        const length = Math.hypot(dx, dy) || 1;
+        const nx = (-dy / length) * 7,
+          ny = (dx / length) * 7;
+        const wedge = document.createElementNS(svg.namespaceURI!, "path");
+        const strokes = Array.from({ length: 10 }, (_, index) => {
+          const t = (index + 1) / 11;
+          return `M${x + (dx - nx) * t} ${y + (dy - ny) * t}l${2 * nx * t} ${2 * ny * t}`;
+        });
+        wedge.setAttribute(
+          "d",
+          depth > 0
+            ? `M${x} ${y}l${dx - nx} ${dy - ny}l${2 * nx} ${2 * ny}Z`
+            : strokes.join(" "),
+        );
+        wedge.setAttribute("class", depth > 0 ? "solid-wedge" : "hashed-wedge");
+        svg.append(wedge);
+        wedgeBond = true;
+      }
+    }
     const dx = ((c.x - a.x) * w) / 100,
       dy = ((c.y - a.y) * h) / 100,
       len = Math.hypot(dx, dy) || 1;
@@ -455,6 +538,7 @@ function draw() {
         "class",
         `bond${b.metallic ? " metallic" : ""}${selectedBond === b ? " bond-selected" : ""}`,
       );
+      if (wedgeBond) line.classList.add("wedge-target");
       if (i === 0) {
         line.setAttribute("tabindex", "0");
         line.setAttribute("role", "button");
@@ -495,13 +579,15 @@ function draw() {
       svg.append(line);
     }
   }
-  if ((hasLayer("length") && experimentalLength) || hasLayer("polarity")) {
+  if ((hasLayer("length") && measuredBond) || hasLayer("polarity")) {
     const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
     text.setAttribute("class", "geometry-label");
     text.setAttribute("x", String(w / 2));
     text.setAttribute("y", String(h * 0.79));
     text.textContent = [
-      hasLayer("length") ? `O–H ${experimentalLength} (pomiar)` : "",
+      hasLayer("length") && measuredBond
+        ? `${measuredBond.label} ${measuredBond.length.toLocaleString("pl-PL")} Å (pomiar)`
+        : "",
       hasLayer("polarity") ? "Wiązania O–H polarne · cząsteczka polarna" : "",
     ]
       .filter(Boolean)
@@ -528,7 +614,7 @@ function draw() {
   }
 }
 let electronLayersAvailable = false;
-let experimentalLength: string | null = null;
+let measuredBond: (typeof measuredBonds)[string];
 let polarWater = false;
 function update() {
   set("atom-count", String(atoms.length).padStart(2, "0") + " · LICZBA ATOMÓW");
@@ -559,25 +645,36 @@ function update() {
   polarWater = name === "Woda";
   // NIST CCCBDB, experimental bond length for gas-phase H₂O.
   // https://cccbdb.nist.gov/bondlengthmodel2x.asp?basis=7&method=4
-  experimentalLength = polarWater ? "0,958 Å" : null;
+  measuredBond = measuredBonds[name];
   electronLayersAvailable =
     Boolean(geometry || (recognized && name !== "Tlen")) &&
     atoms.every((atom) => Boolean(electronInfo(atom, bonds)));
+  const ion = editableIon();
+  ionButton.hidden = !ion;
+  if (ion)
+    ionButton.textContent = ion.charge
+      ? "Przywróć atom neutralny"
+      : "Utwórz jon " + ion.s + chargeText(ionicCharges[ion.s]!);
+  const ionic = ionicNotation(atoms);
+  const containsIons = atoms.some((atom) => atom.charge);
+  const netCharge = atoms.reduce((sum, atom) => sum + (atom.charge ?? 0), 0);
   const empirical = empiricalFormula(formula, atoms, bonds);
   const available: Record<string, boolean> = {
     ball: true,
-    calotte: true,
+    calotte: Boolean(
+      geometry && measuredBond && atoms.every((a) => vanDerWaalsRadius[a.s]),
+    ),
     structural: true,
-    sum: atoms.length > 0,
+    sum: atoms.length > 0 && !containsIons && !summary.metallicComposition,
     space: Boolean(geometry),
     vsepr: Boolean(geometry),
-    empirical: Boolean(empirical),
+    empirical: Boolean(empirical) && !containsIons,
     condensed: recognized,
     smiles: recognized,
     lewis: electronLayersAvailable,
     skeletal: ["Etan", "Eten", "Etyn", "Propan", "Benzen"].includes(name),
-    stereo: false,
-    ionic: false,
+    stereo: geometry?.kind === "AX4",
+    ionic: Boolean(ionic),
   };
   for (const option of view.options) {
     if (!option.value || !Object.hasOwn(available, option.value)) continue;
@@ -594,7 +691,7 @@ function update() {
         : key === "electrons" || key === "charge" || key === "pairs"
           ? !electronLayersAvailable
           : key === "length"
-            ? !experimentalLength
+            ? !measuredBond
             : key === "partial" || key === "polarity"
               ? !polarWater
               : key !== "symbols";
@@ -603,6 +700,7 @@ function update() {
       : "";
   }
   const values: Record<string, string | undefined> = {
+    ionic: ionic ?? undefined,
     sum: formula,
     empirical: empirical ?? undefined,
     condensed: notation?.condensed,
@@ -628,22 +726,36 @@ function update() {
   );
   set(
     "connection-charge",
-    electronLayersAvailable ? "0 · model neutralny" : "—",
+    containsIons
+      ? String(netCharge)
+      : electronLayersAvailable
+        ? "0 · model neutralny"
+        : "—",
   );
   set(
     "connection-type",
-    summary.metallicComposition
-      ? "Układ metaliczny"
-      : recognized
-        ? "Cząsteczka kowalencyjna"
-        : "Szkic",
+    containsIons
+      ? "Układ z jonami"
+      : summary.metallicComposition
+        ? "Układ metaliczny"
+        : recognized
+          ? "Cząsteczka kowalencyjna"
+          : "Szkic",
   );
   document.querySelector<HTMLElement>("#crystal-panel")!.hidden =
     !summary.metallicComposition;
   renderCrystalLattice(summary.metallicComposition);
-  set("connection-formula", formula);
-  set("connection-name", name);
-  set("connection-detail", detail);
+  set("connection-formula", ionic ?? formula);
+  set(
+    "connection-name",
+    ionic ? (atoms.length === 1 ? "Jon jednoatomowy" : "Wolne jony") : name,
+  );
+  set(
+    "connection-detail",
+    containsIons
+      ? "Ładunki nadano pojedynczym atomom. Model nie wyznacza struktury sieci jonowej."
+      : detail,
+  );
   const massLabel =
     formula === "—"
       ? "—"
@@ -660,6 +772,7 @@ const toggleTable = document.querySelector<HTMLButtonElement>("#toggle-table")!;
 const periodicTable = document.querySelector<HTMLElement>("#periodic-table")!;
 toggleTable.addEventListener("click", () => {
   const collapsed = toggleTable.getAttribute("aria-expanded") === "true";
+  periodicTable.classList.toggle("collapsed", collapsed);
   if (collapsed && periodicTable.contains(document.activeElement))
     toggleTable.focus();
   periodicTable.inert = collapsed;
@@ -667,7 +780,6 @@ toggleTable.addEventListener("click", () => {
     periodicTable
       .querySelector<HTMLInputElement>("input")
       ?.focus({ preventScroll: true });
-  periodicTable.classList.toggle("collapsed", collapsed);
   toggleTable.setAttribute("aria-expanded", String(!collapsed));
   toggleTable.textContent = collapsed ? "Układ okresowy ↑" : "Zwiń tablicę ↓";
 });
@@ -713,15 +825,31 @@ copy.addEventListener("click", async () => {
     set("status", "Zaznacz tekst zapisu SMILES, aby go skopiować.");
   }
 });
+function geometrySignature() {
+  return JSON.stringify([
+    canvas.clientWidth,
+    canvas.clientHeight,
+    ...(geometry?.coordinates ?? []),
+  ]);
+}
 function applyGeometry() {
   if (!geometry) return;
-  const positions = projectGeometry(geometry.coordinates);
+  const planar = [...geometry.coordinates.values()].every(
+    (point) => point[2] === 0,
+  );
+  const positions = projectGeometry(
+    geometry.coordinates,
+    canvas.clientWidth,
+    canvas.clientHeight,
+    planar ? 0 : 0.46,
+    planar ? 0 : Math.PI / 6,
+  );
   for (const atom of atoms) {
     const { x, y } = positions.get(atom.id)!;
     atom.x = x;
     atom.y = y;
   }
-  layoutSignature = JSON.stringify([...geometry.coordinates]);
+  layoutSignature = geometrySignature();
 }
 layoutMode.addEventListener("change", () => {
   if (layoutMode.value === "free") {
@@ -859,6 +987,8 @@ function initialize() {
     { a: 0, b: 2, n: 1 },
   ];
   next = 3;
+  geometry = moleculeGeometry(atoms, bonds);
+  applyGeometry();
   render();
 }
 // Szukaj wolnego miejsca, zaczynając od sąsiedztwa końca łańcucha.
@@ -1013,5 +1143,5 @@ document.addEventListener("keydown", (event) => {
     updateCamera();
   }
 });
-new ResizeObserver(draw).observe(canvas);
+new ResizeObserver(render).observe(canvas);
 initialize();

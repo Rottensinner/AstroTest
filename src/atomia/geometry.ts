@@ -146,20 +146,33 @@ export function moleculeGeometry(atoms: Atom[], bonds: Bond[]) {
   if (!info || info.unpaired || !environments.has(key)) return null;
   const shape = shapes[`${neighbors.length}:${info.pairs}`];
   if (!shape) return null;
+  // NIST CCCBDB, gazowa woda: https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185
+  const water = key === "O H1 H1";
+  const points = water ? [planar(-52.25), planar(52.25)] : shape.points;
   return {
     ...shape,
+    centerId: center.id,
+    angle: water ? "104,5° (pomiar)" : shape.angle,
     kind: `AX${neighbors.length}${info.pairs ? "E" + info.pairs : ""}`,
     coordinates: new Map<number, Point>([
       [center.id, [0, 0, 0]],
       ...neighbors.map(({ atom }, index): [number, Point] => [
         atom.id,
-        shape.points[index],
+        points[index],
       ]),
     ]),
   };
 }
 
-export function projectGeometry(coordinates: Map<number, Point>, yaw = 0.46) {
+export function projectGeometry(
+  coordinates: Map<number, Point>,
+  width: number,
+  height: number,
+  yaw = 0.46,
+  tilt = Math.PI / 6,
+  scale = 0.28,
+) {
+  const radius = Math.max(1, Math.min(width, height) * scale);
   return new Map(
     [...coordinates].map(([id, [x, y, z]]) => {
       const horizontal = x * Math.cos(yaw) + z * Math.sin(yaw);
@@ -167,11 +180,57 @@ export function projectGeometry(coordinates: Map<number, Point>, yaw = 0.46) {
       return [
         id,
         {
-          x: 50 + horizontal * 24,
-          y: 50 + (y * 0.86 + depth * 0.5) * 32,
-          depth,
+          x: 50 + (horizontal * radius * 100) / Math.max(1, width),
+          y:
+            50 +
+            ((y * Math.cos(tilt) + depth * Math.sin(tilt)) * radius * 100) /
+              Math.max(1, height),
+          depth: depth * Math.cos(tilt) - y * Math.sin(tilt),
         },
       ];
     }),
   );
 }
+
+// Klin i kreskowanie pokazują kierunek dwóch wiązań w konwencjonalnym rysunku AX4.
+export function tetrahedralDiagram(
+  center: number,
+  neighbors: number[],
+  width: number,
+  height: number,
+) {
+  const size = Math.min(width, height) * 0.26;
+  const offsets = [
+    [-0.8, -0.75, 0],
+    [0.8, -0.75, 0],
+    [-0.48, 0.9, 1],
+    [0.48, 0.9, -1],
+  ];
+  const points = new Map([[center, { x: 50, y: 50, depth: 0 }]]);
+  neighbors.forEach((id, i) => {
+    const [x, y, depth] = offsets[i];
+    points.set(id, {
+      x: 50 + (100 * x * size) / Math.max(1, width),
+      y: 50 + (100 * y * size) / Math.max(1, height),
+      depth,
+    });
+  });
+  return points;
+}
+
+// Promienie Bondiego w Å (doi:10.1021/j100785a001).
+export const vanDerWaalsRadius: Readonly<Partial<Record<string, number>>> = {
+  H: 1.2,
+  C: 1.7,
+  N: 1.55,
+  O: 1.52,
+};
+// Długości z gazowych struktur doświadczalnych NIST CCCBDB (expgeom2x.asp).
+export const measuredBonds: Readonly<
+  Partial<Record<string, { label: string; length: number }>>
+> = {
+  Woda: { label: "O–H", length: 0.958 },
+  Metan: { label: "C–H", length: 1.087 },
+  Amoniak: { label: "N–H", length: 1.012 },
+  "Dwutlenek węgla": { label: "C–O", length: 1.162 },
+};

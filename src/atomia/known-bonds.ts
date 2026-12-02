@@ -1,6 +1,11 @@
 export const knownMolecules: Readonly<
   Partial<Record<string, readonly [string, string, string]>>
 > = {
+  C2H6O: [
+    "Etanol",
+    "Grupa hydroksylowa na końcu dwuwęglowego łańcucha.",
+    "C-C:1 C-H:1 C-H:1 C-H:1 C-H:1 C-H:1 C-O:1 H-O:1",
+  ],
   H2O: [
     "Woda",
     "Dwa pojedyncze wiązania między tlenem a wodorem.",

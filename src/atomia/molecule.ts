@@ -2,7 +2,13 @@ import { atomicWeights } from "./atomic-weights";
 import { knownMolecules } from "./known-bonds";
 import { getValences } from "./valence";
 
-export type Atom = { id: number; s: string; x: number; y: number };
+export type Atom = {
+  id: number;
+  s: string;
+  x: number;
+  y: number;
+  charge?: number;
+};
 export type Bond = { a: number; b: number; n: number; metallic?: true };
 export function usedValence(bonds: Bond[], id: number) {
   return bonds.reduce(
@@ -100,17 +106,21 @@ export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
   const match =
     example?.[2] === signature
       ? example
-      : benzene
-        ? [
-            "Benzen",
-            "Pierścień aromatyczny. Naprzemienne wiązania przedstawiają zapis Kekulégo.",
-          ]
-        : connected && key === "HO" && signature === "H-O:1"
+      : complete &&
+          key === "C2H6O" &&
+          signature === "C-H:1 C-H:1 C-H:1 C-H:1 C-H:1 C-H:1 C-O:1 C-O:1"
+        ? ["Eter dimetylowy", "Atom tlenu pomiędzy dwiema grupami metylowymi."]
+        : benzene
           ? [
-              "Rodnik hydroksylowy",
-              "Jeden niesparowany elektron na atomie tlenu.",
+              "Benzen",
+              "Pierścień aromatyczny. Naprzemienne wiązania przedstawiają zapis Kekulégo.",
             ]
-          : undefined;
+          : connected && key === "HO" && signature === "H-O:1"
+            ? [
+                "Rodnik hydroksylowy",
+                "Jeden niesparowany elektron na atomie tlenu.",
+              ]
+            : undefined;
   const molarMass =
     order.length && order.every((symbol) => atomicWeights[symbol] !== undefined)
       ? order.reduce(
