@@ -1,4 +1,5 @@
 import { covalentElements, metals } from "./bond-rules";
+import { isIronOxygen } from "./iron-oxides";
 import { ionicCharges } from "./ions";
 import { getValences } from "./valence";
 import { usedValence, type Atom, type Bond } from "./molecule";
@@ -10,8 +11,9 @@ export function validateStructure(atoms: Atom[], bonds: Bond[]) {
     atoms.some((atom) => !Number.isSafeInteger(atom.id) || atom.id < 0)
   )
     return false;
+  const byId = new Map(atoms.map((atom) => [atom.id, atom]));
   const pairs = new Set<string>();
-  for (const { a, b, n, metallic } of bonds) {
+  for (const { a, b, n, metallic, oxide } of bonds) {
     const key = [a, b].sort((a, b) => a - b).join(":");
     if (
       a === b ||
@@ -19,7 +21,8 @@ export function validateStructure(atoms: Atom[], bonds: Bond[]) {
       !ids.has(b) ||
       pairs.has(key) ||
       ![1, 2, 3].includes(n) ||
-      (metallic && n !== 1)
+      ((metallic || oxide) && n !== 1) ||
+      (oxide && (metallic || !isIronOxygen(byId.get(a)!, byId.get(b)!)))
     )
       return false;
     pairs.add(key);

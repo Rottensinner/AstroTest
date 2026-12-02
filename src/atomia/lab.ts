@@ -1,3 +1,4 @@
+import { isIronOxygen, oxideLinkProblem } from "./iron-oxides";
 import {
   availableOrder,
   bondingProblem,
@@ -254,10 +255,34 @@ function handleAtomClick(atom: Atom, multiple = false) {
   }
 
   const bond = findBond(first, atom);
-  if (isMetallic(first, atom)) {
+  const oxide = isIronOxygen(first, atom);
+  const mixed = oxideLinkProblem(first, atom, bonds);
+  if (mixed && !bond) {
+    set("status", mixed);
+    return;
+  }
+  if (
+    oxide &&
+    (tool.value === "double" ||
+      tool.value === "triple" ||
+      (tool.value === "chain" && bondOrder.value !== "1"))
+  ) {
+    set(
+      "status",
+      "Użyj pojedynczego połączenia, aby zaznaczyć sąsiedztwo Fe–O w tlenku.",
+    );
+    return;
+  }
+  if (oxide || isMetallic(first, atom)) {
     remember();
     if (bond) bonds = bonds.filter((candidate) => candidate !== bond);
-    else bonds.push({ a: first.id, b: atom.id, n: 1, metallic: true });
+    else
+      bonds.push({
+        a: first.id,
+        b: atom.id,
+        n: 1,
+        ...(oxide ? { oxide: true } : { metallic: true }),
+      });
     selected = tool.value === "chain" ? atom.id : null;
     render();
     return;
@@ -356,9 +381,13 @@ function render() {
         selected !== a.id &&
         ["bond", "double", "triple", "chain"].includes(tool.value),
     );
+    const oxideSite = bonds.some(
+      (b) => b.oxide && (b.a === a.id || b.b === a.id),
+    );
     el.classList.toggle(
       "unsatisfied",
-      !a.charge &&
+      !oxideSite &&
+        !a.charge &&
         !metals.has(a.s) &&
         !getValences(a.s)?.includes(usedValence(bonds, a.id)),
     );
@@ -371,7 +400,7 @@ function render() {
     const metallic = metals.has(a.s);
     el.setAttribute(
       "aria-label",
-      `${tool.value === "erase" ? "Usuń atom" : "Atom"} ${a.s}, ${metallic ? "może dołączyć do sieci metalicznej" : limit === null ? "brak danych o wiązaniach" : `wykorzystane wiązania ${used} z ${limit}`}`,
+      `${tool.value === "erase" ? "Usuń atom" : "Atom"} ${a.s}, ${oxideSite ? "atom w schemacie tlenku żelaza" : metallic ? "może dołączyć do sieci metalicznej" : limit === null ? "brak danych o wiązaniach" : `wykorzystane wiązania ${used} z ${limit}`}`,
     );
     if (tool.value !== "erase")
       el.setAttribute(
@@ -536,7 +565,7 @@ function draw() {
       line.setAttribute("y2", String((c.y * h) / 100 + (dx / len) * offset));
       line.setAttribute(
         "class",
-        `bond${b.metallic ? " metallic" : ""}${selectedBond === b ? " bond-selected" : ""}`,
+        `bond${b.oxide ? " oxide" : b.metallic ? " metallic" : ""}${selectedBond === b ? " bond-selected" : ""}`,
       );
       if (wedgeBond) line.classList.add("wedge-target");
       if (i === 0) {
@@ -544,7 +573,7 @@ function draw() {
         line.setAttribute("role", "button");
         line.setAttribute(
           "aria-label",
-          `Wiązanie ${first.s}–${second.s}${b.metallic ? " metaliczne" : `, rząd ${b.n}`}`,
+          `Wiązanie ${first.s}–${second.s}${b.oxide ? " · sąsiedztwo w tlenku" : b.metallic ? " metaliczne" : `, rząd ${b.n}`}`,
         );
         const select = () => {
           if (tool.value === "pan") return;
@@ -554,7 +583,11 @@ function draw() {
           set("element-mass", `${first.s}–${second.s}`);
           set(
             "element-valence",
-            b.metallic ? "Wiązanie metaliczne" : `Rząd wiązania: ${b.n}`,
+            b.oxide
+              ? "Sąsiedztwo w schemacie tlenku"
+              : b.metallic
+                ? "Wiązanie metaliczne"
+                : `Rząd wiązania: ${b.n}`,
           );
           set("element-allotropes", "");
           if (tool.value === "erase") deleteSelection();
@@ -655,7 +688,8 @@ function update() {
     ionButton.textContent = ion.charge
       ? "Przywróć atom neutralny"
       : "Utwórz jon " + ion.s + chargeText(ionicCharges[ion.s]!);
-  const ionic = ionicNotation(atoms);
+  const fragment = summary.oxideFragment;
+  const ionic = fragment?.oxide?.ionic ?? ionicNotation(atoms);
   const containsIons = atoms.some((atom) => atom.charge);
   const netCharge = atoms.reduce((sum, atom) => sum + (atom.charge ?? 0), 0);
   const empirical = empiricalFormula(formula, atoms, bonds);
@@ -665,10 +699,14 @@ function update() {
       geometry && measuredBond && atoms.every((a) => vanDerWaalsRadius[a.s]),
     ),
     structural: true,
-    sum: atoms.length > 0 && !containsIons && !summary.metallicComposition,
+    sum: fragment
+      ? Boolean(fragment.oxide)
+      : atoms.length > 0 && !containsIons && !summary.metallicComposition,
     space: Boolean(geometry),
     vsepr: Boolean(geometry),
-    empirical: Boolean(empirical) && !containsIons,
+    empirical: fragment
+      ? Boolean(fragment.oxide)
+      : Boolean(empirical) && !containsIons,
     condensed: recognized,
     smiles: recognized,
     lewis: electronLayersAvailable,
@@ -702,7 +740,7 @@ function update() {
   const values: Record<string, string | undefined> = {
     ionic: ionic ?? undefined,
     sum: formula,
-    empirical: empirical ?? undefined,
+    empirical: fragment?.oxide?.formula ?? empirical ?? undefined,
     condensed: notation?.condensed,
     smiles: notation?.smiles,
   };
@@ -710,14 +748,23 @@ function update() {
   copy.hidden = view.value !== "smiles";
   set(
     "connection-status",
-    chemicalStatus(
-      atoms,
-      bonds,
-      recognized,
-      Boolean(summary.metallicComposition),
-    ),
+    fragment
+      ? fragment.oxide
+        ? "Rozpoznany skład tlenku"
+        : "Skład poza katalogiem tlenków"
+      : chemicalStatus(
+          atoms,
+          bonds,
+          recognized,
+          Boolean(summary.metallicComposition),
+        ),
   );
-  set("connection-counts", `${atoms.length} atomów · ${bonds.length} wiązań`);
+  set(
+    "connection-counts",
+    fragment
+      ? `${fragment.iron + fragment.oxygen} atomów · ${fragment.contacts} połączeń w fragmencie`
+      : `${atoms.length} atomów · ${bonds.length} wiązań`,
+  );
   set(
     "connection-geometry",
     geometry
@@ -726,33 +773,43 @@ function update() {
   );
   set(
     "connection-charge",
-    containsIons
-      ? String(netCharge)
-      : electronLayersAvailable
-        ? "0 · model neutralny"
-        : "—",
+    fragment
+      ? fragment.oxide
+        ? "0 · jednostka formalna"
+        : "—"
+      : containsIons
+        ? String(netCharge)
+        : electronLayersAvailable
+          ? "0 · model neutralny"
+          : "—",
   );
   set(
     "connection-type",
-    containsIons
-      ? "Układ z jonami"
-      : summary.metallicComposition
-        ? "Układ metaliczny"
-        : recognized
-          ? "Cząsteczka kowalencyjna"
-          : "Szkic",
+    fragment
+      ? "Schemat tlenku żelaza"
+      : containsIons
+        ? "Układ z jonami"
+        : summary.metallicComposition
+          ? "Układ metaliczny"
+          : recognized
+            ? "Cząsteczka kowalencyjna"
+            : "Szkic",
   );
   document.querySelector<HTMLElement>("#crystal-panel")!.hidden =
     !summary.metallicComposition;
   renderCrystalLattice(summary.metallicComposition);
-  set("connection-formula", ionic ?? formula);
+  set("connection-formula", fragment ? formula : (ionic ?? formula));
   set(
     "connection-name",
-    ionic ? (atoms.length === 1 ? "Jon jednoatomowy" : "Wolne jony") : name,
+    !fragment && ionic
+      ? atoms.length === 1
+        ? "Jon jednoatomowy"
+        : "Wolne jony"
+      : name,
   );
   set(
     "connection-detail",
-    containsIons
+    !fragment && containsIons
       ? "Ładunki nadano pojedynczym atomom. Model nie wyznacza struktury sieci jonowej."
       : detail,
   );
@@ -1058,10 +1115,17 @@ function addAtom(symbol: string, position?: { x: number; y: number }) {
   const order = Number(bondOrder.value);
   const atom = { id: next, s: symbol, ...(position ?? findPosition(anchor)) };
   const metallic = anchor && isMetallic(anchor, atom);
+  const oxide = anchor && isIronOxygen(anchor, atom);
+  const networkProblem = anchor && oxideLinkProblem(anchor, atom, bonds);
+  if (networkProblem || (oxide && order !== 1)) {
+    set("status", networkProblem ?? "Ustaw krotność 1 dla schematu Fe–O.");
+    return;
+  }
   const problem = anchor && bondingProblem(anchor, atom);
   if (
     anchor &&
     !metallic &&
+    !oxide &&
     (problem || order > availableOrder(anchor, atom, 0, bonds))
   ) {
     set(
@@ -1077,9 +1141,11 @@ function addAtom(symbol: string, position?: { x: number; y: number }) {
   atoms.push(atom);
   if (anchor) {
     bonds.push(
-      metallic
-        ? { a: anchor.id, b: atom.id, n: 1, metallic: true }
-        : { a: anchor.id, b: atom.id, n: order },
+      oxide
+        ? { a: anchor.id, b: atom.id, n: 1, oxide: true }
+        : metallic
+          ? { a: anchor.id, b: atom.id, n: 1, metallic: true }
+          : { a: anchor.id, b: atom.id, n: order },
     );
   }
   selected = chainMode ? atom.id : null;

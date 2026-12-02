@@ -1,3 +1,4 @@
+import { ironOxide } from "./iron-oxides";
 import { atomicWeights } from "./atomic-weights";
 import { knownMolecules } from "./known-bonds";
 import { getValences } from "./valence";
@@ -9,11 +10,20 @@ export type Atom = {
   y: number;
   charge?: number;
 };
-export type Bond = { a: number; b: number; n: number; metallic?: true };
+export type Bond = {
+  a: number;
+  b: number;
+  n: number;
+  metallic?: true;
+  oxide?: true;
+};
 export function usedValence(bonds: Bond[], id: number) {
   return bonds.reduce(
     (total, bond) =>
-      total + (!bond.metallic && (bond.a === id || bond.b === id) ? bond.n : 0),
+      total +
+      (!bond.metallic && !bond.oxide && (bond.a === id || bond.b === id)
+        ? bond.n
+        : 0),
     0,
   );
 }
@@ -27,6 +37,35 @@ export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
       .filter((b) => b.a === id || b.b === id)
       .forEach((b) => visit(b.a === id ? b.b : b.a));
   };
+  const lastNetwork = bonds
+    .filter((bond) => bond.oxide || bond.metallic)
+    .at(-1);
+  if (lastNetwork?.oxide) {
+    visit(lastNetwork.a);
+    const members = atoms.filter((atom) => visited.has(atom.id));
+    const iron = members.filter((atom) => atom.s === "Fe").length;
+    const oxygen = members.length - iron;
+    const oxide = ironOxide(iron, oxygen);
+    return {
+      oxideFragment: {
+        oxide,
+        iron,
+        oxygen,
+        contacts: bonds.filter((bond) => bond.oxide && visited.has(bond.a))
+          .length,
+      },
+      name: oxide?.name ?? "Fragment tlenku żelaza",
+      formula: oxide?.formula ?? "Fe–O",
+      molarMass: oxide
+        ? oxide.iron * atomicWeights.Fe! + oxide.oxygen * atomicWeights.O!
+        : null,
+      detail:
+        `Połączony fragment: Fe × ${iron}, O × ${oxygen}. ` +
+        (oxide
+          ? "Wzór jednostki formalnej wynika ze stosunku liczby atomów. Kreski oznaczają sąsiedztwo w schemacie ciała stałego."
+          : "Uzupełnij skład do stosunku Fe:O 1:1, 2:3 lub 3:4."),
+    };
+  }
   const metallicBond = bonds.filter((bond) => bond.metallic).at(-1);
   if (metallicBond) visit(metallicBond.a);
   else if (atoms.length) visit(atoms[0].id);
