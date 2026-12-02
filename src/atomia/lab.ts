@@ -258,6 +258,8 @@ function handleAtomClick(atom: Atom, multiple = false) {
   const oxide = isSolidPair(first, atom);
   if (
     oxide &&
+    first.s !== "Fe" &&
+    atom.s !== "Fe" &&
     (tool.value === "double" ||
       tool.value === "triple" ||
       (tool.value === "chain" && bondOrder.value !== "1"))
@@ -268,20 +270,10 @@ function handleAtomClick(atom: Atom, multiple = false) {
     );
     return;
   }
-  if (oxide && !bond && availableOrder(first, atom, 0, bonds) < 1) {
-    set("status", "Osiągnięto limit połączeń jednego z atomów.");
-    return;
-  }
-  if (oxide || isMetallic(first, atom)) {
+  if (isMetallic(first, atom)) {
     remember();
     if (bond) bonds = bonds.filter((candidate) => candidate !== bond);
-    else
-      bonds.push({
-        a: first.id,
-        b: atom.id,
-        n: 1,
-        ...(oxide ? { oxide: true } : { metallic: true }),
-      });
+    else bonds.push({ a: first.id, b: atom.id, n: 1, metallic: true });
     selected = tool.value === "chain" ? atom.id : null;
     render();
     return;
@@ -310,7 +302,13 @@ function handleAtomClick(atom: Atom, multiple = false) {
   if (bond?.n !== desired) remember();
   if (desired === 0) bonds = bonds.filter((candidate) => candidate !== bond);
   else if (bond) bond.n = desired;
-  else bonds.push({ a: first.id, b: atom.id, n: desired });
+  else
+    bonds.push({
+      a: first.id,
+      b: atom.id,
+      n: desired,
+      ...(oxide ? { oxide: true } : {}),
+    });
 
   selected = chainMode ? atom.id : null;
   render();
@@ -564,7 +562,7 @@ function draw() {
       line.setAttribute("y2", String((c.y * h) / 100 + (dx / len) * offset));
       line.setAttribute(
         "class",
-        `bond${b.oxide ? " oxide" : b.metallic ? " metallic" : ""}${selectedBond === b ? " bond-selected" : ""}`,
+        `bond${b.oxide && first.s !== "Fe" && second.s !== "Fe" ? " oxide" : b.metallic ? " metallic" : ""}${selectedBond === b ? " bond-selected" : ""}`,
       );
       if (wedgeBond) line.classList.add("wedge-target");
       if (i === 0) {
@@ -1115,7 +1113,7 @@ function addAtom(symbol: string, position?: { x: number; y: number }) {
   const atom = { id: next, s: symbol, ...(position ?? findPosition(anchor)) };
   const metallic = anchor && isMetallic(anchor, atom);
   const oxide = anchor && isSolidPair(anchor, atom);
-  if (oxide && order !== 1) {
+  if (oxide && anchor?.s !== "Fe" && symbol !== "Fe" && order !== 1) {
     set("status", "Ustaw krotność 1 dla schematu ciała stałego.");
     return;
   }
@@ -1139,7 +1137,7 @@ function addAtom(symbol: string, position?: { x: number; y: number }) {
   if (anchor) {
     bonds.push(
       oxide
-        ? { a: anchor.id, b: atom.id, n: 1, oxide: true }
+        ? { a: anchor.id, b: atom.id, n: order, oxide: true }
         : metallic
           ? { a: anchor.id, b: atom.id, n: 1, metallic: true }
           : { a: anchor.id, b: atom.id, n: order },

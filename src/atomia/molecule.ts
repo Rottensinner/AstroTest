@@ -55,26 +55,43 @@ export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
       bonds.every((bond) => bond.oxide)
         ? solidFormula(iron, oxygen, metal, nonmetal)
         : undefined;
+    const ironOrder = members
+      .filter((atom) => atom.s === "Fe")
+      .map((atom) =>
+        bonds
+          .filter((bond) => bond.a === atom.id || bond.b === atom.id)
+          .reduce((sum, bond) => sum + bond.n, 0),
+      );
+    const exact =
+      oxide?.formula === "FeO"
+        ? members.length === 2 && bonds.length === 1 && bonds[0].n === 2
+        : oxide?.formula === "Fe₂O₃"
+          ? members.length === 5 &&
+            bonds.length === 4 &&
+            ironOrder.every((order) => order === 3) &&
+            bonds.filter((bond) => bond.n === 2).length === 2
+          : true;
+    const match = exact ? oxide : undefined;
     return {
       oxideFragment: {
-        oxide,
+        oxide: match,
         iron,
         oxygen,
         atomCount: members.length,
         contacts: bonds.filter((bond) => bond.oxide && visited.has(bond.a))
           .length,
       },
-      name: oxide?.name ?? "Fragment ciała stałego",
-      formula: oxide?.formula ?? `${metal}–${nonmetal}`,
-      molarMass: oxide
-        ? oxide.iron * atomicWeights[metal]! +
-          oxide.oxygen * atomicWeights[nonmetal]!
+      name: match?.name ?? "Fragment ciała stałego",
+      formula: match?.formula ?? `${metal}–${nonmetal}`,
+      molarMass: match
+        ? match.iron * atomicWeights[metal]! +
+          match.oxygen * atomicWeights[nonmetal]!
         : null,
       detail:
         `Połączony fragment: ${metal} × ${iron}, ${nonmetal} × ${oxygen}. ` +
-        (oxide
+        (match
           ? "Wzór jednostki formalnej wynika ze stosunku liczby atomów. Kreski oznaczają sąsiedztwo w schemacie ciała stałego."
-          : "Dopasuj skład połączonego fragmentu do wzoru związku."),
+          : "Dopasuj skład i krotności wiązań do wzoru związku."),
     };
   }
   const metallicBond = bonds.filter((bond) => bond.metallic).at(-1);
