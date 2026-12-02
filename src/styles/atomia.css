@@ -1,0 +1,774 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg: #f5f7f6;
+  --canvas: #fafbfa;
+  --white: #fff;
+  --line: #e2e7e4;
+  --ink: #24332d;
+  --muted: #75827c;
+  --secondary: #596961;
+  --accent: #267c59;
+  --active: #e4f2ea;
+  --error: #dc4848;
+  --warning: #d99a36;
+  --radius: 8px;
+  font:
+    14px Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button,
+select,
+input[type="search"] {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  min-height: 34px;
+  padding: 5px 9px;
+}
+button:hover,
+select:hover {
+  background: var(--active);
+}
+button[aria-pressed="true"],
+button:active {
+  background: var(--active);
+  color: var(--accent);
+}
+button:disabled,
+option:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+button:disabled {
+  opacity: 0.6;
+  background: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+main {
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr) auto;
+  height: 100dvh;
+  min-height: 430px;
+}
+.editor-header,
+.element-dock {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 12px;
+}
+.editor-header h1 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  margin: 0;
+}
+.view-menu {
+  position: relative;
+  z-index: 20;
+}
+.view-menu summary {
+  list-style: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.view-menu summary::-webkit-details-marker {
+  display: none;
+}
+.view-options {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  display: grid;
+  gap: 8px;
+  width: min(295px, 85vw);
+  max-height: 75dvh;
+  overflow: auto;
+  background: var(--white);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px #24332d12;
+}
+.view-options fieldset {
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px 10px;
+}
+.view-options fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.view-options input {
+  accent-color: var(--accent);
+}
+.view-options label:has(input:disabled) {
+  color: var(--muted);
+}
+.lab {
+  display: grid;
+  grid-template-columns: 53px minmax(0, 1fr);
+  min-height: 0;
+}
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 4px;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: var(--white);
+}
+.editor-toolbar button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  border-color: transparent;
+  padding: 5px;
+}
+.editor-toolbar svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tool-divider {
+  width: 26px;
+  border-top: 1px solid var(--line);
+  margin: 3px 0;
+}
+.workspace {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  background: var(--canvas);
+}
+#canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  background: radial-gradient(circle, #dce5df 1px, transparent 1px) 0 0 / 18px
+    18px;
+}
+#canvas:focus-visible {
+  outline-offset: -2px;
+}
+#canvas[data-tool="pan"] {
+  cursor: grab;
+}
+#canvas[data-tool="pan"]:active,
+.atom.dragging {
+  cursor: grabbing;
+}
+#bonds,
+#atoms {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.atom {
+  --atom-color: #e5ece8;
+  --atom-ink: #24332d;
+  pointer-events: auto;
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-content: center;
+  width: 53px;
+  height: 53px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #24332d24;
+  background: var(--atom-color);
+  color: var(--atom-ink);
+  box-shadow:
+    inset 0 -3px 2px #11241b16,
+    0 2px 3px #11241b18;
+  user-select: none;
+  touch-action: none;
+  transition:
+    box-shadow 150ms,
+    outline-color 150ms;
+}
+.atom:hover,
+.atom:active,
+.atom[aria-pressed="true"] {
+  background: var(--atom-color);
+  color: var(--atom-ink);
+}
+.atom:hover {
+  box-shadow: 0 0 0 3px var(--active);
+}
+.atom strong {
+  font-size: 20px;
+  font-weight: 600;
+}
+.atom small {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 2px;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  padding: 1px 3px;
+  white-space: nowrap;
+}
+.atom.unsatisfied {
+  border-style: dashed;
+}
+.atom.ready:hover,
+.atom.selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.atom.invalid {
+  outline: 2px solid var(--error);
+  outline-offset: 3px;
+}
+.atom.dragging {
+  z-index: 30 !important;
+}
+.atom[data-symbol="H"] {
+  --atom-color: #fff;
+  width: 38px;
+  height: 38px;
+}
+.atom[data-symbol="C"] {
+  --atom-color: #374151;
+  --atom-ink: #fff;
+}
+.atom[data-symbol="O"] {
+  --atom-color: #ef4444;
+  --atom-ink: #220e0e;
+}
+.atom[data-symbol="N"] {
+  --atom-color: #3b82f6;
+  --atom-ink: #091c3a;
+}
+.atom[data-symbol="S"] {
+  --atom-color: #eab308;
+}
+.atom[data-symbol="P"] {
+  --atom-color: #f97316;
+}
+.atom[data-symbol="Cl"] {
+  --atom-color: #22c55e;
+}
+.atom[data-symbol="F"] {
+  --atom-color: #90d85a;
+}
+.atom[data-symbol="Br"] {
+  --atom-color: #924438;
+  --atom-ink: #fff;
+}
+.atom[data-symbol="I"] {
+  --atom-color: #8b5cf6;
+  --atom-ink: #180e2f;
+}
+.atom[data-symbol="Cu"] {
+  --atom-color: #e6b49b;
+}
+.atom[data-symbol="Zn"] {
+  --atom-color: #d3dce2;
+}
+#canvas.compact .atom {
+  width: 38px;
+  height: 38px;
+}
+#canvas.compact .atom strong {
+  font-size: 15px;
+}
+#canvas[data-view="calotte"] .atom {
+  scale: 1.55;
+}
+#canvas[data-view="calotte"] .bond {
+  opacity: 0.25;
+}
+#canvas[data-view="structural"] .atom,
+#canvas[data-view="lewis"] .atom,
+#canvas[data-view="skeletal"] .atom {
+  color: var(--ink);
+  background: var(--canvas);
+  border-color: transparent;
+  box-shadow: none;
+  width: 34px;
+  height: 34px;
+}
+#canvas[data-view="skeletal"] .atom[data-symbol="C"] {
+  width: 12px;
+  height: 12px;
+  min-height: 0;
+  background: transparent;
+}
+#canvas[data-view="skeletal"] .atom[data-symbol="C"] strong,
+.hide-symbols .atom strong {
+  opacity: 0;
+}
+.bond {
+  stroke: #64776c;
+  stroke-width: 4;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.bond:hover,
+.bond:focus-visible,
+.bond.bond-selected {
+  stroke: var(--accent);
+  stroke-width: 7;
+}
+.bond.metallic {
+  stroke: #8a6743;
+  stroke-dasharray: 4 8;
+}
+.geometry-label {
+  fill: var(--ink);
+  text-anchor: middle;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--canvas);
+  stroke-width: 5px;
+  pointer-events: none;
+}
+#formula-view {
+  position: absolute;
+  inset: 15% 5%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+}
+#formula-text {
+  font-size: clamp(24px, 6vw, 64px);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+#copy-formula {
+  font-size: 13px;
+}
+.molecule-summary,
+.element-info,
+.canvas-context,
+.crystal-panel {
+  position: absolute;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 5px #14281d0a;
+  z-index: 10;
+}
+.molecule-summary {
+  top: 12px;
+  right: 12px;
+  max-width: min(340px, calc(100% - 24px));
+}
+.molecule-summary summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+}
+.molecule-summary summary::-webkit-details-marker {
+  display: none;
+}
+.molecule-summary strong,
+.molecule-summary small {
+  display: block;
+}
+.molecule-summary small {
+  color: var(--secondary);
+  font-size: 12px;
+}
+#connection-formula {
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  max-width: 45%;
+}
+.molecule-properties {
+  border-top: 1px solid var(--line);
+  padding: 8px 12px;
+  font-size: 12px;
+  max-height: 38dvh;
+  overflow: auto;
+}
+.molecule-properties p {
+  margin: 0;
+  line-height: 1.5;
+}
+.molecule-properties dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 10px;
+}
+.molecule-properties dd {
+  margin: 0;
+}
+.molecule-properties dt {
+  font-weight: 600;
+}
+.canvas-bottom {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 5px 10px;
+  background: #ffffffee;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  z-index: 8;
+}
+#status {
+  color: var(--secondary);
+  flex: 1 1 140px;
+}
+#atom-count {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.viewport-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.viewport-controls button {
+  min-height: 28px;
+  padding: 3px 6px;
+}
+.viewport-controls output {
+  min-width: 34px;
+  text-align: center;
+}
+.element-info,
+.crystal-panel {
+  bottom: 55px;
+  left: 12px;
+  max-width: min(340px, calc(100% - 24px));
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.crystal-panel {
+  left: auto;
+  right: 12px;
+}
+.crystal-panel[open] {
+  width: min(700px, calc(100% - 24px));
+  max-width: none;
+  max-height: 48dvh;
+  overflow: auto;
+}
+.element-info strong,
+.element-info span {
+  display: block;
+  padding-top: 5px;
+}
+.canvas-context {
+  top: 12px;
+  left: 12px;
+  padding: 6px;
+  display: grid;
+  gap: 3px;
+}
+.element-dock {
+  min-height: 53px;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  z-index: 12;
+}
+#quick-elements {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 5px 3px;
+}
+#quick-elements button {
+  min-width: 34px;
+  flex: 0 0 auto;
+  font-weight: 600;
+}
+#toggle-table {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.periodic {
+  position: fixed;
+  inset: auto 0 53px;
+  z-index: 11;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    translate 180ms ease,
+    opacity 180ms,
+    visibility 0s;
+}
+.periodic.collapsed {
+  opacity: 0;
+  translate: 0 18px;
+  visibility: hidden;
+  transition:
+    translate 180ms ease,
+    opacity 180ms,
+    visibility 0s 180ms;
+}
+.table-collapse {
+  max-height: min(68dvh, 570px);
+  overflow: auto;
+  padding: 10px 16px;
+}
+.element-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 7px;
+}
+.element-search label {
+  font-weight: 600;
+}
+.element-search input {
+  width: min(275px, 100%);
+}
+#element-search-status,
+.category-legend {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.table-scroll {
+  overflow: auto;
+  padding: 4px;
+}
+.periodic-grid {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(42px, 1fr));
+  grid-template-rows: 14px repeat(9, 43px);
+  gap: 4px;
+  min-width: 824px;
+}
+.group {
+  text-align: center;
+  font-size: 11px;
+  color: var(--secondary);
+}
+.element {
+  display: grid;
+  place-content: center;
+  gap: 1px;
+  position: relative;
+  padding: 0;
+  padding-top: 7px;
+  min-height: 0;
+}
+.element span {
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  font-size: 8px;
+}
+.element small {
+  font-size: 9px;
+}
+.element b {
+  font-size: 15px;
+}
+.element.search-match {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.element.search-dimmed:not(:hover, :focus-visible) {
+  opacity: 0.35;
+}
+.category-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 0;
+  margin: 6px 0 0;
+  list-style: none;
+}
+.category-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+}
+.nonmetal {
+  background: #def1e4;
+}
+.halogen {
+  background: #f4edcf;
+}
+.noble {
+  background: #eee3f5;
+}
+.alkali {
+  background: #f3e4d8;
+}
+.metalloid {
+  background: #dcebed;
+}
+.metal {
+  background: #e7ece8;
+}
+.series {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 10px;
+  color: var(--secondary);
+}
+
+@media (max-width: 600px) {
+  .lab {
+    grid-template-columns: 43px minmax(0, 1fr);
+  }
+  .editor-toolbar button {
+    width: 33px;
+    min-height: 30px;
+  }
+  .editor-header,
+  .element-dock {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+  #toggle-table {
+    font-size: 12px;
+  }
+  .canvas-bottom {
+    padding-inline: 6px;
+  }
+  .molecule-summary {
+    top: 6px;
+    right: 6px;
+  }
+  .element-info,
+  .crystal-panel {
+    bottom: 88px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+.crystal-lattice:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 18px 23px;
+  border-top: 1px solid #dce2d7;
+  background: #f7f9f3;
+}
+.crystal-lattice h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+.crystal-lattice p {
+  line-height: 1.5;
+}
+#crystal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 0;
+  list-style: none;
+}
+#crystal-legend li::before {
+  content: "";
+  display: inline-block;
+  margin-right: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--site-color);
+}
+#crystal-diagram {
+  width: 100%;
+  max-height: 300px;
+}
+.crystal-edges {
+  fill: none;
+  stroke: #b6c1ae;
+  stroke-width: 1.1;
+}
+.crystal-site {
+  stroke: #fff;
+  stroke-width: 1;
+}
+.crystal-symbol {
+  fill: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+@media (max-width: 600px) {
+  .crystal-lattice:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+.bond:not([tabindex]) {
+  pointer-events: none;
+}

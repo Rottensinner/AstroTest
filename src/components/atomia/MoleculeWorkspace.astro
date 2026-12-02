@@ -1,0 +1,43 @@
+---
+import CrystalLattice from './CrystalLattice.astro';
+import MoleculeSummary from './MoleculeSummary.astro';
+import EditorToolbar from './EditorToolbar.astro';
+---
+<section class="lab" aria-label="Obszar budowania cząsteczek i stopów">
+  <EditorToolbar />
+  <div class="workspace">
+    <div id="canvas" tabindex="0" aria-label="Plansza cząsteczki">
+      <svg id="bonds" aria-label="Wiązania"></svg>
+      <div id="atoms"></div>
+      <div id="formula-view" hidden><output id="formula-text"></output><button type="button" id="copy-formula" hidden>Kopiuj SMILES</button></div>
+    </div>
+    <MoleculeSummary />
+    <div class="canvas-bottom">
+      <span id="atom-count"></span>
+      <span id="status" role="status"></span>
+      <label class="chain-options" hidden>Krotność łańcucha <select id="bond-order" aria-label="Krotność w trybie łańcucha"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+      <div class="viewport-controls" role="group" aria-label="Widok planszy">
+        <button id="zoom-out" type="button" title="Pomniejsz" aria-label="Pomniejsz">−</button>
+        <output id="zoom-value">100%</output>
+        <button id="zoom-in" type="button" title="Powiększ" aria-label="Powiększ">+</button>
+        <button id="center" type="button">Wycentruj</button>
+        <button id="fit" type="button">Dopasuj</button>
+      </div>
+    </div>
+    <details id="selection-details" class="element-info" hidden>
+      <summary>Szczegóły zaznaczenia</summary>
+      <strong id="element-mass"></strong>
+      <span id="element-valence"></span>
+      <span id="element-allotropes"></span>
+    </details>
+    <details id="crystal-panel" class="crystal-panel" hidden>
+      <summary>Sieć krystaliczna</summary>
+      <CrystalLattice />
+    </details>
+    <div id="canvas-context" class="canvas-context" role="group" aria-label="Operacje na zaznaczeniu" hidden>
+      <button id="context-inspect" type="button">Szczegóły</button>
+      <button id="context-delete" type="button">Usuń zaznaczenie</button>
+      <button id="context-close" type="button">Zamknij</button>
+    </div>
+  </div>
+</section>

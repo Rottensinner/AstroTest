@@ -1,0 +1,31 @@
+---
+const tools = [
+  ['select','Zaznaczanie (V)','M5 3l13 9-6 1-3 6z'],
+  ['add','Dodaj atom (A)','M4 12h16M12 4v16'],
+  ['bond','Wiązanie pojedyncze (1)','M4 12h16'],
+  ['double','Wiązanie podwójne (2)','M4 9h16M4 15h16'],
+  ['triple','Wiązanie potrójne (3)','M4 7h16M4 12h16M4 17h16'],
+  ['chain','Łańcuch','M4 16l5-8 6 8 5-8'],
+  ['erase','Usuwanie (E)','M4 14l9-10 7 6-8 9H8zM10 8l7 6'],
+  ['pan','Przesuwanie widoku (H)','M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3'],
+];
+const actions = [
+  ['undo','Cofnij (Ctrl+Z)','M10 7l-5 5 5 5M5 12h10a4 4 0 0 1 4 4'],
+  ['redo','Ponów (Ctrl+Shift+Z)','M14 7l5 5-5 5M19 12H9a4 4 0 0 0-4 4'],
+  ['layout','Automatyczne uporządkowanie','M12 5v5M12 10l-6 7m6-7 6 7M10 4h4M4 18h4m8 0h4'],
+  ['clear','Wyczyść planszę','M5 6h14M9 6V3h6v3m2 0-1 14H8L7 6m4 4v6m2-6v6'],
+];
+---
+<div class="editor-toolbar" role="group" aria-label="Narzędzia edycji">
+  {tools.map(([id, label, icon]) => (
+    <button type="button" data-tool={id} title={label} aria-label={label} aria-pressed={id === 'bond'}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon}/></svg>
+    </button>
+  ))}
+  <div class="tool-divider"></div>
+  {actions.map(([id, label, icon]) => (
+    <button type="button" id={id} title={label} aria-label={label} disabled={id === 'undo' || id === 'redo'}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon}/></svg>
+    </button>
+  ))}
+</div>

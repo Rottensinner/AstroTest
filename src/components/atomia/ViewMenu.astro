@@ -1,0 +1,19 @@
+---
+const models = [['ball','Kulkowo-pręcikowy 2D'],['space','Kulkowo-pręcikowy 3D'],['calotte','Kalotowy'],['vsepr','VSEPR']];
+const formulas = [['sum','Sumaryczny'],['empirical','Empiryczny'],['structural','Strukturalny'],['condensed','Półstrukturalny'],['lewis','Elektronowy Lewisa'],['skeletal','Szkieletowy'],['stereo','Stereochemiczny'],['ionic','Jonowy'],['smiles','SMILES']];
+const layers = [['symbols','Symbole atomów'],['angles','Kąty wiązań'],['length','Długości wiązań'],['electrons','Elektrony walencyjne'],['pairs','Wolne pary elektronowe'],['charge','Ładunki formalne'],['partial','Ładunki cząstkowe'],['polarity','Polaryzacja'],['geometry','Geometria molekularna']];
+---
+<details class="view-menu">
+  <summary>Widok ▾</summary>
+  <div class="view-options">
+    <label for="representation">Reprezentacja</label>
+    <select id="representation">
+      <optgroup label="Model cząsteczki">{models.map(([id,label]) => <option value={id}>{label}</option>)}<option disabled>Powierzchnia elektrostatyczna · planowana</option></optgroup>
+      <optgroup label="Zapis wzoru">{formulas.map(([id,label]) => <option value={id}>{label}</option>)}</optgroup>
+    </select>
+    <fieldset>
+      <legend>Warstwy informacyjne</legend>
+      {layers.map(([id,label]) => <label><input type="checkbox" data-layer={id} checked={id === 'symbols'} />{label}</label>)}
+    </fieldset>
+  </div>
+</details>

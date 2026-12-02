@@ -1,0 +1,135 @@
+---
+import { atomicWeights, formatMolarMass } from '../../atomia/atomic-weights';
+
+import { describeValences, getValences } from '../../atomia/valence';
+import { elementNames } from '../../atomia/element-names';
+const rows = [
+  ['H', ...Array(16).fill(''), 'He'],
+  ['Li', 'Be', ...Array(10).fill(''), 'B', 'C', 'N', 'O', 'F', 'Ne'],
+  ['Na', 'Mg', ...Array(10).fill(''), 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'],
+  'K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr'.split(' '),
+  'Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe'.split(' '),
+  'Cs Ba * Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn'.split(' '),
+  'Fr Ra ** Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' '),
+  ['', '', ...'La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu'.split(' '), ''],
+  ['', '', ...'Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr'.split(' '), ''],
+];
+
+const atomicNumbers = new Map(Object.keys(elementNames).map((symbol, index) => [symbol, index + 1]));
+const categories = {
+  noble: 'He Ne Ar Kr Xe Rn Og',
+  halogen: 'F Cl Br I At Ts',
+  nonmetal: 'H C N O P S Se',
+  metalloid: 'B Si Ge As Sb Te Po',
+  alkali: 'Li Na K Rb Cs Fr Be Mg Ca Sr Ba Ra',
+};
+const categoryLabels = { noble: 'Gazy szlachetne', halogen: 'Fluorowce', nonmetal: 'Niemetale', metalloid: 'Półmetale', alkali: 'Litowce i berylowce', metal: 'Pozostałe metale' };
+const categoryBySymbol = new Map(
+  Object.entries(categories).flatMap(([category, entries]) =>
+    entries.split(' ').map(symbol => [symbol, category] as const),
+  ),
+);
+---
+
+<section class="periodic collapsed" inert id="periodic-table" aria-label="Układ okresowy pierwiastków">
+  <div class="table-collapse">
+    <div class="element-search">
+      <label for="element-search">Szukaj pierwiastka</label>
+      <input id="element-search" type="search" placeholder="Nazwa, symbol lub liczba atomowa" autocomplete="off" />
+      <label for="element-category">Kategoria</label>
+      <select id="element-category">
+        <option value="">Wszystkie grupy</option>
+        {Object.entries(categoryLabels).map(([id,label]) => <option value={id}>{label}</option>)}
+      </select>
+      <span id="element-search-status" role="status"></span>
+    </div>
+    <div class="table-scroll">
+      <div class="periodic-grid">
+        {Array.from({ length: 18 }, (_, index) => <span class="group">{index + 1}</span>)}
+        {rows.map((row, rowIndex) => row.map((symbol, columnIndex) => {
+          if (!symbol) return null;
+
+          const position = `grid-row:${rowIndex + 2};grid-column:${columnIndex + 1}`;
+          if (symbol === '*' || symbol === '**') {
+            return <span class="series" style={position}>{symbol === '*' ? '57–71' : '89–103'}<br />↘</span>;
+          }
+
+          const number = atomicNumbers.get(symbol);
+          const name = elementNames[symbol as keyof typeof elementNames];
+          const mass = atomicWeights[symbol];
+          const massLabel = mass === undefined ? 'brak standardowej masy molowej' : formatMolarMass(mass);
+          return (
+            <button
+              class={`element ${categoryBySymbol.get(symbol) ?? 'metal'}`}
+              draggable="true"
+              aria-label={`Dodaj ${name} (${symbol})`}
+              data-category={categoryBySymbol.get(symbol) ?? 'metal'}
+              data-symbol={symbol}
+              data-element-name={name}
+              data-atomic-number={number}
+              style={position}
+              title={`Dodaj ${name} (${symbol}, liczba atomowa ${number}, ${massLabel}). ${describeValences(symbol)}`}
+            >
+              <span>{number}</span><b>{symbol}</b>
+              <small aria-hidden="true">{getValences(symbol)?.join('/') ?? '—'}</small>
+            </button>
+          );
+        }))}
+      </div>
+    </div>
+    <ul class="category-legend">{Object.entries(categoryLabels).map(([id,label]) => <li><i class={id}></i>{label}</li>)}</ul>
+  </div>
+</section>
+
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#element-search')!;
+  const category = document.querySelector<HTMLSelectElement>('#element-category')!;
+  const status = document.querySelector<HTMLElement>('#element-search-status')!;
+  const scroll = document.querySelector<HTMLElement>('#periodic-table .table-scroll')!;
+  const tiles = Array.from(scroll.querySelectorAll<HTMLButtonElement>('button[data-symbol]'));
+
+  const normalize = (value: string) => value
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replaceAll('ł', 'l');
+
+  const elements = tiles.map(tile => ({
+    tile,
+    name: normalize(tile.dataset.elementName!),
+    symbol: tile.dataset.symbol!.toLowerCase(),
+    number: Number(tile.dataset.atomicNumber),
+  }));
+
+  function highlight() {
+    const query = normalize(search.value);
+    const exactSymbol = elements.some(element => element.symbol === query);
+    const atomicNumber = /^\d+$/.test(query) ? Number(query) : null;
+    const filtering = Boolean(query || category.value);
+    const matches = elements.filter(element => filtering && (!category.value || element.tile.dataset.category === category.value) && (!query || (
+      atomicNumber !== null ? element.number === atomicNumber
+        : exactSymbol ? element.symbol === query
+        : element.name.includes(query)
+    )));
+    const matchingTiles = new Set(matches.map(element => element.tile));
+    for (const tile of tiles) {
+      tile.classList.toggle('search-match', matchingTiles.has(tile));
+      tile.classList.toggle('search-dimmed', filtering && !matchingTiles.has(tile));
+    }
+    status.textContent = !filtering ? '' : matches.length ? `Wyniki: ${matches.length}` : 'Brak wyników';
+
+    if (matches.length === 1) {
+      const match = matches[0].tile.getBoundingClientRect();
+      const viewport = scroll.getBoundingClientRect();
+      if (match.left < viewport.left + 4 || match.right > viewport.right - 4) {
+        scroll.scrollLeft += (match.left + match.right - viewport.left - viewport.right) / 2;
+      }
+    }
+  }
+
+  search.addEventListener('input', highlight);
+  category.addEventListener('change', highlight);
+  highlight();
+</script>

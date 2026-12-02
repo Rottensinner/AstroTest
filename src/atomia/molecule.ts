@@ -1,0 +1,162 @@
+import { atomicWeights } from "./atomic-weights";
+import { knownMolecules } from "./known-bonds";
+import { getValences } from "./valence";
+
+export type Atom = { id: number; s: string; x: number; y: number };
+export type Bond = { a: number; b: number; n: number; metallic?: true };
+export function usedValence(bonds: Bond[], id: number) {
+  return bonds.reduce(
+    (total, bond) =>
+      total + (!bond.metallic && (bond.a === id || bond.b === id) ? bond.n : 0),
+    0,
+  );
+}
+
+export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
+  const visited = new Set<number>();
+  const visit = (id: number) => {
+    if (visited.has(id)) return;
+    visited.add(id);
+    bonds
+      .filter((b) => b.a === id || b.b === id)
+      .forEach((b) => visit(b.a === id ? b.b : b.a));
+  };
+  const metallicBond = bonds.filter((bond) => bond.metallic).at(-1);
+  if (metallicBond) visit(metallicBond.a);
+  else if (atoms.length) visit(atoms[0].id);
+  if (metallicBond) {
+    const counts: Record<string, number> = {};
+    for (const atom of atoms) {
+      if (visited.has(atom.id)) counts[atom.s] = (counts[atom.s] ?? 0) + 1;
+    }
+    const order = Object.keys(counts).sort();
+    const symbols = order.join("–");
+    const name =
+      order.length === 1
+        ? "Metal · sieć atomów"
+        : symbols === "Cu–Zn"
+          ? "Mosiądz · stop miedzi i cynku"
+          : symbols === "Cu–Sn"
+            ? "Brąz cynowy"
+            : symbols === "Cu–Ni"
+              ? "Miedzionikiel"
+              : "Schemat układu metali";
+    const ratio = order
+      .map((symbol) => `${symbol} × ${counts[symbol]}`)
+      .join(", ");
+    return {
+      formula: symbols,
+      molarMass: null,
+      metallicComposition: counts,
+      massDetail: `Atomy w pokazanej sieci: ${ratio}`,
+      name,
+      detail:
+        "Fragment sieci z wiązaniem metalicznym. Kreski pokazują sąsiedztwo atomów, a elektrony są wspólne dla całej sieci.",
+    };
+  }
+
+  const counts: Record<string, number> = {};
+  atoms.forEach((a) => (counts[a.s] = (counts[a.s] ?? 0) + 1));
+  const order = Object.keys(counts).sort((a, b) => {
+    if (counts.C) {
+      if (a === "C") return -1;
+      if (b === "C") return 1;
+      if (a === "H") return -1;
+      if (b === "H") return 1;
+    }
+    return a.localeCompare(b);
+  });
+  const key = order.map((s) => s + (counts[s] > 1 ? counts[s] : "")).join("");
+  const formula = key.replace(/\d/g, (d) => "₀₁₂₃₄₅₆₇₈₉"[Number(d)]);
+  const connected = atoms.length > 1 && visited.size === atoms.length;
+  const complete =
+    connected &&
+    atoms.every((a) => getValences(a.s)?.includes(usedValence(bonds, a.id)));
+  const example = complete ? knownMolecules[key] : undefined;
+  const symbols = new Map(atoms.map((atom) => [atom.id, atom.s]));
+  const signature = bonds
+    .map(
+      ({ a, b, n }) =>
+        `${[symbols.get(a), symbols.get(b)].sort().join("-")}:${n}`,
+    )
+    .sort()
+    .join(" ");
+  const benzene =
+    complete &&
+    key === "C6H6" &&
+    atoms
+      .filter((atom) => atom.s === "C")
+      .every((atom) => {
+        const adjacent = bonds.filter(
+          (bond) => bond.a === atom.id || bond.b === atom.id,
+        );
+        return (
+          adjacent.length === 3 &&
+          adjacent.filter(
+            (bond) => symbols.get(bond.a === atom.id ? bond.b : bond.a) === "C",
+          ).length === 2
+        );
+      });
+  const match =
+    example?.[2] === signature
+      ? example
+      : benzene
+        ? [
+            "Benzen",
+            "Pierścień aromatyczny. Naprzemienne wiązania przedstawiają zapis Kekulégo.",
+          ]
+        : connected && key === "HO" && signature === "H-O:1"
+          ? [
+              "Rodnik hydroksylowy",
+              "Jeden niesparowany elektron na atomie tlenu.",
+            ]
+          : undefined;
+  const molarMass =
+    order.length && order.every((symbol) => atomicWeights[symbol] !== undefined)
+      ? order.reduce(
+          (sum, symbol) => sum + counts[symbol] * atomicWeights[symbol]!,
+          0,
+        )
+      : null;
+  // Konwencjonalna kolejność symboli w tych związkach wodoru.
+  const displayFormula =
+    key === "H3N"
+      ? "NH₃"
+      : key === "ClH"
+        ? "HCl"
+        : key === "HO" && match
+          ? "OH•"
+          : formula || "—";
+  if (!atoms.length) {
+    return {
+      formula: displayFormula,
+      molarMass,
+      name: "Dodaj pierwszy atom",
+      detail: "Wybierz pierwiastek z tablicy.",
+    };
+  }
+  if (!connected) {
+    return {
+      formula: displayFormula,
+      molarMass,
+      name: atoms.length === 1 ? "Pojedynczy atom" : "Niepołączone atomy",
+      detail: "Połącz atomy, aby rozpoznać cząsteczkę.",
+    };
+  }
+  if (match)
+    return {
+      formula: displayFormula,
+      molarMass,
+      name: match[0],
+      detail: match[1],
+    };
+
+  return {
+    formula: displayFormula,
+    molarMass,
+    name: complete ? "Nierozpoznany szkic" : "Szkic w budowie",
+    detail: complete
+      ? "Szkic spełnia reguły wartościowości modelu. Istnienie takiej cząsteczki wymaga osobnego potwierdzenia."
+      : "Uzupełnij wiązania zgodnie z wartościowością. Rozpoznawanie obejmuje przykłady z katalogu.",
+  };
+}
