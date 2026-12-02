@@ -15,9 +15,14 @@ export const metals = new Set(
   ).split(" "),
 );
 export const isMetallic = (first: Atom, second: Atom) =>
-  metals.has(first.s) && metals.has(second.s);
+  !first.charge &&
+  !second.charge &&
+  metals.has(first.s) &&
+  metals.has(second.s);
 
 export function bondingProblem(first: Atom, second: Atom) {
+  if (first.charge || second.charge)
+    return "Model obsługuje wolne jony. Przywróć atom neutralny, aby utworzyć wiązanie.";
   return [first, second].some((atom) => !covalentElements.has(atom.s))
     ? "Ta para wykracza poza model. Aby zbudować schemat stopu, połącz dwa metale, np. Cu i Zn."
     : null;

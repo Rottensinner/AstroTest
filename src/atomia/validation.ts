@@ -1,4 +1,5 @@
 import { covalentElements, metals } from "./bond-rules";
+import { ionicCharges } from "./ions";
 import { getValences } from "./valence";
 import { usedValence, type Atom, type Bond } from "./molecule";
 
@@ -34,6 +35,18 @@ export function chemicalStatus(
 ) {
   if (!validateStructure(atoms, bonds))
     return "Potencjalnie niepoprawna struktura";
+  const charged = atoms.filter((atom) => atom.charge);
+  if (charged.length) {
+    if (
+      charged.some(
+        (atom) =>
+          atom.charge !== ionicCharges[atom.s] ||
+          bonds.some((bond) => bond.a === atom.id || bond.b === atom.id),
+      )
+    )
+      return "Struktura nieobsługiwana przez silnik";
+    return "Układ z wolnymi jonami";
+  }
   if (recognized) return "Rozpoznany związek";
   if (metallic) return "Schemat wiązania metalicznego";
   if (

@@ -324,11 +324,12 @@ main {
   font-size: 15px;
 }
 #canvas[data-view="calotte"] .atom {
-  scale: 1.55;
+  min-height: 0;
 }
 #canvas[data-view="calotte"] .bond {
-  opacity: 0.25;
+  visibility: hidden;
 }
+#canvas[data-view="stereo"] .atom,
 #canvas[data-view="structural"] .atom,
 #canvas[data-view="lewis"] .atom,
 #canvas[data-view="skeletal"] .atom {
@@ -772,3 +773,8 @@ main {
 .bond:not([tabindex]) {
   pointer-events: none;
 }
+
+.solid-wedge { fill: #64776c; }
+.hashed-wedge { fill: none; stroke: #64776c; stroke-width: 2; }
+.bond.wedge-target { stroke: transparent; pointer-events: stroke; }
+.bond.wedge-target:focus, .bond.wedge-target.bond-selected { stroke: var(--accent); }
