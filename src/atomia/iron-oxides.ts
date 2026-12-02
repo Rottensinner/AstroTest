@@ -1,4 +1,4 @@
-import type { Atom, Bond } from "./molecule";
+import type { Atom } from "./molecule";
 
 const solidPairs = {
   "Fe:O": ["Fe", "O"],
@@ -17,20 +17,6 @@ export function isSolidPair(first: Atom, second: Atom) {
     !second.charge &&
     [first.s, second.s].sort().join(":") in solidPairs
   );
-}
-export function oxideLinkProblem(first: Atom, second: Atom, bonds: Bond[]) {
-  const oxide = isSolidPair(first, second);
-  const mixed = bonds.some(
-    (bond) =>
-      (bond.a === first.id ||
-        bond.b === first.id ||
-        bond.a === second.id ||
-        bond.b === second.id) &&
-      Boolean(bond.oxide) !== oxide,
-  );
-  return mixed
-    ? "Szkic ciała stałego wymaga osobnych atomów. Najpierw usuń połączenie z innym układem."
-    : null;
 }
 const catalog: Readonly<
   Partial<
@@ -107,21 +93,4 @@ export function solidFormula(
     b = oxygen;
   while (b) [a, b] = [b, a % b];
   return catalog[`${metal}:${nonmetal}:${iron / a}:${oxygen / a}`];
-}
-
-export function solidFromIons(atoms: Atom[]) {
-  if (!atoms.length || atoms.some((atom) => !atom.charge)) return undefined;
-  const cations = atoms.filter((atom) => atom.charge! > 0);
-  const anions = atoms.filter((atom) => atom.charge! < 0);
-  const metal = cations[0]?.s;
-  const nonmetal = anions[0]?.s;
-  if (
-    !metal ||
-    !nonmetal ||
-    !cations.every((atom) => atom.s === metal) ||
-    !anions.every((atom) => atom.s === nonmetal) ||
-    atoms.reduce((charge, atom) => charge + atom.charge!, 0) !== 0
-  )
-    return undefined;
-  return solidFormula(cations.length, anions.length, metal, nonmetal);
 }

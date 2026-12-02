@@ -1,4 +1,4 @@
-import { isSolidPair, oxideLinkProblem, solidFromIons } from "./iron-oxides";
+import { isSolidPair } from "./iron-oxides";
 import {
   availableOrder,
   bondingProblem,
@@ -256,13 +256,10 @@ function handleAtomClick(atom: Atom, multiple = false) {
 
   const bond = findBond(first, atom);
   const oxide = isSolidPair(first, atom);
-  const mixed = oxideLinkProblem(first, atom, bonds);
-  if (mixed && !bond) {
-    set("status", mixed);
-    return;
-  }
   if (
     oxide &&
+    first.s !== "Fe" &&
+    atom.s !== "Fe" &&
     (tool.value === "double" ||
       tool.value === "triple" ||
       (tool.value === "chain" && bondOrder.value !== "1"))
@@ -273,16 +270,10 @@ function handleAtomClick(atom: Atom, multiple = false) {
     );
     return;
   }
-  if (oxide || isMetallic(first, atom)) {
+  if (isMetallic(first, atom)) {
     remember();
     if (bond) bonds = bonds.filter((candidate) => candidate !== bond);
-    else
-      bonds.push({
-        a: first.id,
-        b: atom.id,
-        n: 1,
-        ...(oxide ? { oxide: true } : { metallic: true }),
-      });
+    else bonds.push({ a: first.id, b: atom.id, n: 1, metallic: true });
     selected = tool.value === "chain" ? atom.id : null;
     render();
     return;
@@ -311,7 +302,13 @@ function handleAtomClick(atom: Atom, multiple = false) {
   if (bond?.n !== desired) remember();
   if (desired === 0) bonds = bonds.filter((candidate) => candidate !== bond);
   else if (bond) bond.n = desired;
-  else bonds.push({ a: first.id, b: atom.id, n: desired });
+  else
+    bonds.push({
+      a: first.id,
+      b: atom.id,
+      n: desired,
+      ...(oxide ? { oxide: true } : {}),
+    });
 
   selected = chainMode ? atom.id : null;
   render();
@@ -565,7 +562,7 @@ function draw() {
       line.setAttribute("y2", String((c.y * h) / 100 + (dx / len) * offset));
       line.setAttribute(
         "class",
-        `bond${b.oxide ? " oxide" : b.metallic ? " metallic" : ""}${selectedBond === b ? " bond-selected" : ""}`,
+        `bond${b.oxide && first.s !== "Fe" && second.s !== "Fe" ? " oxide" : b.metallic ? " metallic" : ""}${selectedBond === b ? " bond-selected" : ""}`,
       );
       if (wedgeBond) line.classList.add("wedge-target");
       if (i === 0) {
@@ -689,7 +686,6 @@ function update() {
       ? "Przywróć atom neutralny"
       : "Utwórz jon " + ion.s + chargeText(ionicCharges[ion.s]!);
   const fragment = summary.oxideFragment;
-  const ionicSolid = !bonds.length ? solidFromIons(atoms) : undefined;
   const ionic = fragment?.oxide?.ionic ?? ionicNotation(atoms);
   const containsIons = atoms.some((atom) => atom.charge);
   const netCharge = atoms.reduce((sum, atom) => sum + (atom.charge ?? 0), 0);
@@ -700,11 +696,9 @@ function update() {
       geometry && measuredBond && atoms.every((a) => vanDerWaalsRadius[a.s]),
     ),
     structural: true,
-    sum:
-      Boolean(ionicSolid) ||
-      (fragment
-        ? Boolean(fragment.oxide)
-        : atoms.length > 0 && !containsIons && !summary.metallicComposition),
+    sum: fragment
+      ? Boolean(fragment.oxide)
+      : atoms.length > 0 && !containsIons && !summary.metallicComposition,
     space: Boolean(geometry),
     vsepr: Boolean(geometry),
     empirical: fragment
@@ -742,7 +736,7 @@ function update() {
   }
   const values: Record<string, string | undefined> = {
     ionic: ionic ?? undefined,
-    sum: ionicSolid?.formula ?? formula,
+    sum: formula,
     empirical: fragment?.oxide?.formula ?? empirical ?? undefined,
     condensed: notation?.condensed,
     smiles: notation?.smiles,
@@ -801,26 +795,20 @@ function update() {
   document.querySelector<HTMLElement>("#crystal-panel")!.hidden =
     !summary.metallicComposition;
   renderCrystalLattice(summary.metallicComposition);
-  set(
-    "connection-formula",
-    ionicSolid?.formula ?? (fragment ? formula : (ionic ?? formula)),
-  );
+  set("connection-formula", fragment ? formula : (ionic ?? formula));
   set(
     "connection-name",
-    ionicSolid?.name ??
-      (!fragment && ionic
-        ? atoms.length === 1
-          ? "Jon jednoatomowy"
-          : "Wolne jony"
-        : name),
+    !fragment && ionic
+      ? atoms.length === 1
+        ? "Jon jednoatomowy"
+        : "Wolne jony"
+      : name,
   );
   set(
     "connection-detail",
-    ionicSolid
-      ? "Skład jonów odpowiada jednostce formalnej związku."
-      : !fragment && containsIons
-        ? "Ładunki nadano pojedynczym atomom. Model nie wyznacza struktury sieci jonowej."
-        : detail,
+    !fragment && containsIons
+      ? "Ładunki nadano pojedynczym atomom. Model nie wyznacza struktury sieci jonowej."
+      : detail,
   );
   const massLabel =
     formula === "—"
@@ -1125,19 +1113,14 @@ function addAtom(symbol: string, position?: { x: number; y: number }) {
   const atom = { id: next, s: symbol, ...(position ?? findPosition(anchor)) };
   const metallic = anchor && isMetallic(anchor, atom);
   const oxide = anchor && isSolidPair(anchor, atom);
-  const networkProblem = anchor && oxideLinkProblem(anchor, atom, bonds);
-  if (networkProblem || (oxide && order !== 1)) {
-    set(
-      "status",
-      networkProblem ?? "Ustaw krotność 1 dla schematu ciała stałego.",
-    );
+  if (oxide && anchor?.s !== "Fe" && symbol !== "Fe" && order !== 1) {
+    set("status", "Ustaw krotność 1 dla schematu ciała stałego.");
     return;
   }
   const problem = anchor && bondingProblem(anchor, atom);
   if (
     anchor &&
     !metallic &&
-    !oxide &&
     (problem || order > availableOrder(anchor, atom, 0, bonds))
   ) {
     set(
@@ -1154,7 +1137,7 @@ function addAtom(symbol: string, position?: { x: number; y: number }) {
   if (anchor) {
     bonds.push(
       oxide
-        ? { a: anchor.id, b: atom.id, n: 1, oxide: true }
+        ? { a: anchor.id, b: atom.id, n: order, oxide: true }
         : metallic
           ? { a: anchor.id, b: atom.id, n: 1, metallic: true }
           : { a: anchor.id, b: atom.id, n: order },
