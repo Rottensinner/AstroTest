@@ -778,3 +778,5 @@ main {
 .hashed-wedge { fill: none; stroke: #64776c; stroke-width: 2; }
 .bond.wedge-target { stroke: transparent; pointer-events: stroke; }
 .bond.wedge-target:focus, .bond.wedge-target.bond-selected { stroke: var(--accent); }
+
+.bond.oxide { stroke-dasharray: 6 4; }

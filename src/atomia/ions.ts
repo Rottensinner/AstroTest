@@ -8,6 +8,7 @@ export const ionicCharges: Readonly<Partial<Record<string, number>>> = {
   Mg: 2,
   Ca: 2,
   Al: 3,
+  O: -2,
   F: -1,
   Cl: -1,
   Br: -1,

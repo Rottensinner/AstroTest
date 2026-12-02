@@ -6,6 +6,22 @@ export const knownMolecules: Readonly<
     "Grupa hydroksylowa na końcu dwuwęglowego łańcucha.",
     "C-C:1 C-H:1 C-H:1 C-H:1 C-H:1 C-H:1 C-O:1 H-O:1",
   ],
+  O2S: [
+    "Dwutlenek siarki",
+    "Dwa atomy tlenu przy atomie siarki.",
+    "O-S:2 O-S:2",
+  ],
+  FH: ["Fluorowodór", "Pojedyncze wiązanie H–F.", "F-H:1"],
+  BF3: [
+    "Trifluorek boru",
+    "Trzy atomy fluoru przy atomie boru.",
+    "B-F:1 B-F:1 B-F:1",
+  ],
+  F6S: [
+    "Heksafluorek siarki",
+    "Sześć atomów fluoru przy atomie siarki.",
+    "F-S:1 F-S:1 F-S:1 F-S:1 F-S:1 F-S:1",
+  ],
   H2O: [
     "Woda",
     "Dwa pojedyncze wiązania między tlenem a wodorem.",

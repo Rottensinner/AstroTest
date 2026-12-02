@@ -6,6 +6,10 @@ export const notationExamples: Record<
 > = {
   Etanol: { condensed: "CH₃–CH₂–OH", smiles: "CCO" },
   "Eter dimetylowy": { condensed: "CH₃–O–CH₃", smiles: "COC" },
+  "Dwutlenek siarki": { condensed: "O=S=O", smiles: "O=S=O" },
+  Fluorowodór: { condensed: "H–F", smiles: "F" },
+  "Trifluorek boru": { condensed: "BF₃", smiles: "FB(F)F" },
+  "Heksafluorek siarki": { condensed: "SF₆", smiles: "FS(F)(F)(F)(F)F" },
   Benzen: { condensed: "C₆H₆", smiles: "c1ccccc1" },
   "Rodnik hydroksylowy": { condensed: "H–O•", smiles: "[OH]" },
   Woda: { condensed: "H–O–H", smiles: "O" },
