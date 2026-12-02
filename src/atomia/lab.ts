@@ -1,3 +1,4 @@
+import { examples } from "./examples";
 import { isSolidPair } from "./iron-oxides";
 import {
   availableOrder,
@@ -68,13 +69,22 @@ let geometry: ReturnType<typeof moleculeGeometry> = null;
 let projected: ReturnType<typeof projectGeometry> | null = null;
 let layoutSignature = "";
 
-type Snapshot = { atoms: Atom[]; bonds: Bond[]; next: number };
+let loadedExample: { index: number; signature: string } | undefined;
+const structureSignature = () =>
+  JSON.stringify([atoms.map(({ id, s, charge }) => [id, s, charge]), bonds]);
+type Snapshot = {
+  atoms: Atom[];
+  bonds: Bond[];
+  next: number;
+  example?: typeof loadedExample;
+};
 const past: Snapshot[] = [],
   future: Snapshot[] = [];
 const snapshot = (): Snapshot => ({
   atoms: atoms.map((atom) => ({ ...atom })),
   bonds: bonds.map((bond) => ({ ...bond })),
   next,
+  example: loadedExample,
 });
 function remember() {
   past.push(snapshot());
@@ -93,7 +103,7 @@ function restore(from: Snapshot[], to: Snapshot[]) {
   const state = from.pop();
   if (!state) return;
   to.push(snapshot());
-  ({ atoms, bonds, next } = state);
+  ({ atoms, bonds, next, example: loadedExample } = state);
   layoutMode.value = "free";
   layoutSignature = "";
   resetSelection();
@@ -665,6 +675,10 @@ function update() {
         : "Kliknij kolejny atom lub wybierz pierwiastek z tablicy. Kliknij koniec łańcucha ponownie, aby go odznaczyć.",
   };
   set("status", messages[tool.value as keyof typeof messages]);
+  const example =
+    loadedExample?.signature === structureSignature()
+      ? examples[loadedExample.index]
+      : undefined;
   const summary = summarizeMolecule(atoms, bonds);
   const { formula, name, detail, molarMass } = summary;
   geometry = moleculeGeometry(atoms, bonds);
@@ -696,9 +710,11 @@ function update() {
       geometry && measuredBond && atoms.every((a) => vanDerWaalsRadius[a.s]),
     ),
     structural: true,
-    sum: fragment
-      ? Boolean(fragment.oxide)
-      : atoms.length > 0 && !containsIons && !summary.metallicComposition,
+    sum:
+      Boolean(example) ||
+      (fragment
+        ? Boolean(fragment.oxide)
+        : atoms.length > 0 && !containsIons && !summary.metallicComposition),
     space: Boolean(geometry),
     vsepr: Boolean(geometry),
     empirical: fragment
@@ -736,7 +752,7 @@ function update() {
   }
   const values: Record<string, string | undefined> = {
     ionic: ionic ?? undefined,
-    sum: formula,
+    sum: example?.formula ?? formula,
     empirical: fragment?.oxide?.formula ?? empirical ?? undefined,
     condensed: notation?.condensed,
     smiles: notation?.smiles,
@@ -820,6 +836,12 @@ function update() {
     "connection-mass",
     summary.massDetail ?? `Masa molowa składu: ${massLabel}`,
   );
+  if (example) {
+    set("connection-name", example.name);
+    set("connection-formula", example.formula);
+    set("connection-status", "Przykład z katalogu");
+    if (example.note) set("connection-detail", example.note);
+  }
 }
 
 const toggleTable = document.querySelector<HTMLButtonElement>("#toggle-table")!;
@@ -1030,6 +1052,68 @@ function placeAt(symbol: string, x: number, y: number) {
   });
 }
 
+const examplesDialog = document.querySelector<HTMLDialogElement>("#examples")!;
+document
+  .querySelector("#open-examples")!
+  .addEventListener("click", () => examplesDialog.showModal());
+document
+  .querySelectorAll<HTMLButtonElement>("[data-example]")
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      const index = Number(button.dataset.example);
+      const example = examples[index];
+      remember();
+      const symbols = example.atoms.split(" ");
+      bonds = (example.links ?? []).map(([a, b, n = 1]) => ({
+        a,
+        b,
+        n,
+        ...(["FeO", "Fe₂O₃"].includes(example.formula)
+          ? { oxide: true as const }
+          : {}),
+      }));
+      const depths = new Map<number, number>();
+      for (let root = 0; root < symbols.length; root++) {
+        if (depths.has(root)) continue;
+        depths.set(root, 0);
+        const queue = [root];
+        for (const id of queue) {
+          for (const bond of bonds) {
+            const neighbor =
+              bond.a === id ? bond.b : bond.b === id ? bond.a : -1;
+            if (neighbor < 0 || depths.has(neighbor)) continue;
+            depths.set(neighbor, depths.get(id)! + 1);
+            queue.push(neighbor);
+          }
+        }
+      }
+      const lastColumn = Math.max(...depths.values());
+      atoms = symbols.map((s, id) => {
+        const column = depths.get(id)!;
+        const columnIds = [...depths]
+          .filter(([, depth]) => depth === column)
+          .map(([id]) => id);
+        return {
+          id,
+          s,
+          charge: example.charges?.[id] || undefined,
+          x: lastColumn ? 18 + (64 * column) / lastColumn : 50,
+          y: 18 + (64 * (columnIds.indexOf(id) + 1)) / (columnIds.length + 1),
+        };
+      });
+      next = atoms.length;
+      loadedExample = { index, signature: structureSignature() };
+      layoutMode.value = "free";
+      layoutSignature = "";
+      view.value = "ball";
+      zoom = 1;
+      panX = panY = 0;
+      examplesDialog.close();
+      chooseTool("select");
+      canvas.focus();
+    });
+  });
+
 function initialize() {
   atoms = [
     { id: 0, s: "O", x: 50, y: 42 },
@@ -1155,6 +1239,7 @@ document.querySelector("#clear")!.addEventListener("click", () => {
   render();
 });
 document.addEventListener("keydown", (event) => {
+  if (examplesDialog.open) return;
   if (
     event.target instanceof HTMLElement &&
     (event.target.matches("input,textarea,select") ||

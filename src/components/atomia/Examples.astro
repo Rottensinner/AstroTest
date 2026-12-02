@@ -1,0 +1,19 @@
+---
+import { exampleGroups, examples } from '../../atomia/examples';
+---
+<button type="button" id="open-examples" aria-haspopup="dialog">Przykłady</button>
+<dialog id="examples" aria-labelledby="examples-title">
+  <header>
+    <h2 id="examples-title">Przykłady z chemii</h2>
+    <form method="dialog"><button type="submit">Zamknij</button></form>
+  </header>
+  <p>Wybierz przykład, aby wczytać go na planszę. Poprzedni szkic odzyskasz przez „Cofnij”.</p>
+  {Object.entries(exampleGroups).map(([group, entries]) => (
+    <section>
+      <h3>{group}</h3>
+      <ul>{entries.map(entry => (
+        <li><button type="button" data-example={examples.indexOf(entry)}><strong>{entry.formula}</strong> {entry.name}</button></li>
+      ))}</ul>
+    </section>
+  ))}
+</dialog>
