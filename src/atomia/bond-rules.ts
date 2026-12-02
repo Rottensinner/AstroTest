@@ -1,4 +1,4 @@
-import { usedValence, type Atom, type Bond } from "./molecule";
+import { type Atom, type Bond } from "./molecule";
 import { bondLimit } from "./valence";
 
 // Neutralne szkice kowalencyjne obejmują wybrane niemetale i półmetale.
@@ -23,9 +23,7 @@ export const isMetallic = (first: Atom, second: Atom) =>
 export function bondingProblem(first: Atom, second: Atom) {
   if (first.charge || second.charge)
     return "Model obsługuje wolne jony. Przywróć atom neutralny, aby utworzyć wiązanie.";
-  return [first, second].some((atom) => !covalentElements.has(atom.s))
-    ? "Ta para wykracza poza model. Aby zbudować schemat stopu, połącz dwa metale, np. Cu i Zn."
-    : null;
+  return null;
 }
 
 export function availableOrder(
@@ -35,7 +33,16 @@ export function availableOrder(
   bonds: Bond[],
 ) {
   const remaining = (atom: Atom) =>
-    (bondLimit(atom.s) ?? 0) - usedValence(bonds, atom.id) + currentOrder;
+    (bondLimit(atom.s) ?? 3) -
+    bonds.reduce(
+      (total, bond) =>
+        total +
+        (!bond.metallic && (bond.a === atom.id || bond.b === atom.id)
+          ? bond.n
+          : 0),
+      0,
+    ) +
+    currentOrder;
   // Wielokrotne wiązania z wodorem i fluorem nie należą do neutralnego modelu.
   const pairLimit = [first, second].some(
     (atom) => atom.s === "H" || atom.s === "F",

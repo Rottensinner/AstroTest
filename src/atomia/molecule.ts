@@ -50,7 +50,9 @@ export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
     const iron = members.filter((atom) => atom.s === metal).length;
     const oxygen = members.filter((atom) => atom.s === nonmetal).length;
     const oxide =
-      iron + oxygen === members.length
+      members.length === atoms.length &&
+      iron + oxygen === members.length &&
+      bonds.every((bond) => bond.oxide)
         ? solidFormula(iron, oxygen, metal, nonmetal)
         : undefined;
     return {

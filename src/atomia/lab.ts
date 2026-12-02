@@ -1,4 +1,4 @@
-import { isSolidPair, oxideLinkProblem, solidFromIons } from "./iron-oxides";
+import { isSolidPair } from "./iron-oxides";
 import {
   availableOrder,
   bondingProblem,
@@ -256,11 +256,6 @@ function handleAtomClick(atom: Atom, multiple = false) {
 
   const bond = findBond(first, atom);
   const oxide = isSolidPair(first, atom);
-  const mixed = oxideLinkProblem(first, atom, bonds);
-  if (mixed && !bond) {
-    set("status", mixed);
-    return;
-  }
   if (
     oxide &&
     (tool.value === "double" ||
@@ -271,6 +266,10 @@ function handleAtomClick(atom: Atom, multiple = false) {
       "status",
       "Użyj pojedynczego połączenia, aby zaznaczyć sąsiedztwo atomów w ciele stałym.",
     );
+    return;
+  }
+  if (oxide && !bond && availableOrder(first, atom, 0, bonds) < 1) {
+    set("status", "Osiągnięto limit połączeń jednego z atomów.");
     return;
   }
   if (oxide || isMetallic(first, atom)) {
@@ -689,7 +688,6 @@ function update() {
       ? "Przywróć atom neutralny"
       : "Utwórz jon " + ion.s + chargeText(ionicCharges[ion.s]!);
   const fragment = summary.oxideFragment;
-  const ionicSolid = !bonds.length ? solidFromIons(atoms) : undefined;
   const ionic = fragment?.oxide?.ionic ?? ionicNotation(atoms);
   const containsIons = atoms.some((atom) => atom.charge);
   const netCharge = atoms.reduce((sum, atom) => sum + (atom.charge ?? 0), 0);
@@ -700,11 +698,9 @@ function update() {
       geometry && measuredBond && atoms.every((a) => vanDerWaalsRadius[a.s]),
     ),
     structural: true,
-    sum:
-      Boolean(ionicSolid) ||
-      (fragment
-        ? Boolean(fragment.oxide)
-        : atoms.length > 0 && !containsIons && !summary.metallicComposition),
+    sum: fragment
+      ? Boolean(fragment.oxide)
+      : atoms.length > 0 && !containsIons && !summary.metallicComposition,
     space: Boolean(geometry),
     vsepr: Boolean(geometry),
     empirical: fragment
@@ -742,7 +738,7 @@ function update() {
   }
   const values: Record<string, string | undefined> = {
     ionic: ionic ?? undefined,
-    sum: ionicSolid?.formula ?? formula,
+    sum: formula,
     empirical: fragment?.oxide?.formula ?? empirical ?? undefined,
     condensed: notation?.condensed,
     smiles: notation?.smiles,
@@ -801,26 +797,20 @@ function update() {
   document.querySelector<HTMLElement>("#crystal-panel")!.hidden =
     !summary.metallicComposition;
   renderCrystalLattice(summary.metallicComposition);
-  set(
-    "connection-formula",
-    ionicSolid?.formula ?? (fragment ? formula : (ionic ?? formula)),
-  );
+  set("connection-formula", fragment ? formula : (ionic ?? formula));
   set(
     "connection-name",
-    ionicSolid?.name ??
-      (!fragment && ionic
-        ? atoms.length === 1
-          ? "Jon jednoatomowy"
-          : "Wolne jony"
-        : name),
+    !fragment && ionic
+      ? atoms.length === 1
+        ? "Jon jednoatomowy"
+        : "Wolne jony"
+      : name,
   );
   set(
     "connection-detail",
-    ionicSolid
-      ? "Skład jonów odpowiada jednostce formalnej związku."
-      : !fragment && containsIons
-        ? "Ładunki nadano pojedynczym atomom. Model nie wyznacza struktury sieci jonowej."
-        : detail,
+    !fragment && containsIons
+      ? "Ładunki nadano pojedynczym atomom. Model nie wyznacza struktury sieci jonowej."
+      : detail,
   );
   const massLabel =
     formula === "—"
@@ -1125,19 +1115,14 @@ function addAtom(symbol: string, position?: { x: number; y: number }) {
   const atom = { id: next, s: symbol, ...(position ?? findPosition(anchor)) };
   const metallic = anchor && isMetallic(anchor, atom);
   const oxide = anchor && isSolidPair(anchor, atom);
-  const networkProblem = anchor && oxideLinkProblem(anchor, atom, bonds);
-  if (networkProblem || (oxide && order !== 1)) {
-    set(
-      "status",
-      networkProblem ?? "Ustaw krotność 1 dla schematu ciała stałego.",
-    );
+  if (oxide && order !== 1) {
+    set("status", "Ustaw krotność 1 dla schematu ciała stałego.");
     return;
   }
   const problem = anchor && bondingProblem(anchor, atom);
   if (
     anchor &&
     !metallic &&
-    !oxide &&
     (problem || order > availableOrder(anchor, atom, 0, bonds))
   ) {
     set(
