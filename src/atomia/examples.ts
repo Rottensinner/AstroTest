@@ -5,6 +5,7 @@ type Example = {
   links?: readonly (readonly [number, number, number?])[];
   charges?: readonly number[];
   note?: string;
+  positions?: readonly (readonly [number, number])[];
 };
 
 const example = (
@@ -29,6 +30,54 @@ const ionic = (
   links,
   note: "Jony jednostki formalnej. Położenie na planszy jest umowne.",
 });
+
+const aminoAcid = (
+  formula: string,
+  name: string,
+  side: "H" | "CH3" | "CH2OH",
+): Example => {
+  const links: [number, number, number?][] = [
+    [0, 1],
+    [0, 2],
+    [2, 3, 2],
+    [2, 4],
+    [4, 5],
+    [1, 6],
+    [1, 7],
+    [0, 8],
+    [0, 9],
+  ];
+  const positions: [number, number][] = [
+    [0, 0],
+    [-1, 0],
+    [0.55, -0.87],
+    [1.55, -0.87],
+    [0, -1.74],
+    [-0.65, -2.14],
+    [-1.55, -0.65],
+    [-1.55, 0.65],
+    [0.55, 0.87],
+    [-0.38, 0.7],
+  ];
+  let atoms = "C N C O O H H H " + (side === "H" ? "H H" : "C H H H H");
+  if (side !== "H") {
+    links.push([8, 10], [8, 11], [8, 12]);
+    positions.push([0.1, 1.66], [0.9, 1.62], [1.55, 0.87]);
+  }
+  if (side === "CH2OH") {
+    atoms = atoms.slice(0, -1) + "O H";
+    links.push([12, 13]);
+    positions.push([2.12, 1.48]);
+  }
+  return {
+    formula,
+    name,
+    atoms,
+    links,
+    positions,
+    note: "Szkolny schemat formy neutralnej.",
+  };
+};
 
 export const exampleGroups: Record<string, Example[]> = {
   "Pierwiastki i woda": [
@@ -77,6 +126,11 @@ export const exampleGroups: Record<string, Example[]> = {
     ),
     ionic("CaO", "Tlenek wapnia", "Ca O", [2, -2]),
     ionic("Al₂O₃", "Tlenek glinu", "Al Al O O O", [3, 3, -2, -2, -2]),
+  ],
+  Aminokwasy: [
+    aminoAcid("C₂H₅NO₂", "Glicyna", "H"),
+    aminoAcid("C₃H₇NO₂", "Alanina", "CH3"),
+    aminoAcid("C₃H₇NO₃", "Seryna", "CH2OH"),
   ],
   Kwasy: [
     example(

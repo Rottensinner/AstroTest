@@ -1,3 +1,4 @@
+import { skeletalLabels } from "./skeletal";
 import { examples } from "./examples";
 import { isSolidPair } from "./iron-oxides";
 import {
@@ -50,6 +51,8 @@ const tools = [
 const undo = document.querySelector<HTMLButtonElement>("#undo")!;
 const redo = document.querySelector<HTMLButtonElement>("#redo")!;
 const layoutMode = document.querySelector<HTMLSelectElement>("#layout-mode")!;
+const atomDisplay = document.querySelector<HTMLSelectElement>("#atom-display")!;
+let skeletal = new Map<number, string | null>();
 const view = document.querySelector<HTMLSelectElement>("#representation")!;
 const layerOptions = [
   ...document.querySelectorAll<HTMLInputElement>("[data-layer]"),
@@ -294,11 +297,16 @@ function handleAtomClick(atom: Atom, multiple = false) {
     ? Number(bondOrder.value)
     : tool.value === "double"
       ? 2
-      : tool.value === "triple"
-        ? 3
-        : 1;
+      : tool.value === "aromatic"
+        ? 1.5
+        : tool.value === "triple"
+          ? 3
+          : 1;
   const desired = bond?.n === requested && !chainMode ? 0 : requested;
-  const problem = bondingProblem(first, atom);
+  const problem =
+    requested === 1.5 && (first.s !== "C" || atom.s !== "C")
+      ? "W tym edytorze zapis aromatyczny jest dostępny dla par C–C."
+      : bondingProblem(first, atom);
   if (desired > 0 && (problem || desired > maxOrder)) {
     if (!chainMode) selected = null;
     render();
@@ -349,10 +357,14 @@ function render() {
             representation === "calotte" ? 0.17 : 0.28,
           )
         : null;
+  skeletal =
+    representation === "skeletal" ? skeletalLabels(atoms, bonds) : new Map();
   canvas.dataset.view = representation;
+  canvas.dataset.atoms = atomDisplay.value;
   canvas.classList.toggle(
     "hide-symbols",
     !hasLayer("symbols") &&
+      atomDisplay.value !== "labels" &&
       !["structural", "lewis", "skeletal"].includes(representation),
   );
   const textual = ["sum", "empirical", "condensed", "smiles", "ionic"].includes(
@@ -372,7 +384,7 @@ function render() {
     : undefined;
   layer.replaceChildren();
   for (const a of atoms) {
-    if (representation === "skeletal" && a.s === "H") continue;
+    if (skeletal.get(a.id) === null) continue;
     const el = document.createElement("button");
     el.className =
       "atom" +
@@ -386,7 +398,7 @@ function render() {
       "ready",
       selected !== null &&
         selected !== a.id &&
-        ["bond", "double", "triple", "chain"].includes(tool.value),
+        ["bond", "double", "triple", "aromatic", "chain"].includes(tool.value),
     );
     const oxideSite = bonds.some(
       (b) => b.oxide && (b.a === a.id || b.b === a.id),
@@ -415,7 +427,9 @@ function render() {
         String(selected === a.id || extraSelected.has(a.id)),
       );
     const strong = document.createElement("strong");
-    strong.textContent = a.s + chargeText(a.charge ?? 0);
+    const label = skeletal.get(a.id) ?? a.s;
+    el.classList.toggle("implicit-carbon", label === "");
+    strong.textContent = label + chargeText(a.charge ?? 0);
     if (representation === "calotte" && measuredBond) {
       const unit =
         (Math.min(canvas.clientWidth, canvas.clientHeight) * 0.17) /
@@ -523,7 +537,7 @@ function draw() {
   for (const b of bonds) {
     const first = atoms.find((atom) => atom.id === b.a)!;
     const second = atoms.find((atom) => atom.id === b.b)!;
-    if (view.value === "skeletal" && (first.s === "H" || second.s === "H"))
+    if (skeletal.get(first.id) === null || skeletal.get(second.id) === null)
       continue;
     const a = projected?.get(first.id) ?? first;
     const c = projected?.get(second.id) ?? second;
@@ -560,20 +574,48 @@ function draw() {
     const dx = ((c.x - a.x) * w) / 100,
       dy = ((c.y - a.y) * h) / 100,
       len = Math.hypot(dx, dy) || 1;
-    for (let i = 0; i < b.n; i++) {
-      const offset = (i - (b.n - 1) / 2) * 9;
+    const lineCount = Math.ceil(b.n);
+    const textView =
+      ["structural", "skeletal", "lewis", "stereo"].includes(view.value) ||
+      atomDisplay.value === "labels";
+    const inset = (atom: Atom) =>
+      skeletal.get(atom.id) === ""
+        ? 0
+        : Math.min(
+            len * 0.29,
+            textView
+              ? 9 + (skeletal.get(atom.id)?.length ?? atom.s.length) * 3
+              : 6,
+          );
+    const start = wedgeBond ? 0 : inset(first) / len;
+    const end = wedgeBond ? 0 : inset(second) / len;
+    for (let i = 0; i < lineCount; i++) {
+      const offset = (i - (lineCount - 1) / 2) * (textView ? 5 : 8);
       const line = document.createElementNS(
         "http://www.w3.org/2000/svg",
         "line",
       );
-      line.setAttribute("x1", String((a.x * w) / 100 - (dy / len) * offset));
-      line.setAttribute("y1", String((a.y * h) / 100 + (dx / len) * offset));
-      line.setAttribute("x2", String((c.x * w) / 100 - (dy / len) * offset));
-      line.setAttribute("y2", String((c.y * h) / 100 + (dx / len) * offset));
+      line.setAttribute(
+        "x1",
+        String((a.x * w) / 100 + dx * start - (dy / len) * offset),
+      );
+      line.setAttribute(
+        "y1",
+        String((a.y * h) / 100 + dy * start + (dx / len) * offset),
+      );
+      line.setAttribute(
+        "x2",
+        String((c.x * w) / 100 - dx * end - (dy / len) * offset),
+      );
+      line.setAttribute(
+        "y2",
+        String((c.y * h) / 100 - dy * end + (dx / len) * offset),
+      );
       line.setAttribute(
         "class",
         `bond${b.oxide && first.s !== "Fe" && second.s !== "Fe" ? " oxide" : b.metallic ? " metallic" : ""}${selectedBond === b ? " bond-selected" : ""}`,
       );
+      if (b.n === 1.5 && i === 1) line.classList.add("aromatic");
       if (wedgeBond) line.classList.add("wedge-target");
       if (i === 0) {
         line.setAttribute("tabindex", "0");
@@ -661,6 +703,8 @@ function update() {
   const messages = {
     bond: "Wybierz dwa atomy.",
     double: "Wybierz dwa atomy do wiązania podwójnego.",
+    aromatic:
+      "Wybierz dwa atomy węgla w pierścieniu. Linia przerywana oznacza delokalizację.",
     triple: "Wybierz dwa atomy do wiązania potrójnego.",
     select: "Shift + kliknięcie rozszerza zaznaczenie.",
     add: "Wybierz pierwiastek z dolnego paska.",
@@ -723,7 +767,9 @@ function update() {
     condensed: recognized,
     smiles: recognized,
     lewis: electronLayersAvailable,
-    skeletal: ["Etan", "Eten", "Etyn", "Propan", "Benzen"].includes(name),
+    skeletal:
+      atoms.some((atom) => atom.s === "C") &&
+      bonds.some((bond) => !bond.oxide && !bond.metallic),
     stereo: geometry?.kind === "AX4",
     ionic: Boolean(ionic),
   };
@@ -862,6 +908,7 @@ toggleTable.addEventListener("click", () => {
 
 for (const button of tools)
   button.addEventListener("click", () => chooseTool(button.dataset.tool!));
+atomDisplay.addEventListener("change", render);
 view.addEventListener("change", render);
 for (const option of layerOptions) option.addEventListener("change", render);
 undo.addEventListener("click", () => restore(past, future));
@@ -1088,24 +1135,44 @@ document
         }
       }
       const lastColumn = Math.max(...depths.values());
+      const width = Math.max(1, canvas.clientWidth);
+      const height = Math.max(1, canvas.clientHeight);
+      const step = Math.min(
+        64,
+        (width * 0.76) / Math.max(3, lastColumn),
+        height * 0.17,
+      );
       atoms = symbols.map((s, id) => {
         const column = depths.get(id)!;
         const columnIds = [...depths]
           .filter(([, depth]) => depth === column)
           .map(([id]) => id);
+        const [x, y] = example.positions?.[id] ?? [
+          column - lastColumn / 2,
+          columnIds.indexOf(id) - (columnIds.length - 1) / 2,
+        ];
         return {
           id,
           s,
           charge: example.charges?.[id] || undefined,
-          x: lastColumn ? 18 + (64 * column) / lastColumn : 50,
-          y: 18 + (64 * (columnIds.indexOf(id) + 1)) / (columnIds.length + 1),
+          x: 50 + (x * step * 100) / width,
+          y: example.positions
+            ? 50 + (y * step * 100) / height
+            : 50 +
+              (y *
+                Math.min(
+                  step,
+                  (height * 0.74) / Math.max(1, columnIds.length - 1),
+                ) *
+                100) /
+                height,
         };
       });
       next = atoms.length;
       loadedExample = { index, signature: structureSignature() };
       layoutMode.value = "free";
       layoutSignature = "";
-      view.value = "ball";
+      view.value = example.positions ? "skeletal" : "ball";
       zoom = 1;
       panX = panY = 0;
       examplesDialog.close();
@@ -1275,6 +1342,7 @@ document.addEventListener("keydown", (event) => {
     "1": "bond",
     "2": "double",
     "3": "triple",
+    "4": "aromatic",
   };
   if (shortcut[key]) chooseTool(shortcut[key]);
   if (event.target === canvas && key.startsWith("arrow")) {
