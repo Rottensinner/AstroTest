@@ -26,6 +26,7 @@ import { bondLimit, describeValences, getValences } from "./valence";
 import {
   summarizeMolecule,
   summarizeMolecularMixture,
+  molecularComponents,
   usedValence,
   type Atom,
   type Bond,
@@ -69,6 +70,8 @@ let zoom = 1,
   panX = 0,
   panY = 0,
   yaw = 0.46;
+let componentGeometry: ReturnType<typeof moleculeGeometry>[] = [];
+let catalogCoordinates = new Map<number, [number, number, number]>();
 let geometry: ReturnType<typeof moleculeGeometry> = null;
 let projected: ReturnType<typeof projectGeometry> | null = null;
 let layoutSignature = "";
@@ -344,6 +347,34 @@ function handleAtomClick(atom: Atom, multiple = false) {
   render();
 }
 
+function projectComponents() {
+  const count = componentGeometry.length;
+  const columns = Math.ceil(Math.sqrt(count));
+  const rows = Math.ceil(count / columns);
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  const scale = 0.26 / Math.max(columns, rows);
+  return new Map(
+    componentGeometry.flatMap((part, index) => {
+      const x = (((index % columns) + 0.5) / columns - 0.5) * 70;
+      const y = ((Math.floor(index / columns) + 0.5) / rows - 0.5) * 70;
+      return [
+        ...projectGeometry(
+          part!.coordinates,
+          width,
+          height,
+          yaw,
+          Math.PI / 6,
+          scale,
+        ),
+      ].map(
+        ([id, point]) =>
+          [id, { ...point, x: point.x + x, y: point.y + y }] as const,
+      );
+    }),
+  );
+}
+
 function render() {
   update();
   if (layoutMode.value === "auto" && geometry) {
@@ -359,16 +390,25 @@ function render() {
           canvas.clientWidth,
           canvas.clientHeight,
         )
-      : ["space", "vsepr", "calotte"].includes(representation) && geometry
+      : representation === "space" && catalogCoordinates.size
         ? projectGeometry(
-            geometry.coordinates,
+            catalogCoordinates,
             canvas.clientWidth,
             canvas.clientHeight,
             yaw,
-            Math.PI / 6,
-            representation === "calotte" ? 0.17 : 0.28,
           )
-        : null;
+        : representation === "space" && componentGeometry.length
+          ? projectComponents()
+          : ["space", "vsepr", "calotte"].includes(representation) && geometry
+            ? projectGeometry(
+                geometry.coordinates,
+                canvas.clientWidth,
+                canvas.clientHeight,
+                yaw,
+                Math.PI / 6,
+                representation === "calotte" ? 0.17 : 0.28,
+              )
+            : null;
   skeletal =
     representation === "skeletal" ? skeletalLabels(atoms, bonds) : new Map();
   canvas.dataset.view = representation;
@@ -746,6 +786,16 @@ function update() {
     .join(" + ");
   const { formula, name, detail, molarMass } = summary;
   geometry = moleculeGeometry(atoms, bonds);
+  catalogCoordinates = new Map(
+    example?.coordinates3d?.map((point, index) => [index, point]),
+  );
+  const parts =
+    !geometry && !catalogCoordinates.size && mixture && !mixture.unknown
+      ? molecularComponents(atoms, bonds).map((part) =>
+          moleculeGeometry(part.atoms, part.bonds),
+        )
+      : [];
+  componentGeometry = parts.every((part) => part !== null) ? parts : [];
   const notation = Object.hasOwn(notationExamples, name)
     ? notationExamples[name]
     : null;
@@ -779,13 +829,15 @@ function update() {
       (fragment
         ? Boolean(fragment.oxide)
         : atoms.length > 0 && !containsIons && !summary.metallicComposition),
-    space: Boolean(geometry),
+    space: Boolean(
+      geometry || catalogCoordinates.size || componentGeometry.length,
+    ),
     vsepr: Boolean(geometry),
     empirical: fragment
       ? Boolean(fragment.oxide)
       : Boolean(empirical) && !containsIons,
     condensed: recognized,
-    smiles: recognized,
+    smiles: recognized || Boolean(example?.smiles),
     lewis: electronLayersAvailable,
     skeletal:
       atoms.some((atom) => atom.s === "C") &&
@@ -800,6 +852,11 @@ function update() {
     option.textContent = option.disabled ? `${label} · niedostępny` : label;
   }
   if (!available[view.value]) view.value = "ball";
+  for (const button of quickViews) {
+    const mode = button.dataset.quickView!;
+    button.disabled = !available[mode];
+    button.setAttribute("aria-pressed", String(mode === view.value));
+  }
   for (const layer of layerOptions) {
     const key = layer.dataset.layer;
     layer.disabled =
@@ -823,7 +880,7 @@ function update() {
       (mixture && !mixture.unknown ? mixtureFormula : formula),
     empirical: fragment?.oxide?.formula ?? empirical ?? undefined,
     condensed: notation?.condensed,
-    smiles: notation?.smiles,
+    smiles: example?.smiles ?? notation?.smiles,
   };
   set("formula-text", values[view.value] ?? "");
   copy.hidden = view.value !== "smiles";
@@ -850,7 +907,11 @@ function update() {
     "connection-geometry",
     geometry
       ? `${geometry.name} · ${geometry.kind} (przewidywana)`
-      : "Brak danych geometrycznych",
+      : catalogCoordinates.size
+        ? "Konformacja obliczeniowa · ETKDG / MMFF"
+        : componentGeometry.length
+          ? "Przewidywana geometria osobnych cząsteczek"
+          : "Brak danych geometrycznych",
   );
   set(
     "connection-charge",
@@ -959,6 +1020,15 @@ toggleTable.addEventListener("click", () => {
 for (const button of tools)
   button.addEventListener("click", () => chooseTool(button.dataset.tool!));
 atomDisplay.addEventListener("change", render);
+const quickViews = [
+  ...document.querySelectorAll<HTMLButtonElement>("[data-quick-view]"),
+];
+for (const button of quickViews) {
+  button.addEventListener("click", () => {
+    view.value = button.dataset.quickView!;
+    render();
+  });
+}
 view.addEventListener("change", render);
 for (const option of layerOptions) option.addEventListener("change", render);
 undo.addEventListener("click", () => restore(past, future));
@@ -1187,8 +1257,18 @@ document
       const lastColumn = Math.max(...depths.values());
       const width = Math.max(1, canvas.clientWidth);
       const height = Math.max(1, canvas.clientHeight);
+      const extentX = Math.max(
+        1.5,
+        ...(example.positions ?? []).map(([x]) => Math.abs(x)),
+      );
+      const extentY = Math.max(
+        1.5,
+        ...(example.positions ?? []).map(([, y]) => Math.abs(y)),
+      );
       const step = Math.min(
         64,
+        (width * 0.41) / extentX,
+        (height * 0.4) / extentY,
         (width * 0.76) / Math.max(3, lastColumn),
         height * 0.17,
       );
