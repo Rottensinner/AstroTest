@@ -247,15 +247,7 @@ export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
   };
 }
 
-export function summarizeMolecularMixture(atoms: Atom[], bonds: Bond[]) {
-  // Ionic and lattice sketches keep their existing interpretation.
-  if (
-    !bonds.length ||
-    atoms.some((atom) => atom.charge) ||
-    bonds.some((bond) => bond.metallic || bond.oxide)
-  )
-    return null;
-
+export function molecularComponents(atoms: Atom[], bonds: Bond[]) {
   const byId = new Map(atoms.map((atom) => [atom.id, atom]));
   const incident = new Map(atoms.map((atom) => [atom.id, [] as Bond[]]));
   for (const bond of bonds) {
@@ -263,16 +255,9 @@ export function summarizeMolecularMixture(atoms: Atom[], bonds: Bond[]) {
     incident.get(bond.b)?.push(bond);
   }
   const seen = new Set<number>();
-  const groups = new Map<
-    string,
-    { name: string; formula: string; count: number }
-  >();
-  let components = 0;
-  let unknown = 0;
-
+  const components: { atoms: Atom[]; bonds: Bond[] }[] = [];
   for (const atom of atoms) {
     if (seen.has(atom.id)) continue;
-    components++;
     const ids = [atom.id];
     const links = new Set<Bond>();
     seen.add(atom.id);
@@ -285,10 +270,32 @@ export function summarizeMolecularMixture(atoms: Atom[], bonds: Bond[]) {
         ids.push(neighbor);
       }
     }
-    const part = summarizeMolecule(
-      ids.map((id) => byId.get(id)!),
-      [...links],
-    );
+    components.push({
+      atoms: ids.map((id) => byId.get(id)!),
+      bonds: [...links],
+    });
+  }
+  return components;
+}
+
+export function summarizeMolecularMixture(atoms: Atom[], bonds: Bond[]) {
+  // Ionic and lattice sketches keep their existing interpretation.
+  if (
+    !bonds.length ||
+    atoms.some((atom) => atom.charge) ||
+    bonds.some((bond) => bond.metallic || bond.oxide)
+  )
+    return null;
+
+  const groups = new Map<
+    string,
+    { name: string; formula: string; count: number }
+  >();
+  const parts = molecularComponents(atoms, bonds);
+  let unknown = 0;
+
+  for (const component of parts) {
+    const part = summarizeMolecule(component.atoms, component.bonds);
     if (!part.recognizedMolecule) {
       unknown++;
       continue;
@@ -298,6 +305,6 @@ export function summarizeMolecularMixture(atoms: Atom[], bonds: Bond[]) {
     if (group) group.count++;
     else groups.set(key, { name: part.name, formula: part.formula, count: 1 });
   }
-  if (components < 2 || !groups.size) return null;
-  return { groups: [...groups.values()], components, unknown };
+  if (parts.length < 2 || !groups.size) return null;
+  return { groups: [...groups.values()], components: parts.length, unknown };
 }
