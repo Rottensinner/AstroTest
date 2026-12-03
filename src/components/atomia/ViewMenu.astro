@@ -1,11 +1,11 @@
 ---
-const models = [['ball','Kulkowo-pręcikowy 2D'],['space','Kulkowo-pręcikowy 3D'],['calotte','Kalotowy'],['vsepr','VSEPR']];
+const models = [['ball','Kulkowo-pręcikowy 2D'],['calotte','Kalotowy'],['vsepr','VSEPR']];
 const formulas = [['sum','Sumaryczny'],['empirical','Empiryczny'],['structural','Strukturalny'],['condensed','Półstrukturalny'],['lewis','Elektronowy Lewisa'],['skeletal','Szkieletowy (kreskowy)'],['stereo','Stereochemiczny'],['ionic','Jonowy'],['smiles','SMILES']];
 const layers = [['symbols','Symbole atomów'],['angles','Kąty wiązań'],['length','Długości wiązań'],['electrons','Elektrony walencyjne'],['pairs','Wolne pary elektronowe'],['charge','Ładunki formalne'],['partial','Ładunki cząstkowe'],['polarity','Polaryzacja'],['geometry','Geometria molekularna']];
 ---
 <div class="quick-views" role="group" aria-label="Szybki wybór reprezentacji">
   <button type="button" data-quick-view="ball">2D</button>
-  <button type="button" data-quick-view="space" title="Dostępny dla obsługiwanej geometrii">3D</button>
+  <button type="button" id="toggle-3d" aria-controls="molecule-preview" aria-expanded="false">3D</button>
   <button type="button" data-quick-view="structural" title="Wzór strukturalny">Wzór</button>
 </div>
 <details class="view-menu">

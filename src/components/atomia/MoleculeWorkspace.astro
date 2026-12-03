@@ -44,4 +44,18 @@ import EditorToolbar from './EditorToolbar.astro';
       <button id="context-close" type="button">Zamknij</button>
     </div>
   </div>
+  <aside id="molecule-preview" aria-labelledby="preview-3d-title" hidden>
+    <header>
+      <h2 id="preview-3d-title">Podgląd 3D</h2>
+      <button type="button" id="close-3d" aria-label="Zamknij podgląd 3D">×</button>
+    </header>
+    <div id="preview-3d-surface"></div>
+    <p id="preview-3d-status" role="status" hidden></p>
+    <div class="preview-3d-controls" aria-label="Kamera 3D">
+      <button type="button" id="preview-3d-minus" aria-label="Pomniejsz model 3D">−</button>
+      <button type="button" id="preview-3d-plus" aria-label="Powiększ model 3D">+</button>
+      <button type="button" id="preview-3d-fit">Dopasuj</button>
+    </div>
+    <p class="preview-3d-help">Przeciągnij, aby obrócić. Shift + przeciągnij lub prawy przycisk przesuwa widok. Rolka przybliża. Na dotyku użyj dwóch palców do przesuwania i zoomu.</p>
+  </aside>
 </section>
