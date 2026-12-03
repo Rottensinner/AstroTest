@@ -1,3 +1,4 @@
+import type { MoleculePreview } from "./molecule-preview.js";
 import { skeletalLabels } from "./skeletal";
 import { examples } from "./examples";
 import { isSolidPair } from "./iron-oxides";
@@ -347,33 +348,119 @@ function handleAtomClick(atom: Atom, multiple = false) {
   render();
 }
 
-function projectComponents() {
-  const count = componentGeometry.length;
-  const columns = Math.ceil(Math.sqrt(count));
-  const rows = Math.ceil(count / columns);
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  const scale = 0.26 / Math.max(columns, rows);
+const previewPanel = document.querySelector<HTMLElement>("#molecule-preview")!;
+const previewSurface = document.querySelector<HTMLElement>(
+  "#preview-3d-surface",
+)!;
+const previewStatus =
+  document.querySelector<HTMLElement>("#preview-3d-status")!;
+const previewToggle = document.querySelector<HTMLButtonElement>("#toggle-3d")!;
+let preview: MoleculePreview | undefined;
+let previewUnavailable = false;
+let previewLoading = false;
+
+function previewCoordinates(): Map<number, [number, number, number]> {
+  if (catalogCoordinates.size) {
+    // Restore a consistent visual scale for conformers normalized to a unit radius.
+    const distances = bonds
+      .flatMap(({ a, b }) => {
+        const first = catalogCoordinates.get(a);
+        const second = catalogCoordinates.get(b);
+        return first && second
+          ? [
+              Math.hypot(
+                first[0] - second[0],
+                first[1] - second[1],
+                first[2] - second[2],
+              ),
+            ]
+          : [];
+      })
+      .sort((a, b) => a - b);
+    const scale = 1 / (distances[Math.floor(distances.length / 2)] || 1);
+    return new Map(
+      [...catalogCoordinates].map(([id, [x, y, z]]) => [
+        id,
+        [x * scale, y * scale, z * scale],
+      ]),
+    );
+  }
+  if (geometry) return geometry.coordinates;
+  const columns = Math.ceil(Math.sqrt(componentGeometry.length));
   return new Map(
-    componentGeometry.flatMap((part, index) => {
-      const x = (((index % columns) + 0.5) / columns - 0.5) * 70;
-      const y = ((Math.floor(index / columns) + 0.5) / rows - 0.5) * 70;
-      return [
-        ...projectGeometry(
-          part!.coordinates,
-          width,
-          height,
-          yaw,
-          Math.PI / 6,
-          scale,
-        ),
-      ].map(
-        ([id, point]) =>
-          [id, { ...point, x: point.x + x, y: point.y + y }] as const,
-      );
-    }),
+    componentGeometry.flatMap((part, index) =>
+      [...part!.coordinates].map(
+        ([id, [x, y, z]]) =>
+          [
+            id,
+            [x + (index % columns) * 3, y - Math.floor(index / columns) * 3, z],
+          ] as [number, [number, number, number]],
+      ),
+    ),
   );
 }
+
+function refreshPreview() {
+  if (previewPanel.hidden) return;
+  const coordinates = previewCoordinates();
+  if (coordinates.size && !previewUnavailable) {
+    previewSurface.hidden = false;
+    try {
+      if (!preview) {
+        previewStatus.hidden = false;
+        previewStatus.textContent = "Wczytywanie podglądu 3D…";
+        if (!previewLoading) {
+          previewLoading = true;
+          void import("./molecule-preview.js")
+            .then(({ MoleculePreview }) => {
+              preview = new MoleculePreview(previewSurface);
+            })
+            .catch(() => {
+              previewUnavailable = true;
+            })
+            .finally(() => {
+              previewLoading = false;
+              refreshPreview();
+            });
+        }
+        return;
+      }
+      preview.show(atoms, bonds, coordinates);
+      previewStatus.hidden = true;
+      return;
+    } catch {
+      previewUnavailable = true;
+    }
+  }
+  previewSurface.hidden = true;
+  previewStatus.hidden = false;
+  previewStatus.textContent = previewUnavailable
+    ? "Przeglądarka nie udostępnia WebGL. Możesz dalej pracować na planszy 2D."
+    : "Ten szkic nie ma dostępnego modelu przestrzennego.";
+}
+
+function togglePreview(open: boolean) {
+  previewPanel.hidden = !open;
+  previewToggle.setAttribute("aria-expanded", String(open));
+  refreshPreview();
+}
+
+previewToggle.addEventListener("click", () =>
+  togglePreview(previewPanel.hasAttribute("hidden")),
+);
+document.querySelector("#close-3d")!.addEventListener("click", () => {
+  togglePreview(false);
+  previewToggle.focus();
+});
+document.querySelector("#preview-3d-minus")!.addEventListener("click", () => {
+  if (!previewSurface.hidden) preview?.zoom(1 / 1.2);
+});
+document.querySelector("#preview-3d-plus")!.addEventListener("click", () => {
+  if (!previewSurface.hidden) preview?.zoom(1.2);
+});
+document.querySelector("#preview-3d-fit")!.addEventListener("click", () => {
+  if (!previewSurface.hidden) preview?.fit();
+});
 
 function render() {
   update();
@@ -390,25 +477,16 @@ function render() {
           canvas.clientWidth,
           canvas.clientHeight,
         )
-      : representation === "space" && catalogCoordinates.size
+      : ["vsepr", "calotte"].includes(representation) && geometry
         ? projectGeometry(
-            catalogCoordinates,
+            geometry.coordinates,
             canvas.clientWidth,
             canvas.clientHeight,
             yaw,
+            Math.PI / 6,
+            representation === "calotte" ? 0.17 : 0.28,
           )
-        : representation === "space" && componentGeometry.length
-          ? projectComponents()
-          : ["space", "vsepr", "calotte"].includes(representation) && geometry
-            ? projectGeometry(
-                geometry.coordinates,
-                canvas.clientWidth,
-                canvas.clientHeight,
-                yaw,
-                Math.PI / 6,
-                representation === "calotte" ? 0.17 : 0.28,
-              )
-            : null;
+        : null;
   skeletal =
     representation === "skeletal" ? skeletalLabels(atoms, bonds) : new Map();
   canvas.dataset.view = representation;
@@ -580,6 +658,7 @@ function render() {
   }
   draw();
   updateCamera();
+  refreshPreview();
 }
 function draw() {
   svg.replaceChildren();
@@ -762,10 +841,7 @@ function update() {
     triple: "Wybierz dwa atomy do wiązania potrójnego.",
     select: "Shift + kliknięcie rozszerza zaznaczenie.",
     add: "Wybierz pierwiastek z dolnego paska.",
-    pan:
-      view.value === "space"
-        ? "Przeciągnij, aby obrócić model."
-        : "Przeciągnij, aby przesunąć widok.",
+    pan: "Przeciągnij, aby przesunąć widok.",
     erase: "Kliknij atom, aby usunąć go wraz z wiązaniami.",
     chain:
       selected === null
@@ -829,9 +905,6 @@ function update() {
       (fragment
         ? Boolean(fragment.oxide)
         : atoms.length > 0 && !containsIons && !summary.metallicComposition),
-    space: Boolean(
-      geometry || catalogCoordinates.size || componentGeometry.length,
-    ),
     vsepr: Boolean(geometry),
     empirical: fragment
       ? Boolean(fragment.oxide)
@@ -1161,14 +1234,9 @@ canvas.addEventListener("pointerdown", (event) => {
 });
 canvas.addEventListener("pointermove", (event) => {
   if (!pointer || pointer.id !== event.pointerId) return;
-  if (tool.value === "pan" && view.value === "space") {
-    yaw += (event.clientX - pointer.x) / 100;
-    render();
-  } else {
-    panX += event.clientX - pointer.x;
-    panY += event.clientY - pointer.y;
-    updateCamera();
-  }
+  panX += event.clientX - pointer.x;
+  panY += event.clientY - pointer.y;
+  updateCamera();
   pointer.x = event.clientX;
   pointer.y = event.clientY;
 });
@@ -1436,7 +1504,11 @@ document.querySelector("#clear")!.addEventListener("click", () => {
   render();
 });
 document.addEventListener("keydown", (event) => {
-  if (examplesDialog.open) return;
+  if (
+    examplesDialog.open ||
+    (event.target instanceof Node && previewPanel.contains(event.target))
+  )
+    return;
   if (
     event.target instanceof HTMLElement &&
     (event.target.matches("input,textarea,select") ||
@@ -1477,11 +1549,6 @@ document.addEventListener("keydown", (event) => {
   if (shortcut[key]) chooseTool(shortcut[key]);
   if (event.target === canvas && key.startsWith("arrow")) {
     event.preventDefault();
-    if (view.value === "space") {
-      yaw += key === "arrowleft" ? -0.15 : 0.15;
-      render();
-      return;
-    }
     panX += key === "arrowleft" ? -24 : key === "arrowright" ? 24 : 0;
     panY += key === "arrowup" ? -24 : key === "arrowdown" ? 24 : 0;
     updateCamera();
