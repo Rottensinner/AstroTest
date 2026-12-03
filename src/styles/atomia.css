@@ -503,10 +503,34 @@ main {
   max-height: 48dvh;
   overflow: auto;
 }
-.element-info strong,
-.element-info span {
-  display: block;
-  padding-top: 5px;
+.element-info {
+  left: auto;
+  right: 12px;
+  min-width: min(164px, calc(100% - 24px));
+  z-index: 11;
+}
+.element-info[open] {
+  width: min(320px, calc(100% - 24px));
+  max-height: 45dvh;
+  overflow: auto;
+}
+.element-info summary {
+  cursor: pointer;
+  padding: 4px 2px;
+}
+.element-info-body {
+  padding: 4px 2px;
+  border-top: 1px solid var(--line);
+}
+.element-info-body p {
+  margin: 6px 0;
+}
+.element-info-body p:empty {
+  display: none;
+}
+.workspace:has(.element-info:not([hidden])) .crystal-panel {
+  left: 12px;
+  right: auto;
 }
 .canvas-context {
   top: 12px;
