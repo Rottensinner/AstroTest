@@ -233,6 +233,7 @@ export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
       formula: displayFormula,
       molarMass,
       name: match[0],
+      recognizedMolecule: true,
       detail: match[1],
     };
 
@@ -244,4 +245,59 @@ export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
       ? "Szkic spełnia reguły wartościowości modelu. Istnienie takiej cząsteczki wymaga osobnego potwierdzenia."
       : "Uzupełnij wiązania zgodnie z wartościowością. Rozpoznawanie obejmuje przykłady z katalogu.",
   };
+}
+
+export function summarizeMolecularMixture(atoms: Atom[], bonds: Bond[]) {
+  // Ionic and lattice sketches keep their existing interpretation.
+  if (
+    !bonds.length ||
+    atoms.some((atom) => atom.charge) ||
+    bonds.some((bond) => bond.metallic || bond.oxide)
+  )
+    return null;
+
+  const byId = new Map(atoms.map((atom) => [atom.id, atom]));
+  const incident = new Map(atoms.map((atom) => [atom.id, [] as Bond[]]));
+  for (const bond of bonds) {
+    incident.get(bond.a)?.push(bond);
+    incident.get(bond.b)?.push(bond);
+  }
+  const seen = new Set<number>();
+  const groups = new Map<
+    string,
+    { name: string; formula: string; count: number }
+  >();
+  let components = 0;
+  let unknown = 0;
+
+  for (const atom of atoms) {
+    if (seen.has(atom.id)) continue;
+    components++;
+    const ids = [atom.id];
+    const links = new Set<Bond>();
+    seen.add(atom.id);
+    for (const id of ids) {
+      for (const bond of incident.get(id)!) {
+        links.add(bond);
+        const neighbor = bond.a === id ? bond.b : bond.a;
+        if (seen.has(neighbor) || !byId.has(neighbor)) continue;
+        seen.add(neighbor);
+        ids.push(neighbor);
+      }
+    }
+    const part = summarizeMolecule(
+      ids.map((id) => byId.get(id)!),
+      [...links],
+    );
+    if (!part.recognizedMolecule) {
+      unknown++;
+      continue;
+    }
+    const key = JSON.stringify([part.name, part.formula]);
+    const group = groups.get(key);
+    if (group) group.count++;
+    else groups.set(key, { name: part.name, formula: part.formula, count: 1 });
+  }
+  if (components < 2 || !groups.size) return null;
+  return { groups: [...groups.values()], components, unknown };
 }

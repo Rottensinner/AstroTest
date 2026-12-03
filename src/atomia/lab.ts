@@ -25,6 +25,7 @@ import { atomicWeights, formatMolarMass } from "./atomic-weights";
 import { bondLimit, describeValences, getValences } from "./valence";
 import {
   summarizeMolecule,
+  summarizeMolecularMixture,
   usedValence,
   type Atom,
   type Bond,
@@ -724,6 +725,12 @@ function update() {
       ? examples[loadedExample.index]
       : undefined;
   const summary = summarizeMolecule(atoms, bonds);
+  const mixture = summarizeMolecularMixture(atoms, bonds);
+  const mixtureFormula = mixture?.groups
+    .map(({ count, formula }) =>
+      count === 1 ? formula : `${count} ${formula}`,
+    )
+    .join(" + ");
   const { formula, name, detail, molarMass } = summary;
   geometry = moleculeGeometry(atoms, bonds);
   const notation = Object.hasOwn(notationExamples, name)
@@ -798,7 +805,9 @@ function update() {
   }
   const values: Record<string, string | undefined> = {
     ionic: ionic ?? undefined,
-    sum: example?.formula ?? formula,
+    sum:
+      example?.formula ??
+      (mixture && !mixture.unknown ? mixtureFormula : formula),
     empirical: fragment?.oxide?.formula ?? empirical ?? undefined,
     condensed: notation?.condensed,
     smiles: notation?.smiles,
@@ -882,6 +891,34 @@ function update() {
     "connection-mass",
     summary.massDetail ?? `Masa molowa składu: ${massLabel}`,
   );
+  if (mixture && mixtureFormula) {
+    set(
+      "connection-name",
+      mixture.groups.length === 1 && !mixture.unknown
+        ? mixture.groups[0].name
+        : "Cząsteczki na planszy",
+    );
+    set("connection-formula", mixtureFormula);
+    set(
+      "connection-status",
+      mixture.unknown ? "Rozpoznano część szkicu" : "Rozpoznano cząsteczki",
+    );
+    const descriptions = mixture.groups.map(
+      ({ name, count }) => `${name} × ${count}`,
+    );
+    if (mixture.unknown)
+      descriptions.push(
+        `Nierozpoznane fragmenty lub wolne atomy: ${mixture.unknown}`,
+      );
+    set("connection-detail", descriptions.join(" · "));
+    set(
+      "connection-type",
+      mixture.groups.length > 1
+        ? "Mieszanina cząsteczek"
+        : "Oddzielne fragmenty",
+    );
+    set("connection-mass", "—");
+  }
   if (example) {
     set("connection-name", example.name);
     set("connection-formula", example.formula);
