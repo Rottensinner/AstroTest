@@ -1,5 +1,6 @@
 ---
 import { exampleGroups, examples } from '../../atomia/examples';
+const groups = Object.entries(exampleGroups);
 ---
 <button type="button" id="open-examples" aria-haspopup="dialog">Przykłady</button>
 <dialog id="examples" aria-labelledby="examples-title">
@@ -7,13 +8,40 @@ import { exampleGroups, examples } from '../../atomia/examples';
     <h2 id="examples-title">Przykłady z chemii</h2>
     <form method="dialog"><button type="submit">Zamknij</button></form>
   </header>
-  <p>Wybierz przykład, aby wczytać go na planszę. Poprzedni szkic odzyskasz przez „Cofnij”.</p>
-  {Object.entries(exampleGroups).map(([group, entries]) => (
-    <section>
-      <h3>{group}</h3>
+  <div class="example-tabs" role="tablist" aria-label="Grupy przykładów">
+    {groups.map(([group], i) => <button type="button" role="tab" id={`example-tab-${i}`} aria-controls={`example-panel-${i}`} aria-selected={i === 0} tabindex={i === 0 ? 0 : -1}>{group}</button>)}
+  </div>
+  {groups.map(([, entries], i) => (
+    <section role="tabpanel" id={`example-panel-${i}`} aria-labelledby={`example-tab-${i}`} hidden={i !== 0}>
       <ul>{entries.map(entry => (
         <li><button type="button" data-example={examples.indexOf(entry)}><strong>{entry.formula}</strong> {entry.name}</button></li>
       ))}</ul>
     </section>
   ))}
 </dialog>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>(".example-tabs [role=tab]")];
+  function select(index: number) {
+    for (const [i, tab] of tabs.entries()) {
+      tab.setAttribute("aria-selected", String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")!)!.hidden = i !== index;
+    }
+  }
+  for (const [index, tab] of tabs.entries()) {
+    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("keydown", event => {
+      const target = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      select(target);
+      tabs[target].focus();
+      tabs[target].scrollIntoView({block:"nearest", inline:"nearest"});
+    });
+  }
+</script>

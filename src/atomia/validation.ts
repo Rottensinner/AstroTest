@@ -20,7 +20,12 @@ export function validateStructure(atoms: Atom[], bonds: Bond[]) {
       !ids.has(a) ||
       !ids.has(b) ||
       pairs.has(key) ||
-      ![1, 2, 3].includes(n) ||
+      ![1, 1.5, 2, 3].includes(n) ||
+      (n === 1.5 &&
+        (byId.get(a)?.s !== "C" ||
+          byId.get(b)?.s !== "C" ||
+          metallic ||
+          oxide)) ||
       (metallic && n !== 1) ||
       (oxide && (metallic || !isSolidPair(byId.get(a)!, byId.get(b)!)))
     )

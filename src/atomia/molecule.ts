@@ -180,7 +180,9 @@ export function summarizeMolecule(atoms: Atom[], bonds: Bond[]) {
         : benzene
           ? [
               "Benzen",
-              "Pierścień aromatyczny. Naprzemienne wiązania przedstawiają zapis Kekulégo.",
+              bonds.some((bond) => bond.n === 1.5)
+                ? "Pierścień aromatyczny. Przerywana kreska oznacza delokalizację."
+                : "Pierścień aromatyczny. Naprzemienne wiązania przedstawiają zapis Kekulégo.",
             ]
           : connected && key === "HO" && signature === "H-O:1"
             ? [
