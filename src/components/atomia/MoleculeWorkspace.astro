@@ -25,11 +25,14 @@ import EditorToolbar from './EditorToolbar.astro';
       </div>
     </div>
     <details id="selection-details" class="element-info" hidden>
-      <summary>Szczegóły zaznaczenia</summary>
-      <strong id="element-mass"></strong>
-      <span id="element-valence"></span>
-      <span id="element-allotropes"></span>
-      <button type="button" id="toggle-ion" hidden></button>
+      <summary><strong id="element-title">Szczegóły zaznaczenia</strong></summary>
+      <div class="element-info-body">
+        <p id="element-number" hidden></p>
+        <p id="element-mass"></p>
+        <p id="element-valence"></p>
+        <p id="element-allotropes"></p>
+        <button type="button" id="toggle-ion" hidden></button>
+      </div>
     </details>
     <details id="crystal-panel" class="crystal-panel" hidden>
       <summary>Sieć krystaliczna</summary>

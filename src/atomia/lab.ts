@@ -182,15 +182,26 @@ function deleteSelection() {
   render();
 }
 
+const elementNumbers = new Map(
+  Object.keys(elementNames).map((symbol, index) => [symbol, index + 1]),
+);
+const elementNumber = document.querySelector<HTMLElement>("#element-number")!;
+
 function inspectElement(symbol: string) {
+  const name = elementNames[symbol as keyof typeof elementNames];
+  set("element-title", name ? `${symbol} · ${name}` : symbol);
+  const number = elementNumbers.get(symbol);
+  elementNumber.hidden = number === undefined;
+  elementNumber.textContent =
+    number === undefined ? "" : `Liczba atomowa: ${number}`;
   set("element-valence", describeValences(symbol));
   const mass = atomicWeights[symbol];
   const variants = allotropes[symbol];
   set(
     "element-mass",
     mass === undefined
-      ? `${symbol} · brak standardowej masy molowej`
-      : `${symbol} · ${formatMolarMass(mass)} (atomy)`,
+      ? `Brak standardowej masy molowej`
+      : `Masa molowa atomów: ${formatMolarMass(mass)}`,
   );
   set(
     "element-allotropes",
@@ -240,6 +251,10 @@ function findBond(first: Atom, second: Atom) {
 
 function handleAtomClick(atom: Atom, multiple = false) {
   if (tool.value === "pan" || tool.value === "add") return;
+  if (tool.value === "erase") {
+    removeAtom(atom.id);
+    return;
+  }
   inspectElement(atom.s);
   details.hidden = false;
   selectedBond = null;
@@ -254,10 +269,6 @@ function handleAtomClick(atom: Atom, multiple = false) {
     }
     details.hidden = selected === null && extraSelected.size === 0;
     render();
-    return;
-  }
-  if (tool.value === "erase") {
-    removeAtom(atom.id);
     return;
   }
 
@@ -630,7 +641,9 @@ function draw() {
           resetSelection();
           selectedBond = b;
           details.hidden = false;
-          set("element-mass", `${first.s}–${second.s}`);
+          set("element-title", `Wiązanie ${first.s}–${second.s}`);
+          elementNumber.hidden = true;
+          set("element-mass", "");
           set(
             "element-valence",
             b.oxide
