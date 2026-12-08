@@ -9,6 +9,7 @@ import {
   metals,
 } from "./bond-rules";
 import {
+  diatomicCoordinates,
   moleculeGeometry,
   projectGeometry,
   tetrahedralDiagram,
@@ -74,6 +75,7 @@ let zoom = 1,
 let componentGeometry: ReturnType<typeof moleculeGeometry>[] = [];
 let catalogCoordinates = new Map<number, [number, number, number]>();
 let catalogCrystal: Example["crystal"];
+let diatomic: ReturnType<typeof diatomicCoordinates> = null;
 let geometry: ReturnType<typeof moleculeGeometry> = null;
 let projected: ReturnType<typeof projectGeometry> | null = null;
 let layoutSignature = "";
@@ -387,6 +389,7 @@ function previewCoordinates(): Map<number, [number, number, number]> {
     );
   }
   if (geometry) return geometry.coordinates;
+  if (diatomic) return diatomic;
   const columns = Math.ceil(Math.sqrt(componentGeometry.length));
   return new Map(
     componentGeometry.flatMap((part, index) =>
@@ -869,6 +872,7 @@ function update() {
     .join(" + ");
   const { formula, name, detail, molarMass } = summary;
   geometry = moleculeGeometry(atoms, bonds);
+  diatomic = diatomicCoordinates(atoms, bonds);
   catalogCoordinates = new Map(
     example?.coordinates3d?.map((point, index) => [index, point]),
   );
@@ -989,12 +993,14 @@ function update() {
     catalogCrystal
       ? "Sieć krystaliczna typu soli kamiennej"
       : geometry
-      ? `${geometry.name} · ${geometry.kind} (przewidywana)`
-      : catalogCoordinates.size
-        ? "Konformacja obliczeniowa · ETKDG / MMFF"
-        : componentGeometry.length
-          ? "Przewidywana geometria osobnych cząsteczek"
-          : "Brak danych geometrycznych",
+        ? `${geometry.name} · ${geometry.kind} (przewidywana)`
+        : catalogCoordinates.size
+          ? "Konformacja obliczeniowa · ETKDG / MMFF"
+          : diatomic
+            ? "Cząsteczka dwuatomowa · model schematyczny"
+            : componentGeometry.length
+              ? "Przewidywana geometria osobnych cząsteczek"
+              : "Brak danych geometrycznych",
   );
   set(
     "connection-charge",
