@@ -4,7 +4,7 @@ A showcase of LCD-inspired interface components built with Astro, TypeScript, an
 
 ## Getting started
 
-Use Node.js 22.23.4 or later. Run these commands from the project directory.
+Use Node.js 22.23.4 or later. If you use nvm, run `nvm use` from the project directory to select the version in `.nvmrc`. Run the following commands from the same directory.
 
 | Command | Purpose |
 | --- | --- |

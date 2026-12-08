@@ -10,6 +10,7 @@ export type Example = {
   smiles?: string;
   coordinates3d?: [number, number, number][];
   positions?: readonly (readonly [number, number])[];
+  crystal?: { structure: "rock-salt"; cells: number };
 };
 
 const example = (
@@ -185,10 +186,20 @@ export const exampleGroups: Record<string, Example[]> = {
     ),
   ],
   Sole: [
-    ionic("NaCl", "Chlorek sodu", "Na Cl", [1, -1]),
+    {
+      ...ionic("NaCl", "Chlorek sodu", "Na Cl", [1, -1]),
+      crystal: { structure: "rock-salt", cells: 3 },
+    },
     ionic("NaF", "Fluorek sodu", "Na F", [1, -1]),
     ionic("CaF₂", "Fluorek wapnia", "Ca F F", [2, -1, -1]),
     ionic("KBr", "Bromek potasu", "K Br", [1, -1]),
+    ionic("LiF", "Fluorek litu", "Li F", [1, -1]),
+    ionic("KCl", "Chlorek potasu", "K Cl", [1, -1]),
+    ionic("KI", "Jodek potasu", "K I", [1, -1]),
+    ionic("MgCl₂", "Chlorek magnezu", "Mg Cl Cl", [2, -1, -1]),
+    ionic("CaCl₂", "Chlorek wapnia", "Ca Cl Cl", [2, -1, -1]),
+    ionic("MgBr₂", "Bromek magnezu", "Mg Br Br", [2, -1, -1]),
+    ionic("CaI₂", "Jodek wapnia", "Ca I I", [2, -1, -1]),
   ],
   Węglowodory: [
     example("CH₄", "Metan", "C H H H H", [

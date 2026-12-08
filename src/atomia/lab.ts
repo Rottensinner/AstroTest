@@ -1,6 +1,6 @@
 import type { MoleculePreview } from "./molecule-preview.js";
 import { skeletalLabels } from "./skeletal";
-import { examples } from "./examples";
+import { examples, type Example } from "./examples";
 import { isSolidPair } from "./iron-oxides";
 import {
   availableOrder,
@@ -73,6 +73,7 @@ let zoom = 1,
   yaw = 0.46;
 let componentGeometry: ReturnType<typeof moleculeGeometry>[] = [];
 let catalogCoordinates = new Map<number, [number, number, number]>();
+let catalogCrystal: Example["crystal"];
 let geometry: ReturnType<typeof moleculeGeometry> = null;
 let projected: ReturnType<typeof projectGeometry> | null = null;
 let layoutSignature = "";
@@ -403,7 +404,7 @@ function previewCoordinates(): Map<number, [number, number, number]> {
 function refreshPreview() {
   if (previewPanel.hidden) return;
   const coordinates = previewCoordinates();
-  if (coordinates.size && !previewUnavailable) {
+  if ((catalogCrystal || coordinates.size) && !previewUnavailable) {
     previewSurface.hidden = false;
     try {
       if (!preview) {
@@ -425,8 +426,14 @@ function refreshPreview() {
         }
         return;
       }
-      preview.show(atoms, bonds, coordinates);
-      previewStatus.hidden = true;
+      if (catalogCrystal?.structure === "rock-salt") {
+        preview.showRockSalt(catalogCrystal.cells);
+        previewStatus.textContent = "Sieć NaCl · fioletowy Na⁺ · zielony Cl⁻";
+        previewStatus.hidden = false;
+      } else {
+        preview.show(atoms, bonds, coordinates);
+        previewStatus.hidden = true;
+      }
       return;
     } catch {
       previewUnavailable = true;
@@ -865,6 +872,7 @@ function update() {
   catalogCoordinates = new Map(
     example?.coordinates3d?.map((point, index) => [index, point]),
   );
+  catalogCrystal = example?.crystal;
   const parts =
     !geometry && !catalogCoordinates.size && mixture && !mixture.unknown
       ? molecularComponents(atoms, bonds).map((part) =>
@@ -978,7 +986,9 @@ function update() {
   );
   set(
     "connection-geometry",
-    geometry
+    catalogCrystal
+      ? "Sieć krystaliczna typu soli kamiennej"
+      : geometry
       ? `${geometry.name} · ${geometry.kind} (przewidywana)`
       : catalogCoordinates.size
         ? "Konformacja obliczeniowa · ETKDG / MMFF"

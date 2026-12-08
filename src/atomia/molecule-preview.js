@@ -5,6 +5,8 @@ import {
   CylinderGeometry,
   DirectionalLight,
   Group,
+  InstancedMesh,
+  Matrix4,
   Mesh,
   MeshStandardMaterial,
   PerspectiveCamera,
@@ -14,6 +16,7 @@ import {
   WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { rockSaltSites } from "./rock-salt";
 
 const colors = {
   H: 0xf2f2f2,
@@ -90,6 +93,38 @@ export class MoleculePreview {
     return this.materials.get(color);
   }
 
+  clearModel() {
+    for (const mesh of this.model.children) {
+      if (mesh instanceof InstancedMesh) mesh.dispose();
+    }
+    this.model.clear();
+  }
+
+  /** @param {number} cells */
+  showRockSalt(cells) {
+    this.resize();
+    const signature = `rock-salt:${cells}`;
+    if (signature === this.signature) return;
+    this.signature = signature;
+    this.clearModel();
+    this.renderer.domElement.setAttribute("aria-label", "Sieć krystaliczna NaCl w 3D");
+    const { sodium, chloride } = rockSaltSites(cells);
+    const ions = [
+      { sites: sodium, color: 0x883dcb, radius: 0.36 },
+      { sites: chloride, color: 0x36bc35, radius: 0.64 },
+    ];
+    for (const { sites, color, radius } of ions) {
+      const spheres = new InstancedMesh(this.sphere, this.material(color), sites.length);
+      const matrix = new Matrix4().makeScale(radius, radius, radius);
+      sites.forEach(([x, y, z], index) => {
+        spheres.setMatrixAt(index, matrix.setPosition(x, y, z));
+      });
+      spheres.instanceMatrix.needsUpdate = true;
+      this.model.add(spheres);
+    }
+    this.fit();
+  }
+
   /** @param {import("./molecule").Atom[]} atoms
    * @param {import("./molecule").Bond[]} bonds
    * @param {Map<number, [number, number, number]>} coordinates */
@@ -102,7 +137,8 @@ export class MoleculePreview {
     ]);
     if (signature === this.signature) return;
     this.signature = signature;
-    this.model.clear();
+    this.clearModel();
+    this.renderer.domElement.setAttribute("aria-label", "Podgląd cząsteczki 3D");
     const positions = new Map();
     for (const atom of atoms) {
       const point = coordinates.get(atom.id);
