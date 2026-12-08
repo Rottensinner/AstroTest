@@ -121,6 +121,36 @@ const environments = new Set([
   "Br F1 F1 F1 F1 F1",
 ]);
 
+const diatomicBonds = new Set([
+  "H-H:1",
+  "N-N:3",
+  "O-O:2",
+  "Cl-Cl:1",
+  "Cl-H:1",
+  "F-H:1",
+]);
+
+export function diatomicCoordinates(atoms: Atom[], bonds: Bond[]) {
+  if (atoms.length !== 2 || bonds.length !== 1) return null;
+  const [first, second] = atoms;
+  const [bond] = bonds;
+  if (
+    first.charge ||
+    second.charge ||
+    bond.metallic ||
+    bond.oxide ||
+    first.id === second.id ||
+    ![first.id, second.id].every((id) => bond.a === id || bond.b === id)
+  )
+    return null;
+  const pair = [first.s, second.s].sort().join("-");
+  if (!diatomicBonds.has(`${pair}:${bond.n}`)) return null;
+  return new Map<number, Point>([
+    [first.id, [-0.5, 0, 0]],
+    [second.id, [0.5, 0, 0]],
+  ]);
+}
+
 export function moleculeGeometry(atoms: Atom[], bonds: Bond[]) {
   if (
     atoms.length < 3 ||
