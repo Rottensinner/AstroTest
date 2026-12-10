@@ -130,6 +130,7 @@ button {cursor: pointer}
 .scene {position: relative; scroll-margin-top: 1.5rem; margin-bottom: 3rem; padding-block: 1.65rem}
 .scene::before {content: ''; pointer-events: none; position: absolute; inset: 0 clamp(-1.55rem,-1.4vw,-.5rem); border: 3px solid var(--line); border-image: var(--ink-frame)}
 .scene h1 {padding-bottom: 1rem; background: var(--ink-rule) left bottom / 156px 3px repeat-x}
+.chapter-break {height: 3px; margin-block: 2rem; border: 0; background: var(--ink-rule) left center / 156px 3px repeat-x; scroll-margin-top: 1.5rem}
 .scene-title {
   display: block;
   padding-block: .1em;

@@ -101,6 +101,10 @@ const photos = [
   function followChapterBookmark() {
     const id = location.hash.slice(1);
     if (!id || document.getElementById(id)) return;
+    if (id === 'wies') {
+      location.replace('/czytaj/rozkaz/#wies');
+      return;
+    }
     const destination = Array.from(panel.querySelectorAll<HTMLAnchorElement>('a[data-chapter]'))
       .find(link => link.dataset.chapter === id);
     if (destination) location.replace(destination.href);
