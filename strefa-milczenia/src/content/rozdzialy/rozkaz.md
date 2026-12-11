@@ -100,7 +100,7 @@ Kruk przymknął oczy. Według zegarka do lądowania zostało osiem minut. Przez
 
 — Wieje od waszej strony.
 
-Maszyna siadła za ostatnimi zabudowaniami. Na mokrej trawie zobaczyli ślady opon kończące się pod płotem. Przy płocie stał wózek na zakupy bez jednego kółka. Pilot wskazał go Wilkowi palcem. Rzecz była tak zwyczajna, że przez ułamek sekundy obu przyszło do głowy, że ktoś zaraz wróci po swoją własność. Za wózkiem, między polami, biegł rząd wierzb z pniami pomalowanymi wapnem.
+Śmigłowiec osiadł na mokrej łące, dwa kilometry od Wólki Brzezińskiej. Wzdłuż polnej drogi prowadzącej do wsi rosły wierzby z pniami pomalowanymi wapnem.
 
 Echo potwierdził lądowanie. Dyżurny odpowiedział, że decyzję o każdym wyjeździe ze strefy podejmie Centrala. Wilk upewnił się, czy dotyczy to również ośmiu ludzi, których właśnie przywiózł śmigłowiec. Po drugiej stronie zapadła przerwa, na tyle długa, że zdążył sięgnąć do radia i sprawdzić, czy rozmowa trwa.
 
@@ -110,7 +110,7 @@ Odsunęli się od maszyny. Gdy wrócił słuch, na początku dobiegał do nich t
 
 W połowie drogi minęli dom z przybudówką z czerwonej cegły. Za oknem, na parapecie, paliła się mała lampka. Kabel schodził na podłogę, gdzie widać było stopę w skarpecie. Wilk podszedł bliżej. Skarpetę ktoś naciągnął na drewniane kopyto szewskie, żeby schła. Obok stała druga, nadal wywrócona na lewą stronę. Na szybie zostały dwie smugi po dłoniach.
 
-Za domem droga skręcała ku przystankowi. Kruk wytarł krople z mapy. Wilk podał operatorowi łączności numer ostatniego patrolu i poczekał, aż ten wywoła go jeszcze raz. Echo przetestował też łączność w zespole. Odpowiedział mu Szron, stojący trzy kroki dalej. Sygnał był czysty. Na policyjnym kanale wciąż nie zgłaszał się nikt.
+Na skraju Wólki droga skręcała ku przystankowi. Kruk wytarł krople z mapy. Wilk podał operatorowi łączności numer ostatniego patrolu i poczekał, aż ten wywoła go jeszcze raz. Echo przetestował też łączność w zespole. Odpowiedział mu Szron, stojący trzy kroki dalej. Sygnał był czysty. Na policyjnym kanale wciąż nie zgłaszał się nikt.
 
 <hr id="wies" class="chapter-break" />
 
