@@ -10,25 +10,25 @@ W kubku z logo stacji benzynowej została na dnie odrobina kawy. Agnieszka zamie
 
 Teraz komputer wyświetlił numer z województwa, z którego tej nocy przyszły zaledwie cztery zgłoszenia. Agnieszka poprawiła słuchawki i położyła dłoń na klawiaturze. Druga operatorka, siedząca po sąsiedzku, trzymała pod biurkiem telefon z otwartą fotografią córki. Przed chwilą pokazała Agnieszce, jak mała zasnęła w butach, żeby rano od razu móc wyjść do przedszkola. Agnieszka zdążyła jeszcze pomyśleć o kapciach, które przyniosła do pracy w torbie po zakupach i których dotąd nie wyjęła.
 
-— Numer alarmowy, słucham.
+— Numer alarmowy 112, operator 127. W czym mogę pomóc?
 
 Przez kilka sekund w słuchawce słychać było jedynie przyspieszony oddech.
 
 — Proszę pani… on nie żyje.
 
-Dyspozytorka odsunęła kubek z niedopitą kawą i wyprostowała się na krześle.
+Agnieszka odsunęła kubek z niedopitą kawą i wyprostowała się na krześle.
 
-— Proszę się uspokoić. Kto nie żyje?
+— Proszę podać adres, pod którym to się stało. Jaka miejscowość?
+
+— Wólka Brzezińska. U nas w domu, pod siódemką.
+
+Agnieszka potwierdziła nazwę miejscowości i numer domu. Kobieta dodała, że furtka jest otwarta, bo wczoraj doktor zostawił ją tak dla ludzi, którzy mieli przyjechać rano. Numer domu z ulicy zasłania porzeczka. Agnieszka wpisała tę uwagę w osobnym polu. Dostawała podobne wskazówki każdej nocy. Biały pies przy bramie, krzywy słupek, stara mleczarnia. Za każdym razem ktoś widział przed oczami drogę, którą znał od dziecka, a ona miała pod ręką płaską mapę i kilka krótkich rubryk.
+
+— Proszę mi powiedzieć, co się stało. Kto nie żyje?
 
 — Mój mąż.
 
-— Jak ma na imię?
-
-— Jan. Tylko ja do niego mówię Janek.
-
-Agnieszka poprosiła o miejscowość i numer domu. Kobieta podała nazwę wsi i powiedziała, że to siódemka. Później dodała, że furtka jest otwarta, bo wczoraj doktor zostawił ją tak dla ludzi, którzy mieli przyjechać rano. Numer domu z ulicy zasłania porzeczka. Agnieszka wpisała tę uwagę w osobnym polu. Dostawała podobne wskazówki każdej nocy. Biały pies przy bramie, krzywy słupek, stara mleczarnia. Za każdym razem ktoś widział przed oczami drogę, którą znał od dziecka, a ona miała pod ręką płaską mapę i kilka krótkich rubryk.
-
-— Czy oddycha? Czy sprawdzała pani jego puls?
+— Czy jest pani przy mężu? Widzi pani, czy oddycha?
 
 — Nie. Nie rozumie pani. On umarł wczoraj.
 
@@ -40,11 +40,11 @@ Kobieta po drugiej stronie zaczęła płakać.
 
 — Na dole.
 
-— Czy jest pani sama?
+— A gdzie pani teraz jest?
 
 — Zamknęłam się w sypialni. On cały czas chodzi po domu.
 
-Dyspozytorka przestała pisać.
+Agnieszka przestała pisać.
 
 — Proszę powtórzyć.
 
@@ -62,9 +62,9 @@ Kobieta zaczęła mówić, że przez podłogę słyszała, jak mąż po omacku s
 
 — Mam na dole córkę — powiedziała kobieta. — U siostry, w piwnicy. Nie usłyszą mnie?
 
-— Proszę powiedzieć tylko, czy może pani zamknąć okno.
+— Proszę zostać w sypialni. Czy ktoś jeszcze jest z panią w pokoju?
 
-— Zamknęłam. Wieje od pola i Jan zawsze mówi, że…
+— Sama jestem. Nawet okno zamknęłam. Wieje od pola i Jan zawsze mówi, że…
 
 Urwała. Agnieszka przez chwilę słyszała, jak kobieta przesuwa po czymś palcami. Później przyszło ciche, znajome kliknięcie. Tak brzmi klamka okienna, kiedy sprawdza się ją jeszcze raz po zamknięciu.
 
@@ -72,13 +72,13 @@ Druga operatorka schowała telefon. Agnieszka spojrzała na nią i pokazała num
 
 Drewno zatrzeszczało.
 
-Dyspozytorka usłyszała krzyk, odgłos upadającego telefonu, a następnie coś, czego nie potrafiła zidentyfikować.
+Agnieszka usłyszała krzyk, odgłos upadającego telefonu, a następnie coś, czego nie potrafiła zidentyfikować.
 
 Agnieszka przycisnęła dłonią jedną słuchawkę, żeby wyciszyć rozmowy w sali. Była prawie pewna, że przez kilka sekund słyszy telewizor gdzieś na dole. Coś, co miało wznieść się w zdanie i zaraz się urwało. Zdjęła rękę ze słuchawki i na moment znów usłyszała siedzącą obok koleżankę. Nadawała policji adres i powtarzała uwagę o porzeczce. Kiedy rozległ się kolejny odgłos w otwartym połączeniu, Agnieszka już za nic nie potrafiła powiedzieć, czy na drugim końcu ktoś przebiegł przez pokój, czy ktoś w centrum odsunął krzesło. Wołała do kobiety krótkimi pytaniami. Po każdym zostawiała dość czasu na odpowiedź.
 
-Po zakończeniu zgłoszenia spróbowała oddzwonić. Numer był zajęty. Po raz drugi linia przeskoczyła prosto na pocztę głosową. Przy własnym biurku znalazła dwie papierowe torebki cukru, które koleżanka przyniosła jej przed godziną. Ułożyła je w jednej linii. Zanim otworzyła kolejne zgłoszenie, raz jeszcze sprawdziła, czy w opisie tego domu zachowała zdanie o córce, zamiast zatrzymać się na pierwszym pytaniu o to, czy kobieta przebywa sama.
-
 Połączenie trwało jeszcze czterdzieści siedem sekund.
+
+Po zakończeniu połączenia Agnieszka spróbowała oddzwonić. Numer był zajęty. Po raz drugi linia przeskoczyła prosto na pocztę głosową. Przy własnym biurku znalazła dwie papierowe torebki cukru, które koleżanka przyniosła jej przed godziną. Ułożyła je w jednej linii. Zanim otworzyła kolejne zgłoszenie, sprawdziła jeszcze, czy w opisie zaznaczyła, że córka i siostra kobiety są w piwnicy.
 
 Było to ostatnie zgłoszenie alarmowe pochodzące z Wólki Brzezińskiej.
 
