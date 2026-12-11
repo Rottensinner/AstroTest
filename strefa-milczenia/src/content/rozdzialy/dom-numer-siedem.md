@@ -6,7 +6,7 @@ godzina: "06:51"
 data: "18 listopada 2026"
 ---
 
-Kiedy weszli do piwnicy od strony ogrodu, dziewczyna siedziała na worku ziemniaków i sznurowała buty starszej kobiecie. Jeden miał przecięty bok. Kostka, która przez niego wystawała, była sina i spuchnięta.
+Weszli do domu od strony ogrodu i zeszli schodami do piwnicy. Dziewczyna siedziała na worku ziemniaków i sznurowała buty starszej kobiecie. Jeden miał przecięty bok. Kostka, która przez niego wystawała, była sina i spuchnięta.
 
 — Przewróciłam się na tych cholernych schodach — powiedziała kobieta. — Jak pan będzie zdejmował, to proszę już całkiem rozciąć. Dobrego buta szkoda było, ale ten i tak do wyrzucenia.
 

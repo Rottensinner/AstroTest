@@ -10,7 +10,7 @@ Agnieszka sięgnęła po kubek z logo stacji benzynowej. Na dnie została jeszcz
 
 Chętnie wypiłaby drugą, gorącą, ale od dwudziestu minut nie miała kiedy zrobić sobie świeżej. Najpierw zadzwonił człowiek, który w ciemności wjechał do rowu i chciał wiedzieć, czy policja pomoże mu wepchnąć samochód na jezdnię. Później kobieta, której po raz trzeci tej nocy ktoś dzwonił domofonem. Zanim Agnieszka zdołała zapytać o piętro, kobieta odłożyła słuchawkę. Wróciła do niej po minucie, bo sąsiad z naprzeciwka też przyłożył ucho do drzwi i oboje usłyszeli windę.
 
-Teraz komputer wyświetlił numer z województwa, z którego tej nocy przyszły zaledwie cztery zgłoszenia. Agnieszka poprawiła słuchawki i położyła dłoń na klawiaturze. Druga operatorka, siedząca po sąsiedzku, trzymała pod biurkiem telefon z otwartą fotografią córki. Przed chwilą pokazała Agnieszce, jak mała zasnęła w butach, żeby rano od razu móc wyjść do przedszkola. Agnieszka zdążyła jeszcze pomyśleć o kapciach, które przyniosła do pracy w torbie po zakupach i których dotąd nie wyjęła.
+O 02:17 na ekranie pojawiło się kolejne połączenie. Agnieszka poprawiła słuchawki i odebrała.
 
 — Numer alarmowy 112, operator 127. W czym mogę pomóc?
 
@@ -18,13 +18,15 @@ Przez kilka sekund w słuchawce słychać było jedynie przyspieszony oddech.
 
 — Proszę pani… on nie żyje.
 
-Agnieszka odsunęła pusty kubek i wyprostowała się na krześle.
+Agnieszka odsunęła kubek i wyprostowała się na krześle.
 
 — Proszę podać adres, pod którym to się stało. Jaka miejscowość?
 
 — Wólka Brzezińska 7. W naszym domu…
 
-Agnieszka potwierdziła nazwę miejscowości i numer domu. Kobieta dodała, że furtka jest otwarta, bo wczoraj doktor zostawił ją tak dla ludzi, którzy mieli przyjechać rano. Numer domu z ulicy zasłania porzeczka. Agnieszka wpisała tę uwagę w osobnym polu. Dostawała podobne wskazówki każdej nocy. Biały pies przy bramie, krzywy słupek, stara mleczarnia. Za każdym razem ktoś widział przed oczami drogę, którą znał od dziecka, a ona miała pod ręką płaską mapę i kilka krótkich rubryk.
+— Gmina Dębowy Bród?
+
+— Tak.
 
 — Proszę mi powiedzieć, co się stało. Kto nie żyje?
 
@@ -52,43 +54,49 @@ Agnieszka przestała pisać.
 
 — On chodzi.
 
-W tle rozległ się głuchy huk.
+Agnieszka usłyszała, jak kobieta znów bierze oddech.
 
-Potem kolejny.
+— Poznałam go po tym, jak na dole szukał włącznika. Przenieśliśmy go przy remoncie na drugą stronę, ale Janek po ciemku zawsze sięgał w stare miejsce.
 
-— Proszę pani, czy ktoś próbuje dostać się do pomieszczenia, w którym pani przebywa?
+— Czy mąż zrobił pani krzywdę? Uderzył panią?
 
-— To Janek. Boże, przecież to Janek…
+— Próbował mnie ugryźć. Pies… nasz pies zaczął na niego szczekać. Janek go uderzył, a potem… Boże, zaczął go gryźć.
 
-Kobieta zaczęła mówić, że przez podłogę słyszała, jak mąż po omacku szukał włącznika na dole. W tym domu od remontu włącznik był po drugiej stronie framugi. Janek przez pięć lat, kiedy schodził po ciemku, próbował najpierw tam, gdzie wisiał dawniej. W nocy robił tak samo. Właśnie po tym go poznała. Agnieszka przestała patrzeć na mapę.
+Kobieta na chwilę zamilkła. Agnieszka słyszała tylko jej oddech.
 
-— Mam na dole córkę — powiedziała kobieta. — U siostry, w piwnicy. Nie usłyszą mnie?
+— Ja nie wiem, co się dzieje. To wyglądało jak z horroru. Córka zbiegła do piwnicy. Kazałam jej schować się w schowku i zamknąć od środka. Sama uciekłam na górę. Boże… czy to jest jakiś zły sen?
 
-— Proszę zostać w sypialni. Czy ktoś jeszcze jest z panią w pokoju?
+Agnieszka dopisała, że w piwnicy jest dziecko. Operatorka przy sąsiednim stanowisku nachyliła się, sprawdziła numer zgłoszenia na ekranie i po chwili dała znak, że policja dostała adres.
 
-— Sama jestem. Nawet okno zamknęłam. Wieje od pola i Jan zawsze mówi, że…
+— Czy słyszy pani teraz męża?
 
-Urwała. Agnieszka przez chwilę słyszała, jak kobieta przesuwa po czymś palcami. Później przyszło ciche, znajome kliknięcie. Tak brzmi klamka okienna, kiedy sprawdza się ją jeszcze raz po zamknięciu.
+— Jest za drzwiami — odpowiedziała kobieta ściszonym głosem.
 
-Druga operatorka schowała telefon. Agnieszka spojrzała na nią i pokazała numer zgłoszenia. Tamta odsunęła krzesło i przesiadła się do wolnego stanowiska. Sprawdziła, komu przekazano adres. Mówiła coś o wysłanym patrolu, ale Agnieszka zdjęła jedną słuchawkę za późno. Zrozumiała dopiero końcówkę. *Czekamy na potwierdzenie.*
+Na korytarzu zatrzeszczała podłoga. Zaraz potem coś uderzyło w drzwi. Klamka zadrżała.
 
-Drewno zatrzeszczało.
+— Policja ma już adres. Czy ma się pani gdzie schować?
 
-Agnieszka usłyszała krzyk, odgłos upadającego telefonu, a następnie coś, czego nie potrafiła zidentyfikować.
+— W szafie. Chyba się zmieszczę.
 
-Agnieszka przycisnęła dłonią jedną słuchawkę, żeby wyciszyć rozmowy w sali. Była prawie pewna, że przez kilka sekund słyszy telewizor gdzieś na dole. Coś, co miało wznieść się w zdanie i zaraz się urwało. Zdjęła rękę ze słuchawki i na moment znów usłyszała siedzącą obok koleżankę. Nadawała policji adres i powtarzała uwagę o porzeczce. Kiedy rozległ się kolejny odgłos w otwartym połączeniu, Agnieszka już za nic nie potrafiła powiedzieć, czy na drugim końcu ktoś przebiegł przez pokój, czy ktoś w centrum odsunął krzesło. Wołała do kobiety krótkimi pytaniami. Po każdym zostawiała dość czasu na odpowiedź.
+— Proszę wejść do szafy i postarać się być cicho. Jestem na linii.
+
+W słuchawce zaszeleściło ubranie. Uderzenia padały coraz szybciej. Drewno pękło. Kobieta krzyknęła i telefon uderzył o podłogę.
+
+Agnieszka usłyszała ciężki krok, potem drugi, już tuż przy mikrofonie. Mężczyzna zaczerpnął powietrza. Z gardła wydobyło mu się niskie, urywane warczenie. Za pierwszym razem Agnieszka pomyślała, że to pies.
+
+— Proszę pani? Słyszy mnie pani?
 
 Połączenie trwało jeszcze czterdzieści siedem sekund.
 
-Po zakończeniu połączenia Agnieszka spróbowała oddzwonić. Numer był zajęty. Po raz drugi linia przeskoczyła prosto na pocztę głosową. Przy własnym biurku znalazła dwie papierowe torebki cukru, które koleżanka przyniosła jej przed godziną. Ułożyła je w jednej linii. Zanim otworzyła kolejne zgłoszenie, sprawdziła jeszcze, czy w opisie zaznaczyła, że córka i siostra kobiety są w piwnicy.
+Po zakończeniu połączenia Agnieszka spróbowała oddzwonić. Numer był zajęty. Za drugim razem odezwała się poczta głosowa. Agnieszka wróciła do opisu zgłoszenia i upewniła się, że wpisała, gdzie szukać córki. W schowku w piwnicy. Wyżej dopisała, że kobieta próbowała schować się w szafie na piętrze.
 
 Było to ostatnie zgłoszenie alarmowe pochodzące z Wólki Brzezińskiej.
 
 Z głośnika w sali odpraw dobiegło jeszcze suche piknięcie. Kapitan Adam Wysocki przytrzymał kciuk na pilocie. Wyświetlacz nadal pokazywał 02:17. Tu, w bazie, do świtu zostało niewiele ponad godzinę.
 
-Na ekranie obok mapy wisiał protokół z czterema nazwiskami i bez podpisu lekarza. Kruk poprosił, żeby wrócić do ostatniej minuty. Wilk włączył ją od momentu, w którym upadł telefon. Przez pierwsze sekundy słychać było szuranie po podłodze. Później coś na podobieństwo kroków oddalających się w stronę schodów. Poza nimi szumiał mikrofon. Kruk otworzył notes i zapisał na marginesie numer domu. Bez komentarza przekazał go dalej.
+Na ekranie obok mapy wisiał protokół z czterema nazwiskami i bez podpisu lekarza. Kruk poprosił, żeby jeszcze raz puścić końcówkę. Wilk cofnął nagranie do chwili, gdy upadł telefon. Z głośnika znowu dobiegły kroki i urywane warczenie. Głos operatorki był wyraźny. Kruk zaczekał chwilę, jakby kobieta mogła za drugim razem odpowiedzieć. Potem otworzył notes i zapisał numer domu. Bez komentarza przekazał go dalej.
 
-Wysocki wyświetlił zdjęcie satelitarne. Pokazał wieś, rząd gospodarstw przy głównej drodze i kilka domów poza jej końcem. Na zdjęciu z czerwca cień kościelnej wieży sięgał parkingu pod sklepem. Było wystarczająco jasno, żeby zobaczyć białą plandekę na jednym z dachów. Adres podany przez kobietę oznaczono małym kółkiem, które obejmowało naraz trzy budynki.
+Wysocki otworzył Mapy Google i wpisał adres. Na zdjęciu satelitarnym pokazał rząd gospodarstw przy głównej drodze i dojazd od pól. Na ujęciu z czerwca cień kościelnej wieży sięgał parkingu pod sklepem. Potem przełączył na widok z ulicy. Przed siódemką rósł krzak porzeczki. Liście sięgały metalowej tabliczki przy furtce, spod której wystawał tylko dolny róg cyfry. Kruk dorysował w notesie krótki odcinek ogrodzenia i zaznaczył, po której stronie furtki szukać numeru.
 
 — Po upadku telefonu połączenie trwało jeszcze czterdzieści siedem sekund — powiedział Wysocki. — Na miejsce wysłano służby. Żadna nie potwierdziła zakończenia interwencji.
 
