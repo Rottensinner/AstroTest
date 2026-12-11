@@ -88,15 +88,13 @@ Agnieszka usłyszała ciężki krok, potem drugi, już tuż przy mikrofonie. Mę
 
 Połączenie trwało jeszcze czterdzieści siedem sekund.
 
-Po zakończeniu połączenia Agnieszka spróbowała oddzwonić. Numer był zajęty. Za drugim razem odezwała się poczta głosowa. Agnieszka wróciła do opisu zgłoszenia i upewniła się, że wpisała, gdzie szukać córki. W schowku w piwnicy. Wyżej dopisała, że kobieta próbowała schować się w szafie na piętrze.
-
 Było to ostatnie zgłoszenie alarmowe pochodzące z Wólki Brzezińskiej.
 
 Z głośnika w sali odpraw dobiegło jeszcze suche piknięcie. Kapitan Adam Wysocki przytrzymał kciuk na pilocie. Wyświetlacz nadal pokazywał 02:17. Tu, w bazie, do świtu zostało niewiele ponad godzinę.
 
 Na ekranie obok mapy wisiał protokół z czterema nazwiskami i bez podpisu lekarza. Kruk poprosił, żeby jeszcze raz puścić końcówkę. Wilk cofnął nagranie do chwili, gdy upadł telefon. Z głośnika znowu dobiegły kroki i urywane warczenie. Głos operatorki był wyraźny. Kruk zaczekał chwilę, jakby kobieta mogła za drugim razem odpowiedzieć. Potem otworzył notes i zapisał numer domu. Bez komentarza przekazał go dalej.
 
-Wysocki otworzył Mapy Google i wpisał adres. Na zdjęciu satelitarnym pokazał rząd gospodarstw przy głównej drodze i dojazd od pól. Na ujęciu z czerwca cień kościelnej wieży sięgał parkingu pod sklepem. Potem przełączył na widok z ulicy. Przed siódemką rósł krzak porzeczki. Liście sięgały metalowej tabliczki przy furtce, spod której wystawał tylko dolny róg cyfry. Kruk dorysował w notesie krótki odcinek ogrodzenia i zaznaczył, po której stronie furtki szukać numeru.
+Wysocki odszukał adres na mapie satelitarnej. Pokazał rząd gospodarstw przy głównej drodze i dojazd od pól. Na ujęciu z czerwca cień kościelnej wieży sięgał parkingu pod sklepem. Potem wyświetlił zdjęcie z ulicy. Przed siódemką rósł krzak porzeczki. Liście sięgały metalowej tabliczki przy furtce, spod której wystawał tylko dolny róg cyfry. Kruk dorysował w notesie krótki odcinek ogrodzenia i zaznaczył, po której stronie furtki szukać numeru.
 
 — Po upadku telefonu połączenie trwało jeszcze czterdzieści siedem sekund — powiedział Wysocki. — Na miejsce wysłano służby. Żadna nie potwierdziła zakończenia interwencji.
 
