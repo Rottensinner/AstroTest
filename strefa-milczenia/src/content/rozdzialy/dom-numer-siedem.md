@@ -32,11 +32,11 @@ Z góry dobiegło powolne skrzypnięcie deski. Hanka odruchowo osłoniła dłoni
 
 — Mamę widział pan?
 
-— Widziałem kobietę przy sklepie — powiedział Wilk. — Kiedy wychodziliśmy z ulicy, leżała na drodze.
+— Przy sklepie znaleźliśmy kobietę — powiedział Wilk. — Leżała na drodze.
 
 — Miała taki sam na prawej nodze?
 
-Próbował sobie przypomnieć. Pamiętał krew na szyi, mokre włosy i to, jak po pierwszym strzale odzyskała równowagę. Która stopa była bosa, tego nie pamiętał. Powiedział jej to.
+Pamiętał mokre włosy, niebieską zawieszkę na łańcuszku i ten jeden pantofel. Która stopa była bosa, tego nie pamiętał. Powiedział jej to.
 
 Hanka wsunęła pantofel do kieszeni kurtki. Kruk już miał powiedzieć, żeby zabrała tylko potrzebne rzeczy. Przytrzymał jej drzwi.
 
@@ -44,13 +44,13 @@ Irena wyglądała, jakby chciała dopowiedzieć coś jeszcze o Elżbiecie. Popro
 
 — Mama jest ta z lewej — zaczęła Hanka.
 
-Irena poprawiła ją spokojnie. Z lewej była ona, a zapinkę przed zdjęciem zabrała siostrze, bo uznała, że będzie lepiej widoczna na tle jej własnego swetra. Zapinka przetrwała jeszcze dwa miesiące. Pękła przy wsiadaniu do autobusu. Wilk schylił się po zdjęcie, które ześlizgnęło się na stopień. Dawna twarz Elżbiety miała szeroki uśmiech, którego Wilk nie potrafił przypisać kobiecie zobaczonej na ulicy. Oddał zdjęcie Hance i powiedział jej, że na takich fotografiach ludzie często robią inną minę niż wtedy, kiedy się ich zapamiętuje. Przyjęła tę odpowiedź jak wybieg. Schowała fotografię wraz z pantoflem. Po chwili przeniosła ją jednak do osobnej kieszeni, żeby filc nie zostawił na niej śladu.
+Irena poprawiła ją spokojnie. Z lewej była ona, a zapinkę przed zdjęciem zabrała siostrze, bo uznała, że będzie lepiej widoczna na tle jej własnego swetra. Zapinka przetrwała jeszcze dwa miesiące. Pękła przy wsiadaniu do autobusu. Wilk schylił się po zdjęcie, które ześlizgnęło się na stopień. Wilk patrzył na szeroki uśmiech Elżbiety. Ze śladów, które pamiętał z drogi, nie potrafił złożyć tej twarzy. Oddał zdjęcie Hance i powiedział, że ciągle nie wie, czy to była jej matka. Schowała fotografię wraz z pantoflem. Po chwili przeniosła ją jednak do osobnej kieszeni, żeby filc nie zostawił na niej śladu.
 
 Hanka zaczęła składać ciotce chustkę. Próbowała przewlec jeden róg pod drugim i za każdym podejściem wypuszczała materiał. Irena przejęła chustkę, rozpostarła ją sobie na kolanach i zapytała, czy wszyscy mają suche skarpety. Nikt od razu nie odpowiedział. Borsuk zdjął plecak, żeby sprawdzić, czy jedna para na dnie nie przemokła. Dopiero wtedy zorientował się, że Irena zadała pytanie także jemu.
 
 Doktor poprosił o miskę. Dziewczyna przyniosła pokrywkę od garnka, bo miska stała na blacie w kuchni. Napełniła pokrywkę wodą, którą w piwnicy trzymali w butelkach po oranżadzie, i podała ją ciotce. Irena umyła palce lewej ręki bardzo dokładnie, jak przed zasiadaniem do stołu. Potem przeprosiła, że jest ciężka. Kiedy Szron pomógł jej wstać, podała mu tylko dwa palce. Zobaczyła, ile pracy kosztuje go utrzymanie jej ciężaru, i pozwoliła mu się objąć.
 
-Hanka sprawdziła kieszenie kurtki. W jednej znalazła gumkę do włosów i zdjęła z niej wyciągniętą nitkę. Wilk widział, że zbiera się do kolejnego pytania. Mogła spytać, ile było strzałów. Mogła spytać, kto potem podszedł do kobiety na szosie. Zamiast tego pokazała mu klucze ciotki. Na kółku kołysała się plastikowa figurka psa bez ogona.
+Hanka sprawdziła kieszenie kurtki. W jednej znalazła gumkę do włosów i zdjęła z niej wyciągniętą nitkę. Wilk widział, że zbiera się do kolejnego pytania. Mogła spytać, czy kobieta jeszcze żyła i kto do niej podszedł. Zamiast tego pokazała mu klucze ciotki. Na kółku kołysała się plastikowa figurka psa bez ogona.
 
 — Zostawimy dom otwarty? — zapytała.
 

@@ -34,7 +34,7 @@ Przysunął krzesło. Z bliska zobaczył, że na pantoflu została już tylko je
 
 — W domu nie chciał mi pan powiedzieć.
 
-— W domu nie byłem pewien, czy to ona. Później pani Sowa pokazała mi zdjęcie do dokumentów. Poznałem ją.
+— W domu nie byłem pewien, czy to ona. Później pani Sowa pokazała mi zdjęcie z dożynek. Mama miała na nim ten sam niebieski medalion, który widziałem przy sklepie. Ciocia go rozpoznała.
 
 — Jak miała na imię?
 
@@ -52,7 +52,7 @@ Na stoliku została szklanka z wodą. Wilk sięgnął po nią i podał ją dziew
 
 — Czy mama zginęła w tym pożarze?
 
-— Umarła wcześniej. Spotkaliśmy ją rano, przy sklepie. Próbowaliśmy się do niej odezwać. Potem padły strzały. Byłem przy tym.
+— Znaleźliśmy ją rano przy sklepie. Już nie żyła.
 
 Czekał na następne pytanie. Dziewczyna zwinęła nitkę, wsunęła ją do pantofla i oburącz przycisnęła go do kolan.
 

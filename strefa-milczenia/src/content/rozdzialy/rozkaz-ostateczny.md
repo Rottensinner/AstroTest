@@ -6,7 +6,7 @@ godzina: "10:26"
 data: "18 listopada 2026"
 ---
 
-Czekając na odpowiedź, Wilk otworzył notes w miejscu, gdzie przed odlotem Kruk zapisał siódemkę. Przewrócił kartkę i opisał kobietę ze sklepu: rana szyi, jasna koszula, na jednej stopie pantofel. Sowa popatrzyła na te zapiski, wyjęła swój służbowy telefon i odnalazła zdjęcie, które rano przekazał jej dyżurny. Wilk potrzebował chwili. Z włosami związanymi z tyłu, twarzą skierowaną w aparat i wysoko zapiętą bluzką Elżbieta wyglądała o wiele młodziej. Rozpoznał ją po lewym kąciku ust.
+Czekając na odpowiedź, Wilk otworzył notes w miejscu, gdzie przed odlotem Kruk zapisał siódemkę. Przewrócił kartkę i opisał kobietę spod sklepu. Jasna koszula, jeden szary pantofel, niebieski medalion. Sowa pokazała mu w telefonie zdjęcie Elżbiety z dożynek, które dostała od sąsiada. Wilk powiększył fragment pod jej szyją. Przez niebieską emalię biegła ta sama biała rysa. Zawołał Irenę i zapytał o medalion. Odpowiedziała, że Elżbieta nosiła go od lat i nawet do snu go nie zdejmowała.
 
 Sowa schowała telefon. Widziała, jak z tyłu zakrystii Hanka próbuje przechylić kubek z wodą tak, żeby jedno z dzieci napiło się, nie mocząc bluzy. Poradziła Wilkowi, żeby w odpowiedniej chwili sam do niej podszedł. Wilk odruchowo zapytał, kiedy taka chwila przychodzi. Aspirant namyśliła się i powiedziała, że zwykle dowiaduje się o niej po fakcie.
 

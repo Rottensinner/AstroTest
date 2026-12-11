@@ -136,65 +136,23 @@ Wilk spojrzał w kierunku pierwszych zabudowań.
 
 W oknach kilku domów paliło się światło. Na jednym z podwórek leżał przewrócony rower. Niedaleko przystanku autobusowego stała torba z zakupami, z której wysypały się ziemniaki.
 
-<figure><div class="artwork"><img src="/zdjecia/przystanek.webp" loading="lazy" width="1707" height="1280" alt="Wiejska wiata przystankowa w Marcinkowie."/></div><figcaption>06:18 &nbsp;/&nbsp; Przystanek na skraju wsi</figcaption></figure>
-
 Wyglądało to tak, jakby mieszkańcy w jednej chwili porzucili swoje zajęcia.
 
-— Ruch — odezwał się Szron.
+— Przy sklepie — powiedział Szron.
 
-Na środku drogi pojawiła się kobieta.
+Tuż przy krawędzi jezdni leżała kobieta w jasnej koszuli nocnej. Jedna noga znalazła się w rynsztoku. Na drugiej wciąż miała szary filcowy pantofel. Dwie czerwone wiśnie na czubku zostały prawie w całości zalepione błotem.
 
-Miała na sobie jasną koszulę nocną i jeden pantofel. Jej bose stopy były pokryte błotem. Głowa zwisała nienaturalnie, jakby nie miała siły jej utrzymać.
+Doktor przyklęknął obok. Kobieta nie oddychała. Szyję i ramiona pokrywały ślady ugryzień, a z jednej strony twarz była tak obgryziona, że trudno było ustalić nawet jej wiek. Doktor popatrzył na Wilka.
 
-Doktor zrobił krok do przodu.
+— Nie żyje. Od jakiegoś czasu.
 
-— Proszę pani! Wojsko Polskie! Jest pani ranna?
+Wilk przykucnął po drugiej stronie. Pod rozdartym kołnierzem zauważył owalny medalion w niebieskiej emalii. Przez środek szła cienka biała rysa. Z twarzy zapamiętał mniej niż z tego małego przedmiotu.
 
-Doktor po nocnych dyżurach wciąż pamiętał rzeczy, do których człowiek przygotowywał własne ciało, zanim jeszcze zdążył o nich pomyśleć. Przestawał zaciskać palce. Ściszał głos. Szedł tam, skąd widziano jego twarz. Teraz stanął tak, by kobieta mogła dostrzec go od strony okien sklepu. W witrynie za nim wisiała kartka, że od poniedziałku można odbierać paczki.
+— Możesz ją rozpoznać? — zapytał cicho.
 
-Szron powtórzył ostrzeżenie. Doktor widział już, że strzęp materiału przy szyi kobiety porusza się od wiatru. Czegoś podobnego spodziewałby się zobaczyć na człowieku, który od dawna leży. Przesunął wzrok niżej. Kobieta miała bose palce lewej stopy wciśnięte w szczelinę w asfalcie. Zgięła je, odzyskała równowagę i dopiero wtedy uniosła twarz.
+Doktor pokręcił głową.
 
-Kobieta zatrzymała się.
-
-Jej twarz była blada, niemal szara. Na szyi widniała rozległa rana.
-
-— Ja pierdolę… — wyszeptał Młody.
-
-— Proszę się nie ruszać! Pomożemy pani! — zawołał medyk.
-
-Kobieta otworzyła usta.
-
-Nie wydobył się z nich żaden dźwięk przypominający ludzką mowę.
-
-Ruszyła w ich stronę.
-
-Najpierw powoli.
-
-Potem coraz szybciej.
-
-— Proszę się zatrzymać!
-
-Nie zareagowała.
-
-Padł strzał.
-
-Kobieta zachwiała się, lecz nie upadła.
-
-Padł kolejny.
-
-Tym razem osunęła się na asfalt.
-
-Przez moment wszyscy milczeli.
-
-Doktor przyklęknął niedaleko niej. Patrzył na rozległe obrażenia szyi, próbując zrozumieć, jakim cudem jeszcze przed chwilą była w stanie się poruszać.
-
-— Adam…
-
-— Co jest?
-
-— Ona nie powinna żyć.
-
-Zanim Wilk zdążył odpowiedzieć, z najbliższego domu dobiegł odgłos tłuczonego szkła.
+Z najbliższego domu dobiegł odgłos tłuczonego szkła. Doktor podniósł się z jezdni.
 
 Potem z kolejnego.
 
@@ -206,7 +164,7 @@ Wszystkie poruszały się w ich kierunku.
 
 Echo przycisnął przycisk radiostacji.
 
-— Dowództwo, tutaj Grom-1. Mamy kontakt z mieszkańcami. Wykazują skrajną agresję i nie reagują na polecenia. Potrzebujemy dodatkowych informacji o zagrożeniu biologicznym.
+— Dowództwo, tutaj Grom-1. Mamy jedną ofiarę śmiertelną. Na ulicę wychodzą kolejni mieszkańcy. Potrzebujemy informacji, z czym mamy do czynienia.
 
 W odpowiedzi usłyszał szum.
 
@@ -215,8 +173,6 @@ W odpowiedzi usłyszał szum.
 Cisza.
 
 Z oddali dobiegł dźwięk kościelnego dzwonu.
-
-<figure><div class="artwork"><img src="/zdjecia/kosciol.webp" loading="lazy" width="1920" height="1277" alt="Kościół w Ptkanowie wyłaniający się z mgły."/></div><figcaption>Grom-1 &nbsp;/&nbsp; Ostatni meldunek</figcaption></figure>
 
 Raz.
 

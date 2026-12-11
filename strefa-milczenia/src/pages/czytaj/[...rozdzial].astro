@@ -23,10 +23,6 @@ const { entry, chapters, index } = Astro.props;
 const { Content } = await render(entry);
 const chapter = chapters[index];
 const next = chapters[index + 1];
-const photos = [
-  {place:'Marcinkowo',file:'Marcinkowo,_bus_stop.jpg',author:'Андрей Романенко',sa:true},
-  {place:'Ptkanów',file:'Kościół_w_Ptkanowie_pod_Opatowem_we_mgle,_20241226_0949_2911.jpg',author:'Jakub Hałun',sa:false},
-];
 ---
 <Page title={chapter.name + " · GROM — Strefa milczenia"}>
 <a class="skip" href="#lektura">Przejdź do tekstu</a>
@@ -67,7 +63,7 @@ const photos = [
     </nav>
   </article></main>
 </div>
-<footer id="fotografie"><div><h2>Fotografie</h2><p>Wólka Brzezińska i opisana operacja są fikcyjne. Zdjęcia rzeczywistych miejsc zostały wykadrowane i stonowane kolorystycznie na potrzeby opowiadania.</p></div><ul>{photos.map(p=><li><a href={'https://commons.wikimedia.org/wiki/File:'+p.file}>{p.place}</a> · {p.author} · <a href={'https://creativecommons.org/licenses/'+(p.sa?'by-sa':'by')+'/4.0/'}>CC {p.sa?'BY-SA':'BY'} 4.0</a></li>)}</ul></footer>
+<footer id="fotografie"><p>Wólka Brzezińska i opisana operacja są fikcyjne.</p></footer>
 
 <script>
   const bannerFold = document.querySelector<HTMLDetailsElement>('.banner-fold');

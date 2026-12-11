@@ -30,7 +30,7 @@ W dolnej szufladzie były odpisy z poprzednich wizyt. Doktor porównał pismo. R
 
 Doktor wziął wykreślony formularz pod światło. Odczytał jeszcze raz godzinę, potem nazwisko. Wilk patrzył przez jego ramię i zdał sobie sprawę, że medyk chce mu móc odpowiedzieć bez patrzenia do papieru.
 
-— Zameldować możesz, że na drodze widziałem dokładnie to, co tu jest napisane. I że potrzebuję dowiedzieć się, kogo jeszcze wczoraj wypisano do domu.
+— Na drodze znaleźliśmy kobietę ze śladami pogryzienia. Tutaj mamy coś jeszcze. Trzy osoby potwierdziły zgon człowieka, który godzinę później ugryzł lekarza. Chcę wiedzieć, kogo jeszcze wczoraj wypisano do domu.
 
 Wilk sięgnął do kieszeni po kartkę z odprawy. Między nazwiskami w posiadanym protokole widniały czarne prostokąty. Spod jednego wystawał koniec litery. Przez chwilę przyglądał się temu szaremu skrawkowi, potem odłożył kartkę i poprosił Echa, żeby dopisał do zgłoszenia podstawowe dane pacjenta tak, jak widzieli je na odpisie. W następnym dokumencie numer znów miał zostać zastąpiony nazwiskiem.
 
