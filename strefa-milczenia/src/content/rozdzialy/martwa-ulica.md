@@ -6,19 +6,33 @@ godzina: "06:22"
 data: "18 listopada 2026"
 ---
 
-Przy trzecim uderzeniu dzwonu mężczyzna w kombinezonie skręcił w otwartą furtkę. Podszedł do drzwi domu, nacisnął klamkę, puścił. Nacisnął jeszcze raz. Dzieci minęły go i szły dalej środkiem jezdni. Młodsze ciągnęło za sobą skakankę. Jeden drewniany uchwyt podskakiwał na asfalcie.
+Przejazd obok sklepu kończył się między dwoma ogrodzeniami. Stąd widać było kilka kolejnych domów. Wilk zatrzymał się, bo spod daszku najbliższego ganku dobiegło krótkie metaliczne stuknięcie.
+
+Klamkę naciskał mężczyzna w roboczym kombinezonie. Stał plecami do nich. Nacisnął, puścił i po chwili zaczął od nowa. Doktor odezwał się do niego spokojnie. Zapytał, czy tu mieszka. Mężczyzna zsunął dłoń z klamki. Przez chwilę patrzył na własne palce, po czym znowu położył je w tym samym miejscu.
+
+— Może nie słyszy — powiedział Młody.
+
+Po drugiej stronie ganku wisiała skrzynka na listy z przekrzywionym daszkiem. Mężczyzna podszedł do niej, wyprostował daszek i wrócił pod drzwi. Kiedy zrobił to po raz trzeci, Młody cofnął się o krok. Za każdym razem patrzył, jak tamten poprawia metalową klapkę z taką uwagą, jakby widział ją przekrzywioną po raz pierwszy.
+
+Tuż przy narożniku sklepu Szron zauważył przy jezdni kobiecą stopę. Z tego miejsca widać było już całe ciało. Kobieta miała na sobie jasną koszulę nocną i jeden szary pantofel. Dwie czerwone wiśnie na czubku pokrywało błoto. Leżała nieruchomo, z jedną nogą w rynsztoku.
+
+Doktor przyklęknął. Kobieta była martwa. Szyję i ramiona pokrywały ślady ugryzień, a z jednej strony twarz była tak obgryziona, że trudno było ustalić jej wiek. Wilk przykucnął po drugiej stronie. Pod rozdartym kołnierzem zobaczył owalny medalion w niebieskiej emalii z cienką białą rysą przez środek.
+
+— Możesz ją rozpoznać? — zapytał cicho.
+
+Doktor pokręcił głową.
+
+Od strony kościoła rozległo się jedno uderzenie dzwonu, potem drugie. Mężczyzna w kombinezonie nadal stał pod drzwiami. Dopiero przy trzecim uderzeniu obrócił głowę w stronę ulicy. Z bramy po drugiej stronie wyszło dziecko. Ciągnęło po asfalcie skakankę, a jeden drewniany uchwyt podskakiwał za nim. Chwilę później w tej samej bramie pojawiło się drugie. Mężczyzna puścił klamkę. Szedł teraz w stronę sklepu.
+
+Echo wywołał Centralę. Zameldował, że przy sklepie znaleźli martwą kobietę. Odpowiedział mu szum.
 
 — Do sklepu — powiedział Wilk.
 
 Szron przytrzymał drzwi. Kiedy wszyscy znaleźli się w środku, opuścił roletę. Między jej dolną krawędzią a progiem pozostała szpara na szerokość palca. Doktor położył się na posadzce. Przez chwilę oglądał buty przesuwające się za szybą. Potem przycisnął policzek do zimnych płytek.
 
-— Ta kobieta dalej leży?
+W roletę uderzył drewniany uchwyt skakanki. Przeleciał pod spód i potoczył się po płytkach. Młody przez chwilę miał ochotę go podnieść i podać przez szparę. Zobaczył jednak, jak na zewnątrz pojawiają się palce, i odsunął rękę. Za roletą ktoś przeciągnął paznokciami po szybie. Później nastał spokój, jakby między sklepem a ulicą zapadła gruba kurtyna.
 
-— Stąd jej nie zobaczysz — powiedział Wilk.
-
-Pierwszy uderzył w roletę jeden z tych drobnych drewnianych uchwytów. Przeleciał pod spód i potoczył się po płytkach. Młody przez chwilę miał ochotę go podnieść i podać przez szparę. Zobaczył jednak, jak na zewnątrz pojawiają się palce, i odsunął rękę. Za roletą ktoś przeciągnął paznokciami po szybie. Później nastał spokój, jakby między sklepem a ulicą zapadła gruba kurtyna.
-
-Wilk zdjął radio z ramienia i przyłożył je do ucha Echa. Usłyszeli równy, cichy trzask. Przez chwilę Echo odbierał w środku tego trzasku coś podobnego do miarowego oddechu. Za szóstym razem zdał sobie sprawę, że słucha własnego. Odstawił radio na blat, położył dwie dłonie płasko po obu stronach i poczekał. Wilk nie pytał, czemu tak długo. Na ulicy wciąż przybywało sylwetek.
+Wilk zdjął radio z ramienia i przyłożył je do ucha Echa. Usłyszeli równy, cichy trzask. Przez chwilę Echo odbierał w środku tego trzasku coś podobnego do miarowego oddechu. Za szóstym razem zdał sobie sprawę, że słucha własnego. Odstawił radio na blat, położył dwie dłonie płasko po obu stronach i poczekał. Wilk nie pytał, czemu tak długo. Sklepowa witryna była już zasłonięta. Trudno było powiedzieć, ilu ludzi znalazło się po drugiej stronie.
 
 Kruk znalazł pod kasą pudełko z kluczami i zestaw zeszytów na kredyt. W pierwszym ktoś regularnie wpisywał to samo nazwisko, pod nim chleb i mleko. Dwie pozycje zostały podkreślone, trzecia miała obok niebieską kropkę. Borsuk odwrócił zeszyt, jakby na tylnej okładce mogło być wyjaśnienie. W środku zadzwonił zszywacz, który spadł na półkę, i z zewnątrz natychmiast wróciło skrobanie.
 
@@ -30,7 +44,7 @@ Przy tylnych drzwiach pachniało mokrym kartonem. Nad nimi, w kącie, wisiał dz
 
 Echo przyłożył ucho do drzwi. Z drugiej strony coś szurnęło po betonie. Wrócił do Wilka i zaproponował, żeby sam spróbował się odezwać. Wilk wskazał wąską taflę szkła na wysokości jego oczu. Zanim otworzą, mogą zobaczyć, kto jest w pobliżu. Przestawili plastikową kratę, żeby odsłonić okienko. Pierwsze mignęło w nim podwórze, a za podwórzem otwarta szopa z wiszącym w środku dziecięcym rowerem. Koło z przodu powoli obracało się na wietrze. Mokre szprychy łapały światło.
 
-Szron stał jeszcze przy rolecie. Mógł im powiedzieć, kiedy dzieci przeszły na drugą stronę jezdni. Nagle usłyszał wysoko nad głową okienko zamknięte z takim trzaskiem, jakby ktoś właśnie odwołał spóźnionego ucznia z podwórka. Po drugiej stronie ulicy mężczyzna w kombinezonie wychodził z ogródka i wracał pod te same drzwi. Po drodze pionowo prostował daszek skrzynki na listy. Zrobił to za każdym razem. Szron przestał zgłaszać każdy jego ruch.
+Szron stał jeszcze przy rolecie. Mógł im powiedzieć, kiedy dzieci przeszły na drugą stronę jezdni. Nagle usłyszał wysoko nad głową okienko zamknięte z takim trzaskiem, jakby ktoś właśnie odwołał spóźnionego ucznia z podwórka. Mężczyzna w kombinezonie wrócił pod te same drzwi. Znów prostował daszek skrzynki na listy. Szron zaczekał, aż skończy, i odsunął się od witryny.
 
 Za skrzynkami po piwie były drzwi na podwórko. W domu naprzeciwko, w okienku piwnicy, ukazała się dłoń. Dwa wyprostowane palce. Potem twarz dziewczyny. Przyłożyła do szyby kartkę w kratkę, tak blisko, że Wilk widział spiralki po wyrwaniu jej z zeszytu.
 

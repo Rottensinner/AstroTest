@@ -18,7 +18,15 @@ Teraz nad jej zdjęciem widniał czerwony napis.
 
 **STREFA WYŁĄCZONA — ZAGROŻENIE BIOLOGICZNE**
 
-— Czterystu osiemdziesięciu siedmiu mieszkańców — powiedział Kruk, siedzący naprzeciwko. — I nikt nie odbiera telefonu?
+W kabinie leciało ich ośmiu, razem z Wilkiem. Michał, którego wszyscy nazywali Krukiem, siedział naprzeciwko z notesem na kolanie. Jako zastępca zapisywał pytania, na które nie dostali odpowiedzi przed startem. Zostawiał pod każdym dwie wolne linijki. Na razie więcej było pustego papieru niż pisma.
+
+Obok Kruka siedział Echo, odpowiedzialny za łączność. Co jakiś czas odchylał jedną słuchawkę, żeby wyłowić z łoskotu wirnika czyjś głos. Szron patrzył przez małe okno. Dopiero gdy z chmur wyłoniła się linia energetyczna, pokazał ją Wilkowi palcem. Zazwyczaj odzywał się właśnie wtedy, gdy miał już coś pewnego do powiedzenia.
+
+Młody miał najkrótszy staż w zespole. Próbował rozprostować zagięty róg mapy, aż Borsuk bez słowa przycisnął mu papier rękawicą. Chwilę później wcisnął mu do kieszeni parę suchych skarpet. Młody chciał zapytać po co, ale zobaczył, że Borsuk ma już zamknięte oczy.
+
+Żmija szukał spojrzenia kolegów, jak zawsze przed lądowaniem, kiedy chodził mu po głowie jakiś żart. Doktor trzymał na udach torbę medyczną. Otworzył ją, poprawił przekrzywiony zamek i sięgnął po dokumentację.
+
+— Czterystu osiemdziesięciu siedmiu mieszkańców — odezwał się Kruk. — I nikt nie odbiera telefonu?
 
 — Od trzech godzin.
 
@@ -40,13 +48,13 @@ Kruk pokiwał głową i oparł się o ścianę kabiny.
 
 — Zajebiście.
 
-Doktor przeglądał dokumentację medyczną przekazaną zespołowi przed wylotem. Kilkanaście stron, z czego znaczna część została utajniona.
+Dokumentacja przekazana zespołowi przed wylotem miała kilkanaście stron. Znaczną część treści zasłaniały czarne prostokąty.
 
 Pierwsze przypadki wysokiej gorączki odnotowano cztery dni wcześniej. Miejscowy lekarz podejrzewał grypę. Później pojawiły się drgawki, zaburzenia świadomości i przypadki niewytłumaczalnej agresji.
 
 Ostatni raport pochodził z poprzedniego wieczoru.
 
-Siedem osób uznano za zmarłe.
+Siedem osób uznano za zmarłe. Raport nie podawał, ilu mieszkańców mogło być zakażonych.
 
 — Wilk, widziałeś to? — zapytał medyk.
 
@@ -138,46 +146,16 @@ W oknach kilku domów paliło się światło. Na jednym z podwórek leżał prze
 
 Wyglądało to tak, jakby mieszkańcy w jednej chwili porzucili swoje zajęcia.
 
-— Przy sklepie — powiedział Szron.
+Kruk otworzył notes na stronie z narysowaną podczas odprawy furtką.
 
-Tuż przy krawędzi jezdni leżała kobieta w jasnej koszuli nocnej. Jedna noga znalazła się w rynsztoku. Na drugiej wciąż miała szary filcowy pantofel. Dwie czerwone wiśnie na czubku zostały prawie w całości zalepione błotem.
+— Siódemka — przypomniał. — Od drogi powinna być porzeczka.
 
-Doktor przyklęknął obok. Kobieta nie oddychała. Szyję i ramiona pokrywały ślady ugryzień, a z jednej strony twarz była tak obgryziona, że trudno było ustalić nawet jej wiek. Doktor popatrzył na Wilka.
+Minęli bramę z numerem trzy. Za nią zaczynał się długi płot z betonowych przęseł. Numer pięć wisiał na słupku pod skrzynką. Ktoś wcisnął do niej gazetę tak ciasno, że mokry papier wypchnął klapkę. Borsuk przystanął przy ogrodzeniu. W psiej budzie leżał zwinięty koc. Spod koca wystawał koniec łańcucha, odpięty i starannie zaczepiony o gwóźdź. Miski stały równo pod ścianą.
 
-— Nie żyje. Od jakiegoś czasu.
+Doktor spojrzał przez okno następnego domu. Na kuchennym stole stygł garnek z pokrywką odsuniętą na bok. Cztery talerze stały na podkładkach, jakby ktoś szykował stół do śniadania. Jedno krzesło leżało na boku. Wilk zapukał w szybę i zaczekał. Z otwartego lufcika czuć było tylko zapach wygasłego pieca.
 
-Wilk przykucnął po drugiej stronie. Pod rozdartym kołnierzem zauważył owalny medalion w niebieskiej emalii. Przez środek szła cienka biała rysa. Z twarzy zapamiętał mniej niż z tego małego przedmiotu.
+Po drugiej stronie ulicy zobaczyli sklep. Za brudną witryną wisiała kartka, że od poniedziałku można odbierać paczki. Skrzynki na pieczywo wystawiono pod sam próg. Na drzwiach kredą napisano „OTWARTE”. Kruk przeszedł wzrokiem od sklepu do ogrodzeń po drugiej stronie. Przy głównej drodze widać było jeszcze jedną furtkę. Dalej domy cofały się w głąb podwórek.
 
-— Możesz ją rozpoznać? — zapytał cicho.
+Echo wywołał Centralę, żeby zameldować, że szukają adresu ze zgłoszenia. W słuchawce zaszumiało. Odczekał i powtórzył meldunek. Usłyszał ten sam równy trzask.
 
-Doktor pokręcił głową.
-
-Z najbliższego domu dobiegł odgłos tłuczonego szkła. Doktor podniósł się z jezdni.
-
-Potem z kolejnego.
-
-Na końcu ulicy pojawił się mężczyzna w roboczym kombinezonie. Za nim wyszło dwoje dzieci. Z otwartej bramy sąsiedniego gospodarstwa wyłoniły się następne sylwetki.
-
-Jedna po drugiej.
-
-Wszystkie poruszały się w ich kierunku.
-
-Echo przycisnął przycisk radiostacji.
-
-— Dowództwo, tutaj Grom-1. Mamy jedną ofiarę śmiertelną. Na ulicę wychodzą kolejni mieszkańcy. Potrzebujemy informacji, z czym mamy do czynienia.
-
-W odpowiedzi usłyszał szum.
-
-— Dowództwo, zgłoś się.
-
-Cisza.
-
-Z oddali dobiegł dźwięk kościelnego dzwonu.
-
-Raz.
-
-Drugi.
-
-Trzeci.
-
-A potem wieś zaczęła budzić się do życia.
+Szron wskazał wąski przejazd obok sklepu. Na zdjęciu z odprawy było widać, że prowadzi między ogrodami do domów stojących za zakrętem. Wilk skinął głową. Ruszyli tam pieszo, szukając siódemki.
