@@ -6,7 +6,9 @@ godzina: "02:17"
 data: "18 listopada 2026"
 ---
 
-W kubku z logo stacji benzynowej została na dnie odrobina kawy. Agnieszka zamierzała ją wylać przed następnym zgłoszeniem. Miała tę samą myśl od dwudziestu minut. Najpierw zadzwonił człowiek, który w ciemności wjechał do rowu i chciał wiedzieć, czy policja pomoże mu wepchnąć samochód na jezdnię. Później kobieta, której po raz trzeci tej nocy ktoś dzwonił domofonem. Zanim Agnieszka zdołała zapytać o piętro, kobieta odłożyła słuchawkę. Wróciła do niej po minucie, bo sąsiad z naprzeciwka też przyłożył ucho do drzwi i oboje usłyszeli windę.
+Agnieszka sięgnęła po kubek z logo stacji benzynowej. Na dnie została jeszcze odrobina kawy. Wzięła łyk i poczuła na języku kryształki nierozpuszczonego cukru. Skrzywiła się, ale przełknęła. Nie lubiła marnować kawy.
+
+Chętnie wypiłaby drugą, gorącą, ale od dwudziestu minut nie miała kiedy zrobić sobie świeżej. Najpierw zadzwonił człowiek, który w ciemności wjechał do rowu i chciał wiedzieć, czy policja pomoże mu wepchnąć samochód na jezdnię. Później kobieta, której po raz trzeci tej nocy ktoś dzwonił domofonem. Zanim Agnieszka zdołała zapytać o piętro, kobieta odłożyła słuchawkę. Wróciła do niej po minucie, bo sąsiad z naprzeciwka też przyłożył ucho do drzwi i oboje usłyszeli windę.
 
 Teraz komputer wyświetlił numer z województwa, z którego tej nocy przyszły zaledwie cztery zgłoszenia. Agnieszka poprawiła słuchawki i położyła dłoń na klawiaturze. Druga operatorka, siedząca po sąsiedzku, trzymała pod biurkiem telefon z otwartą fotografią córki. Przed chwilą pokazała Agnieszce, jak mała zasnęła w butach, żeby rano od razu móc wyjść do przedszkola. Agnieszka zdążyła jeszcze pomyśleć o kapciach, które przyniosła do pracy w torbie po zakupach i których dotąd nie wyjęła.
 
@@ -16,11 +18,11 @@ Przez kilka sekund w słuchawce słychać było jedynie przyspieszony oddech.
 
 — Proszę pani… on nie żyje.
 
-Agnieszka odsunęła kubek z niedopitą kawą i wyprostowała się na krześle.
+Agnieszka odsunęła pusty kubek i wyprostowała się na krześle.
 
 — Proszę podać adres, pod którym to się stało. Jaka miejscowość?
 
-— Wólka Brzezińska. U nas w domu, pod siódemką.
+— Wólka Brzezińska 7. W naszym domu…
 
 Agnieszka potwierdziła nazwę miejscowości i numer domu. Kobieta dodała, że furtka jest otwarta, bo wczoraj doktor zostawił ją tak dla ludzi, którzy mieli przyjechać rano. Numer domu z ulicy zasłania porzeczka. Agnieszka wpisała tę uwagę w osobnym polu. Dostawała podobne wskazówki każdej nocy. Biały pies przy bramie, krzywy słupek, stara mleczarnia. Za każdym razem ktoś widział przed oczami drogę, którą znał od dziecka, a ona miała pod ręką płaską mapę i kilka krótkich rubryk.
 
