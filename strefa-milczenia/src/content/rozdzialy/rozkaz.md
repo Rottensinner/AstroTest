@@ -6,7 +6,7 @@ godzina: "05:42"
 data: "18 listopada 2026"
 ---
 
-Deszcz uderzał o poszycie śmigłowca.
+Deszcz uderzał o poszycie Black Hawka.
 
 Kapitan Adam Wysocki siedział nieruchomo, przyglądając się zdjęciu niewielkiej miejscowości wyświetlonemu na ekranie tabletu. Kilkadziesiąt gospodarstw, kościół, remiza strażacka, szkoła podstawowa i otaczające wszystko pola.
 
@@ -158,4 +158,6 @@ Po drugiej stronie ulicy zobaczyli sklep. Za brudną witryną wisiała kartka, �
 
 Echo wywołał Centralę, żeby zameldować, że szukają adresu ze zgłoszenia. W słuchawce zaszumiało. Odczekał i powtórzył meldunek. Usłyszał ten sam równy trzask.
 
-Szron wskazał wąski przejazd obok sklepu. Na zdjęciu z odprawy było widać, że prowadzi między ogrodami do domów stojących za zakrętem. Wilk skinął głową. Ruszyli tam pieszo, szukając siódemki.
+Szron wskazał wąski przejazd obok sklepu. Na zdjęciu z odprawy było widać, że prowadzi między ogrodami do domów stojących za zakrętem. Wilk zdążył zrobić w jego stronę parę kroków.
+
+Od strony kościoła dobiegło uderzenie dzwonu. Wilk stanął. Po chwili rozległo się drugie. Potem trzecie.

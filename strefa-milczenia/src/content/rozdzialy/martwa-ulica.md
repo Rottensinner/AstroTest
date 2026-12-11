@@ -6,7 +6,11 @@ godzina: "06:22"
 data: "18 listopada 2026"
 ---
 
-Przejazd obok sklepu kończył się między dwoma ogrodzeniami. Stąd widać było kilka kolejnych domów. Wilk zatrzymał się, bo spod daszku najbliższego ganku dobiegło krótkie metaliczne stuknięcie.
+Kiedy dzwon ucichł, Wilk spojrzał na Kruka.
+
+— Weź Echa, Borsuka i Żmiję. Sprawdźcie numery przy głównej ulicy. My zobaczymy, co jest za sklepem.
+
+Kruk ruszył ze swoją czwórką wzdłuż ogrodzeń. Wilk poszedł z Doktorem, Szronem i Młodym w przejazd obok sklepu. Kończył się między dwoma płotami. Stąd widać było kilka kolejnych domów. Wilk zatrzymał się, bo spod daszku najbliższego ganku dobiegło krótkie metaliczne stuknięcie.
 
 Klamkę naciskał mężczyzna w roboczym kombinezonie. Stał plecami do nich. Nacisnął, puścił i po chwili zaczął od nowa. Doktor odezwał się do niego spokojnie. Zapytał, czy tu mieszka. Mężczyzna zsunął dłoń z klamki. Przez chwilę patrzył na własne palce, po czym znowu położył je w tym samym miejscu.
 
@@ -22,9 +26,9 @@ Doktor przyklęknął. Kobieta była martwa. Szyję i ramiona pokrywały ślady 
 
 Doktor pokręcił głową.
 
-Od strony kościoła rozległo się jedno uderzenie dzwonu, potem drugie. Mężczyzna w kombinezonie nadal stał pod drzwiami. Dopiero przy trzecim uderzeniu obrócił głowę w stronę ulicy. Z bramy po drugiej stronie wyszło dziecko. Ciągnęło po asfalcie skakankę, a jeden drewniany uchwyt podskakiwał za nim. Chwilę później w tej samej bramie pojawiło się drugie. Mężczyzna puścił klamkę. Szedł teraz w stronę sklepu.
+Mężczyzna w kombinezonie nadal stał pod drzwiami. Od strony ulicy dobiegał cichy stukot. Z bramy po drugiej stronie wyszło dziecko. Ciągnęło po asfalcie skakankę, a jeden drewniany uchwyt podskakiwał za nim. Chwilę później w tej samej bramie pojawiło się drugie. Wtedy mężczyzna puścił klamkę. Szedł teraz w stronę sklepu.
 
-Echo wywołał Centralę. Zameldował, że przy sklepie znaleźli martwą kobietę. Odpowiedział mu szum.
+Kruk wrócił z pozostałą trójką spod domów po drugiej stronie ulicy. Wilk wskazał im ciało. Echo wywołał Centralę i zameldował, że przy sklepie znaleźli martwą kobietę. Odpowiedział mu szum.
 
 — Do sklepu — powiedział Wilk.
 
